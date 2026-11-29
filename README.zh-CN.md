@@ -26,7 +26,7 @@
 <p><a href="https://katherine0292.github.io/CircleU/">作品集</a> · <a href="https://github.com/katherine0292/CircleU">仓库</a></p>
 </td>
 <td width="50%" valign="top">
-<a href="https://katherine0292.github.io/wildling/portfolio/"><img src="assets/previews/poster-wildling.webp" alt="Wildling project poster" width="100%"></a>
+<a href="https://katherine0292.github.io/wildling/portfolio/"><img src="assets/previews/poster-wildling-v2.webp" alt="Wildling project poster" width="100%"></a>
 <h3>Wildling</h3>
 <p>浏览器互动装置：用手势照顾三只小猫，每只小猫的决策都会实时解释。</p>
 <p><strong>背景:</strong> 委托方：Stamp Gallery（私人画廊）；独立设计与开发<br><strong>我的职责:</strong> 独立设计与开发<br><strong>阶段:</strong> 已上线 · 真实手势表现待测</p>

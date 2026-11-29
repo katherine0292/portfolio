@@ -34,7 +34,7 @@ This portfolio brings together **eight projects**, including four independent fr
 <p><a href="https://katherine0292.github.io/CircleU/">Portfolio</a> · <a href="https://github.com/katherine0292/CircleU">Repository</a></p>
 </td>
 <td width="50%" valign="top">
-<a href="https://katherine0292.github.io/wildling/portfolio/"><img src="assets/previews/poster-wildling.webp" alt="Wildling project poster" width="100%"></a>
+<a href="https://katherine0292.github.io/wildling/portfolio/"><img src="assets/previews/poster-wildling-v2.webp" alt="Wildling project poster" width="100%"></a>
 <h3>Wildling</h3>
 <p>A browser installation where visitors care for three kittens by hand gesture, and each kitten&#x27;s decisions are explained in real time.</p>
 <p><strong>Context:</strong> Independent commission for Stamp Gallery, a private gallery<br><strong>My role:</strong> Sole designer and developer<br><strong>Stage:</strong> Live · real-hand performance not yet measured</p>
