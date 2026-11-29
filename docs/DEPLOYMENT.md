@@ -20,5 +20,6 @@ python3 -m http.server --directory _site 8000
 ```
 
 The existing portfolio content, language switching, project destinations and
-sound preferences are retained. The resume button remains a placeholder until
-`RESUME_URL` in the selected source page is assigned a public resume URL.
+sound preferences are retained. The About page's resume button opens
+`assets/Katherine-Lin-Resume.pdf` in a new tab; replace that file to update the
+resume without changing the page.

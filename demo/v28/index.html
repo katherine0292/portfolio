@@ -669,8 +669,9 @@ const ROOMS_ZH = [{"name": "AI 产品", "short": "AI 产品", "look": "以 AI �
 const CAPS_ZH = [];
 const P_ZH = {"circleu": {"type": "端侧 AI iOS 应用", "line": "面向不善表达、需要在新环境（如新团队、新岗位）中沟通的用户的“困难对话”练习 App：语音／文字记录 → AI 情绪反思 → AI 教练辅助沟通准备。", "context": "Apple Foundation Program（悉尼）· 5 人团队，Apple 技术团队导师指导", "roleS": "产品负责人（PM & UX）：用户研究、AI 方案、交互设计、设计规范、发布", "stageS": "TestFlight 1.0（首个版本）：6 次安装、143 次会话", "problem": "面向不善表达、需要在新环境（如新团队、新岗位）中沟通的用户的“困难对话”练习 App：语音／文字记录 → AI 情绪反思 → AI 教练辅助沟通准备。", "decisions": [["研究与概念", "20 份问卷＋3 场深度访谈、10 场可用性测试；砍掉社区与激励模块，聚焦核心流程"], ["AI 方案", "提出并推动从云端 Gemini 迁移到 Apple 端侧模型（Foundation Models），设计本地规则引擎降级与输入质量门控"], ["AI 交互", "AI 建议与用户原话分开展示，改写需确认且可撤销，并设计文字兜底"]], "stats": ["复测任务完成率（改版前后）", "份问卷 + 场深度访谈", "项自动化测试"], "limit": ""}, "wildling": {"type": "私人画廊展览交互装置 · 独立委托", "line": "浏览器互动装置：用手势照顾三只小猫，“手即界面”，每只小猫的决策都会实时解释。", "context": "委托方：Stamp Gallery（悉尼私人画廊）；独立承接", "roleS": "独立设计与开发", "stageS": "已上线 · 真实场地手势准确率待测", "problem": "浏览器互动装置：用手势照顾三只小猫，“手即界面”，每只小猫的决策都会实时解释。", "decisions": [["三层原因模型", "区分追踪丢失、手势不明确与角色拒绝"], ["MIND 面板", "与行为层共用同一份决策记录，展示五项需求、候选行为及屏蔽原因"], ["V2 → V3.1", "取消工具栏与成长条，提供鼠标替代操作；p5.js＋MediaPipe 本地识别；回放验收覆盖追踪失效、拒绝与恢复"]], "stats": ["项需求在 MIND 面板中展示", "条决策记录", "层失败原因被区分"], "limit": ""}, "foodsense": {"type": "冰箱食物识别 App · 独立委托", "line": "把冰箱摄像头的识别结果变成经确认的库存，以及一道家里能做的菜。", "context": "委托方：PantryPal（悉尼初创团队）；独立承接", "roleS": "UI/UX 设计：识别确认、纠错与手动补录流程，及原型", "stageS": "交互原型 · 识别数据为模拟", "problem": "把冰箱摄像头的识别结果变成经确认的库存，以及一道家里能做的菜。", "decisions": [["依据", "基于客户提供的 2 份访谈记录进行设计"], ["流程", "识别结果以草稿呈现，由用户确认、纠错或手动补录；后续扫描不会覆盖手动修改"], ["行动", "“优先使用”直接关联可做的菜谱"]], "stats": ["张纸稿", "屏 iOS 高保真", "个可点击原型"], "limit": ""}, "transfer-coach": {"type": "换乘体验改造项目 · 独立委托", "line": "面向多次换乘通勤的决策层：赶得上吗？能准时到吗？异常时下一步怎么做？", "context": "委托方：TripView（悉尼），2026；独立承接", "roleS": "UX 研究与交互设计（独立完成）：研究、概念、原型与评估", "stageS": "38 屏高保真原型已交付 · 示例数据，未接入实时数据", "problem": "面向多次换乘通勤的决策层：赶得上吗？能准时到吗？异常时下一步怎么做？", "decisions": [["研究", "访谈及亲和图提炼 6 条洞察，拆分赶车、准时到达与异常恢复"], ["原型", "交付 38 屏高保真原型，覆盖 5 类异常"], ["评估", "启发式评估、7 位通勤者覆盖 3 类场景的测试及 2 份体验日志；13 条改进建议完整落实 8 条"]], "stats": ["条洞察", "位通勤者，覆盖 3 类场景", "条建议完整落实"], "limit": ""}, "musictag": {"type": "65+ 音乐体验 · 校企合作", "line": "简化的手机选曲界面搭配五键触觉控制器，帮助老年人自己找到并播放熟悉的音乐。", "context": "UTS × Spotify 校企合作", "roleS": "UX 设计：用户研究、选曲流程、触觉控制器、语音状态", "stageS": "交互原型 · 语音与蓝牙为模拟 · 可用性测试待开展", "problem": "简化的手机选曲界面搭配五键触觉控制器，帮助老年人自己找到并播放熟悉的音乐。", "decisions": [["导航", "稳定的首页、曲库与置顶收藏"], ["语音", "语音给出候选供确认，支持重试与文字回退"], ["控制器", "五键触觉控制器负责播放与音量"]], "stats": ["屏", "类语音状态", "个控制器按键"], "limit": ""}, "hci-research": {"type": "HCI 论文研究 · 田野研究", "line": "HCI 定性研究：时间紧迫的物业经理如何察觉“差点被遗漏的事”——15 人访谈与两周现场探针，形成 4 条设计假设。", "context": "UTS HCI 定性研究，2026 · 项目名：Remembering in Motion", "roleS": "研究者：问题框定、访谈、分析、探针设计", "stageS": "两阶段研究完成 · 已提出评估方案", "problem": "HCI 定性研究：时间紧迫的物业经理如何察觉“差点被遗漏的事”——15 人访谈与两周现场探针，形成 4 条设计假设。", "decisions": [["访谈", "15 人访谈，356 条编码、6 个主题"], ["现场探针", "单参与者两周情境探针，记录 10 起事件"], ["产出", "4 条设计假设与评估方案"]], "stats": ["场访谈", "起现场事件", "条设计假设"], "limit": ""}, "who-said-what-when": {"type": "论文研究 · 音频 AI 评测", "line": "论文中的音频评测：检验问答系统能否同时答对说话人、语义和时间证据。", "context": "论文撰写中 · 项目名：Who Said What When", "roleS": "通讯作者：音频评测设计、标注规范、Python 评分工具", "stageS": "评测试点 · 待独立听审", "problem": "论文中的音频评测：检验问答系统能否同时答对说话人、语义和时间证据。", "decisions": [["指标", "说话人、语义与时间证据三维评分及联合指标"], ["试点", "整理 25 条试点（178 个发言轮次），交付标注规范与 Python 评分工具"], ["另有", "另参与大模型评测 benchmark 标注 1,200+ 条"]], "stats": ["条试点样本", "个评分维度", "条标注，另一大模型 benchmark"], "limit": ""}, "data-visualisation": {"type": "数据可视化与叙事 · 独立委托", "line": "把国际学生入学数据转化为准留学生可以据此行动的决策。", "context": "委托方：Harbourline Education Consulting；独立承接 · 项目名：The Price of Arrival", "roleS": "数据分析、可视化与叙事，端到端负责", "stageS": "6 张图表 · 19 页叙事 · 短片", "problem": "把国际学生入学数据转化为准留学生可以据此行动的决策。", "decisions": [["口径", "区分在读总人数与新入学人数"], ["严谨", "替换掉数据无法支撑的桑基图"], ["范围", "删除 CPI 数据无法支撑的预算计算器"]], "stats": ["个公开数据集", "张图表", "页叙事幻灯片"], "limit": ""}};
 let EN = null;
-/* Paste the resume URL here; until then the button shows that the link is coming. */
-const RESUME_URL = "";
+/* The resume PDF lives in assets/; IMG points at assets/previews/ in both the versioned page and the
+   published root page, so the same relative path works in each. */
+const RESUME_URL = IMG + "../Katherine-Lin-Resume.pdf";
 /* Each project site remembers its language in its own storage key and reads no URL parameter.
    Pages on katherine0292.github.io share one storage origin, so writing the key just before
    opening the link makes the project open in the visitor's language. ?lang= is added as well
@@ -796,18 +797,21 @@ function galBuild(){
   G.arts.forEach(a => hoverCursor(a, T.openShort));
   G.cache = new Map();
 }
-const G = {fading:false, room:-1, s:0, from:0, to:0, t0:0, dur:1, anim:false, push:0, pushFrom:0, pushTo:0, pushT0:0, pushAnim:false, yaw:0, pitch:0, dirty:true, lastK:-1};
+const G = {curve:"eio", fading:false, room:-1, s:0, from:0, to:0, t0:0, dur:1, anim:false, push:0, pushFrom:0, pushTo:0, pushT0:0, pushAnim:false, yaw:0, pitch:0, dirty:true, lastK:-1};
 // "View all projects" is the Entrance rewind played forwards: the same distance-based duration and
 // ease-in-out carry the camera to the last project, and the board fades in over the final
 // deceleration, just as the gallery fades in at the start of the rewind. Any scroll, swipe or key
 // hands control back, settling on the nearest project.
 let autoTour = false, tourFaded = false;
-const TOUR_FADE_MS = 900;
+const TOUR_FADE_MS = 900, TOUR_LEAD_MS = 650, TOUR_DUR = 2500, TOUR_POWER = 2.4;
 function cancelAutoTour(){
   if (!autoTour) return;
   autoTour = false; document.documentElement.classList.remove("touring");
-  const k = clamp(Math.round(G.s), 0, ITEMS.length - 1);
-  G.from = G.s; G.to = k; G.t0 = performance.now(); G.dur = 650; G.anim = true; G.dirty = true;
+  // carry on to the next project at the current pace and brake smoothly, instead of stopping dead
+  const last = ITEMS.length - 1, t = clamp((performance.now() - G.t0) / G.dur);
+  const vNow = last / G.dur * TOUR_POWER * Math.pow(t, TOUR_POWER - 1);   // projects per ms
+  const k = clamp(Math.ceil(G.s - .03), 0, last), d = Math.max(.01, Math.abs(k - G.s));
+  G.from = G.s; G.to = k; G.t0 = performance.now(); G.dur = clamp(3 * d / Math.max(vNow, 1e-4), 420, 1100); G.curve = "settle"; G.anim = true; G.dirty = true;
 }
 function startAutoTour(){
   if (mode !== "gal" || !introDone || autoTour) return;
@@ -816,7 +820,7 @@ function startAutoTour(){
   if (reduce || G.s >= last - .01){ toBoard(); return; }
   autoTour = true; tourFaded = false;
   cursor(false); document.documentElement.classList.add("touring");
-  galGo(last);
+  G.curve = "tour"; G.from = G.s; G.to = last; G.t0 = performance.now(); G.dur = Math.max(1200, TOUR_DUR * (last - G.s) / last); G.anim = true; G.dirty = true;
 }
 function tourToBoard(){
   autoTour = false; document.documentElement.classList.remove("touring");
@@ -825,13 +829,13 @@ function tourToBoard(){
 }
 const setS = (el, prop, v) => { const key = el; let c = G.cache.get(key); if (!c){ c = {}; G.cache.set(key, c); } if (c[prop] !== v){ c[prop] = v; el.style[prop] = v; } };
 function galGo(k, instant){
-  k = clamp(k, 0, ITEMS.length - 1);
+  k = clamp(k, 0, ITEMS.length - 1); G.curve = "eio";
   if (instant || reduce){ G.s = G.to = k; G.anim = false; G.dirty = true; return; }
   G.from = G.s; G.to = k; G.t0 = performance.now(); G.dur = 1300 + Math.min(1400, Math.max(0, Math.abs(k - G.s) - 1) * 260); G.anim = true;
 }
 function galPushTo(v){ G.pushFrom = G.push; G.pushTo = v; G.pushT0 = performance.now(); G.pushAnim = true; }
 function galFrame(now){
-  if (G.anim){ const t = clamp((now - G.t0) / G.dur); G.s = lerp(G.from, G.to, eio(t)); if (t >= 1){ G.anim = false; G.s = G.to; } G.dirty = true; }
+  if (G.anim){ const t = clamp((now - G.t0) / G.dur); G.s = lerp(G.from, G.to, G.curve === "tour" ? Math.pow(t, TOUR_POWER) : G.curve === "settle" ? 1 - Math.pow(1 - t, 3) : eio(t)); if (t >= 1){ G.anim = false; G.s = G.to; } G.dirty = true; }
   if (G.pushAnim){ const t = clamp((now - G.pushT0) / 1100); G.push = lerp(G.pushFrom, G.pushTo, eio(t)); if (t >= 1) G.pushAnim = false; G.dirty = true; }
   const nx = fine ? (mx / innerWidth - .5) : 0, ny = fine ? (my / innerHeight - .5) : 0;
   const n = ITEMS.length, k0 = Math.min(n - 2, Math.floor(G.s)), fr = clamp(G.s - k0), A = ITEMS[k0], B = ITEMS[k0 + 1];
@@ -958,7 +962,7 @@ $("#cv").addEventListener("scroll", cvUpdate, {passive:true});
 /* ═════════ 3 · CLOSING ═════════ */
 function tailBuild(){
   const IMGP = IMG + "profile-cutout.png";
-  const resume = RESUME_URL ? `<a class="ct-btn mag" href="${RESUME_URL}" target="_blank" rel="noopener"><i></i>${T.resume}</a>` : `<span class="ct-btn todo" title="${T.resumeTodo}"><i></i>${T.resume}</span>`;
+  const resume = RESUME_URL ? `<a class="ct-btn mag" href="${RESUME_URL}" type="application/pdf" target="_blank" rel="noopener"><i></i>${T.resume}</a>` : `<span class="ct-btn todo" title="${T.resumeTodo}"><i></i>${T.resume}</span>`;
   $("#tail").innerHTML = `<div class="glow" id="glowT" aria-hidden="true"><i></i><i></i><i></i></div><div class="wrap"><div class="inner">
     <button class="back" type="button" id="backBoard">${T.back}</button>
     <section class="me" id="s-about">
@@ -1246,7 +1250,7 @@ function loop(now){
   cx += (mx-cx)*.3; cy += (my-cy)*.3; curEl.style.transform = `translate(${cx}px,${cy}px)`;
   musicSetTheme(musicSection());
   galFrame(now);
-  if (autoTour && !tourFaded && G.anim && now - G.t0 >= Math.max(0, G.dur - TOUR_FADE_MS)){ tourFaded = true; tourToBoard(); }
+  if (autoTour && !tourFaded && G.anim && now - G.t0 >= Math.max(0, G.dur - TOUR_LEAD_MS)){ tourFaded = true; tourToBoard(); }
   if (mode === "gal"){ galUI(); glowGallery(now); } if (mode === "cv") glowBoard(now); if (mode === "tail") glowFrame("glowT", now);
 }
 
