@@ -343,30 +343,9 @@ html[data-theme="aura"] .intro .c{z-index:1}
 .ct-foot{display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-top:90px; color:var(--dim); border-top:1px solid var(--hair); padding-top:16px}
 
 /* first-screen shortcut */
-/* quick tour */
-.tour{position:fixed; z-index:47; left:50%; bottom:calc(34px + env(safe-area-inset-bottom,0px)); transform:translate(-50%,14px); width:min(440px, calc(100vw - 32px)); display:grid; gap:10px;
-  padding:14px 16px 12px; border-radius:18px; background:var(--cardbg); color:var(--cardink); border:1px solid var(--cardhair); box-shadow:0 20px 50px -24px var(--shadow);
-  opacity:0; visibility:hidden; transition:opacity .45s, transform .6s var(--out), visibility 0s .45s}
-.tour.show{opacity:1; visibility:visible; transform:translate(-50%,0); transition:opacity .45s, transform .6s var(--out)}
-.tour-top{display:flex; justify-content:space-between; align-items:baseline; gap:12px}
-.tour-k{color:var(--carddim); font-size:11px; letter-spacing:.08em; text-transform:uppercase}
-.tour-now{font-size:14px; font-weight:500; text-align:right; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
-.tour-track{height:3px; border-radius:3px; background:var(--cardhair); overflow:hidden}
-.tour-track i{display:block; height:100%; background:linear-gradient(90deg,#F06A3C,#F4B23E); transform-origin:0 50%; transform:scaleX(0)}
-.tour-act{display:flex; gap:8px; flex-wrap:wrap}
 html.touring .cursor{width:8px; height:8px; margin:-4px}
 html.touring .cursor span{opacity:0}
 html.touring .g-art{pointer-events:none}
-.tour-act button{font-size:13px; padding:8px 14px; border-radius:999px; background:var(--cardink); color:var(--cardsolid)}
-.tour-act button.ghost{background:transparent; color:var(--cardink); box-shadow:inset 0 0 0 1px var(--cardhair)}
-.tour-act button.ghost:hover{box-shadow:inset 0 0 0 1px var(--cardink)}
-.cv-note{position:fixed; z-index:47; left:50%; bottom:calc(28px + env(safe-area-inset-bottom,0px)); transform:translate(-50%,10px); width:max-content; max-width:calc(100vw - 32px); display:flex; gap:12px; align-items:center;
-  padding:10px 10px 10px 16px; border-radius:999px; background:var(--cardbg); color:var(--cardink); border:1px solid var(--cardhair); box-shadow:0 16px 40px -24px var(--shadow); font-size:13.5px;
-  opacity:0; visibility:hidden; transition:opacity .45s, transform .6s var(--out), visibility 0s .45s}
-.cv-note.show{opacity:1; visibility:visible; transform:translate(-50%,0); transition:opacity .45s, transform .6s var(--out)}
-.cv-note button{width:24px; height:24px; border-radius:50%; color:var(--carddim); font-size:16px; line-height:1; flex:none}
-.cv-note button:hover{background:var(--cardhair); color:var(--cardink)}
-@media (max-width:700px){ .tour{bottom:calc(14px + env(safe-area-inset-bottom,0px))} .cv-note{border-radius:16px; bottom:calc(14px + env(safe-area-inset-bottom,0px)); font-size:13px} }
 .skipw{position:fixed; z-index:46; left:50%; top:62%; transform:translate(-50%,12px); display:grid; justify-items:center; gap:12px; text-align:center; width:min(280px, calc(100vw - 32px)); max-width:calc(100vw - 32px);
   opacity:0; visibility:hidden; transition:opacity .5s, transform .6s var(--out), visibility 0s .5s}
 .skipw.show{opacity:1; visibility:visible; transform:translate(-50%,0); transition:opacity .5s, transform .6s var(--out)}
@@ -570,12 +549,6 @@ html.touring .g-art{pointer-events:none}
 
 <div class="info" id="info" aria-live="polite"></div>
 <div class="chapter" id="chapter" aria-live="polite"></div>
-<div class="tour" id="tour" role="status" aria-live="polite">
-  <div class="tour-top"><span class="tour-k mono" data-t="tourLabel">Quick tour of the exhibition</span><span class="tour-now" id="tourNow"></span></div>
-  <div class="tour-track"><i id="tourBar"></i></div>
-  <div class="tour-act"><button type="button" id="tourStop" data-t="tourStop">Stop here and browse</button><button type="button" id="tourSkip" class="ghost" data-t="tourSkip">Skip to all projects →</button></div>
-</div>
-<div class="cv-note" id="cvNote" role="status"><span data-t="cvNote">That was the exhibition. Use “Back to gallery” anytime to browse each project.</span><button type="button" id="cvNoteX" aria-label="Close">×</button></div>
 <div class="skipw" id="skipw"><button type="button" class="skip" id="skip"><span data-t="skip">View all projects</span> <b aria-hidden="true">→</b></button><p class="skip-h mono" data-t="skipHint">Or swipe up to explore each project ↑</p></div>
 <div class="turn" id="turn"></div>
 <div class="case" id="case" role="dialog" aria-modal="true" aria-label="Case study"></div>
@@ -617,7 +590,7 @@ let LANG = "en";
 const NUM_ZH = {I:"一", II:"二", III:"三"};
 const STR = {
   en:{brandEm:"— portfolio", railEntrance:"Entrance", rail0:"I · AI products", rail1:"II · Experience design", rail2:"III · Research & data", board:"All projects", tail:"About",
-    planBoard:"All", skip:"View all projects", tourLabel:"Quick tour of the exhibition", tourStart:"Entrance", tourStop:"Stop here and browse", tourSkip:"Skip to all projects →", cvNote:"That was the exhibition. Use “Back to gallery” anytime to browse each project.", skipHint:"Or swipe up to explore each project ↑", gHint:"Scroll · one project at a time ↓", edgeTop:"Keep scrolling up · back to the gallery", edgeBot:"Keep scrolling · About", cvHint:"Scroll to see all projects ↓", fit:"Fit",
+    planBoard:"All", skip:"View all projects", skipHint:"Or swipe up to explore each project ↑", gHint:"Scroll · one project at a time ↓", edgeTop:"Keep scrolling up · back to the gallery", edgeBot:"Keep scrolling · About", cvHint:"Scroll to see all projects ↓", fit:"Fit",
     entrance:"Entrance", room:n => n, ROOM:n => n, works:k => `${k} projects`, WORKS:k => `${k} PROJECTS`, featured:"Key project", FEATURED:"KEY PROJECT",
     guide:"Portfolio guide", guideFoot:"Scroll to move through the projects. All projects are organised by category at the end.",
     type:"Type", context:"Context", role:"My role", roleShort:"Role", stage:"Status", open:"View project ↗", play:"Play it ↗", openShort:"Open ↗",
@@ -644,7 +617,7 @@ const STR = {
     edu:[["University of Technology Sydney","Master of Interaction Design (HCI) · 2026 – 2027"],["Macao University of Tourism","Bachelor of Convention and Event Management · 2021 – 2025"]],
     contact:"Contact", ctH:"Let’s talk.", touch:"Get in touch", again:"View the portfolio again ↺", foot:"AI product & experience"},
   zh:{brandEm:"— 作品集", railEntrance:"入口", rail0:"一 · AI 产品", rail1:"二 · 体验设计", rail2:"三 · 研究与数据", board:"全部项目", tail:"关于我",
-    planBoard:"全部", skip:"查看全部项目", tourLabel:"快速浏览展厅", tourStart:"入口", tourStop:"停在这里逐件看", tourSkip:"跳过，直接看全部 →", cvNote:"刚才经过的是展厅。随时点击“返回展厅”，可以逐件浏览每个项目。", skipHint:"或向上滑动，逐件浏览展览 ↑", gHint:"滑动 · 一次一个项目 ↓", edgeTop:"继续上滑 · 回到展厅", edgeBot:"继续下滑 · 关于我", cvHint:"下滑查看全部项目 ↓", fit:"适应",
+    planBoard:"全部", skip:"查看全部项目", skipHint:"或向上滑动，逐件浏览展览 ↑", gHint:"滑动 · 一次一个项目 ↓", edgeTop:"继续上滑 · 回到展厅", edgeBot:"继续下滑 · 关于我", cvHint:"下滑查看全部项目 ↓", fit:"适应",
     entrance:"入口", room:n => NUM_ZH[n], ROOM:n => NUM_ZH[n], works:k => `${k} 个项目`, WORKS:k => `${k} 个项目`, featured:"重点项目", FEATURED:"重点项目",
     guide:"作品集导览", guideFoot:"滑动依次浏览项目，最后可按分类浏览全部项目。",
     type:"类型", context:"背景", role:"我的职责", roleShort:"职责", stage:"进度", open:"查看项目 ↗", play:"在线试玩 ↗", openShort:"打开 ↗",
@@ -804,35 +777,31 @@ function galBuild(){
   G.arts.forEach(a => hoverCursor(a, T.openShort));
   G.cache = new Map();
 }
-const G = {room:-1, s:0, from:0, to:0, t0:0, dur:1, anim:false, push:0, pushFrom:0, pushTo:0, pushT0:0, pushAnim:false, yaw:0, pitch:0, dirty:true, lastK:-1};
-// "View all projects" plays a quick guided tour of the gallery, then opens the project list.
-// The camera glides along the normal path, easing past each project so its poster reads,
-// and any scroll, swipe, key or "Stop here" hands control back at the nearest project.
+const G = {pushDur:1100, pushEase:t => t, room:-1, s:0, from:0, to:0, t0:0, dur:1, anim:false, push:0, pushFrom:0, pushTo:0, pushT0:0, pushAnim:false, yaw:0, pitch:0, dirty:true, lastK:-1};
+// A deliberate, interruptible preview travels through the same gallery as manual browsing.
+// Speed follows one smooth curve: a gentle start, a slight ease past every poster so it
+// registers, and a constant glide at the end that carries straight into the board.
 let autoTour = false;
-const TOUR = {from:0, n:0, t0:0, dur:0, hold:380, done:false};
-const TOUR_STEP = 760, TOUR_BEAT = .72;
+const TOUR = {from:0, n:0, t0:0, dur:0, handed:false};
+const TOUR_STEP = 540, TOUR_BEAT = .5, TOUR_LEAD = .86;
+// camera depth at a gallery position, and its inverse, so the pass is paced by real distance
+const czAt = s => { const n = ITEMS.length, k = Math.min(n - 2, Math.max(0, Math.floor(s))), f = clamp(s - k); return lerp(ITEMS[k].cz, ITEMS[k + 1].cz, f); };
+function sAtCz(z){ for (let k = 0; k < ITEMS.length - 1; k++){ const a = ITEMS[k].cz, b = ITEMS[k + 1].cz; if (z <= b || k === ITEMS.length - 2) return k + clamp((z - a) / Math.max(1, b - a)); } return ITEMS.length - 1; }
 function tourPos(now){
-  const t = clamp((now - TOUR.t0) / TOUR.dur);
-  // gentle start and arrival over the whole run, with a soft beat at each project
-  const u = .55 * t + .45 * (1 - Math.cos(Math.PI * t)) / 2;
-  const x = TOUR.n * clamp(u);
-  return {t, s:TOUR.from + x - TOUR_BEAT * Math.sin(2 * Math.PI * x) / (2 * Math.PI)};
-}
-function tourHud(show){
-  const h = $("#tour"); if (!h) return;
-  h.classList.toggle("show", !!show); if (!show) document.documentElement.classList.remove("touring");
-  if (!show) return;
-  const k = Math.min(ITEMS.length - 1, Math.max(0, Math.round(G.s))), it = ITEMS[k];
-  const p = it && it.k === "panel" ? P[it.i] : null;
-  $("#tourNow").textContent = p ? `${pad(it.i + 1)} / ${pad(P.length)} · ${p.title}` : T.tourStart;
-  $("#tourBar").style.transform = `scaleX(${clamp((G.s - TOUR.from) / Math.max(1, TOUR.n)).toFixed(3)})`;
+  const t = clamp((now - TOUR.t0) / TOUR.dur), a = .22;
+  // ease in over the first 22%, then constant speed; position stays continuous
+  const u = (t < a ? t * t / (2 * a) : a / 2 + (t - a)) / (1 - a / 2);
+  const z0 = czAt(TOUR.from), z1 = czAt(ITEMS.length - 1), s0 = sAtCz(z0 + (z1 - z0) * u);
+  // a light ease past every poster
+  const s = s0 - TOUR_BEAT * Math.sin(2 * Math.PI * s0) / (2 * Math.PI);
+  return {t, s:Math.max(TOUR.from, s)};
 }
 function cancelAutoTour(){
   if (!autoTour) return;
-  autoTour = false; tourHud(false);
+  autoTour = false; document.documentElement.classList.remove("touring");
   // settle on the nearest project instead of stopping dead
   const k = clamp(Math.round(G.s), 0, ITEMS.length - 1);
-  G.from = G.s; G.to = k; G.t0 = performance.now(); G.dur = 650; G.anim = true; G.dirty = true;
+  G.from = G.s; G.to = k; G.t0 = performance.now(); G.dur = 700; G.anim = true; G.dirty = true;
 }
 function startAutoTour(){
   if (mode !== "gal" || !introDone || autoTour) return;
@@ -840,24 +809,32 @@ function startAutoTour(){
   if (reduce){ toBoard(); return; }
   const last = ITEMS.length - 1;
   if (G.s >= last - .01){ toBoard(); return; }
-  autoTour = true; TOUR.from = G.s; TOUR.n = last - G.s; TOUR.t0 = performance.now(); TOUR.dur = Math.max(1600, TOUR.n * TOUR_STEP); TOUR.done = false;
+  autoTour = true; TOUR.from = G.s; TOUR.n = last - G.s; TOUR.t0 = performance.now(); TOUR.dur = Math.max(1800, TOUR.n * TOUR_STEP); TOUR.handed = false;
   G.anim = false; G.to = last; G.dirty = true;
   cursor(false); document.documentElement.classList.add("touring");
-  tourHud(true);
 }
-function skipTour(){ autoTour = false; tourHud(false); toBoard(); }
 const setS = (el, prop, v) => { const key = el; let c = G.cache.get(key); if (!c){ c = {}; G.cache.set(key, c); } if (c[prop] !== v){ c[prop] = v; el.style[prop] = v; } };
 function galGo(k, instant){
   k = clamp(k, 0, ITEMS.length - 1);
   if (instant || reduce){ G.s = G.to = k; G.anim = false; G.dirty = true; return; }
   G.from = G.s; G.to = k; G.t0 = performance.now(); G.dur = 1300 + Math.min(1400, Math.max(0, Math.abs(k - G.s) - 1) * 260); G.anim = true;
 }
-function galPushTo(v){ G.pushFrom = G.push; G.pushTo = v; G.pushT0 = performance.now(); G.pushAnim = true; }
+function galPushTo(v, vz){
+  G.pushFrom = G.push; G.pushT0 = performance.now(); G.pushAnim = true;
+  if (vz > 0){
+    // after the tour the push starts at the walking speed and eases out, instead of restarting from rest
+    const dur = 1300, pw = 2.6, dist = vz * dur / pw;
+    G.pushTo = G.push + dist / 900; G.pushDur = dur; G.pushEase = t => 1 - Math.pow(1 - t, pw);
+  } else { G.pushTo = v; G.pushDur = 1100; G.pushEase = eio; }
+}
 function galFrame(now){
-  if (autoTour){ const r = tourPos(now); G.s = r.s; G.dirty = true; tourHud(true);
-    if (r.t >= 1 && !TOUR.done){ TOUR.done = true; G.s = G.to = ITEMS.length - 1; setTimeout(() => { if (autoTour){ autoTour = false; tourHud(false); tourArrived = true; toBoard(); } }, TOUR.hold); } }
+  if (autoTour){ const r = tourPos(now); G.s = Math.min(r.s, ITEMS.length - 1); G.dirty = true;
+    // hand over to the board before the camera arrives, so the walk never stops
+    if (r.t >= TOUR_LEAD && !TOUR.handed){ TOUR.handed = true;
+      const vz = (czAt(r.s) - czAt(tourPos(now - 16).s)) / 16;   // current walking speed, depth units per ms
+      autoTour = false; G.to = G.s; tourToBoard(vz); } }
   else if (G.anim){ const t = clamp((now - G.t0) / G.dur); G.s = lerp(G.from, G.to, eio(t)); if (t >= 1){ G.anim = false; G.s = G.to; } G.dirty = true; }
-  if (G.pushAnim){ const t = clamp((now - G.pushT0) / 1100); G.push = lerp(G.pushFrom, G.pushTo, eio(t)); if (t >= 1) G.pushAnim = false; G.dirty = true; }
+  if (G.pushAnim){ const t = clamp((now - G.pushT0) / G.pushDur); G.push = lerp(G.pushFrom, G.pushTo, G.pushEase(t)); if (t >= 1) G.pushAnim = false; G.dirty = true; }
   const nx = fine ? (mx / innerWidth - .5) : 0, ny = fine ? (my / innerHeight - .5) : 0;
   const n = ITEMS.length, k0 = Math.min(n - 2, Math.floor(G.s)), fr = clamp(G.s - k0), A = ITEMS[k0], B = ITEMS[k0 + 1];
   const yawT = lerp(A.yaw, B.yaw, fr) + nx * 4, pitchT = -ny * 2.5;
@@ -878,7 +855,7 @@ function galFrame(now){
 }
 function galUI(){
   const k = Math.round(autoTour ? G.s : G.to), it = ITEMS[k], info = $("#info");
-  const resting = mode === "gal" && !G.anim && !autoTour && !G.pushAnim && introDone && caseIdx < 0;
+  const resting = mode === "gal" && !G.anim && !G.pushAnim && introDone && caseIdx < 0;
   // on wide screens the card sits a fixed gap beside the artwork instead of at the screen edge
   if (resting && it.k === "panel" && innerWidth >= 700 && G.cardFor !== k){
     G.cardFor = k; const r = $(".bd", G.arts[it.i]).getBoundingClientRect(), cw = info.offsetWidth, gap = 56, W = innerWidth;
@@ -1010,18 +987,21 @@ function tailBuild(){
 }
 
 /* ═════════ mode changes ═════════ */
-function setMode(m){ if (m !== "gal" && autoTour){ autoTour = false; tourHud(false); } if (m !== "cv") $("#cvNote")?.classList.remove("show"); mode = m; ["gal","cv","tail"].forEach(id => $("#"+id).classList.toggle("on", id === m));
+function setMode(m){ if (m !== "gal" && autoTour){ autoTour = false; document.documentElement.classList.remove("touring"); } mode = m; ["gal","cv","tail"].forEach(id => $("#"+id).classList.toggle("on", id === m));
   if (m !== "gal") $("#skipw").classList.remove("show");
   if (m !== "gal"){ $("#info").classList.remove("show"); $("#chapter").classList.remove("show"); $("#gal").classList.remove("chap","focusing","ent"); }
   curEl.classList.toggle("aura", m === "cv" && fine); C.hover = null;
   G.dirty = true; }
-let tourArrived = false, cvNoteT;
+function tourToBoard(vz){
+  const show = () => { document.documentElement.classList.remove("touring");
+    setMode("cv"); const cv = $("#cv"); cv.scrollTop = 0; C.blockUntil = performance.now() + 700; C.transitioning = false; C.wheel = 0; cv.focus({preventScroll:true}); cvUpdate(); };
+  galPushTo(1, vz); setTimeout(show, 260);
+}
 function toBoard(fromBelow){
-  if (autoTour){ autoTour = false; tourHud(false); }
+  cancelAutoTour();
   const show = () => { setMode("cv"); const cv = $("#cv"); cv.scrollTop = fromBelow ? cv.scrollHeight : 0; C.blockUntil = performance.now() + (fromBelow ? 1800 : 700); C.transitioning = false; C.wheel = 0; cv.focus({preventScroll:true}); cvUpdate(); };
   if (fromBelow){ pageTurn(show, true); return; }
-  const note = tourArrived; tourArrived = false;
-  galPushTo(1); setTimeout(() => { show(); if (note){ const n = $("#cvNote"); n.classList.add("show"); clearTimeout(cvNoteT); cvNoteT = setTimeout(() => n.classList.remove("show"), 6500); } }, reduce ? 0 : 450);
+  galPushTo(1); setTimeout(show, reduce ? 0 : 450);
 }
 
 function toGallery(instant){
@@ -1088,7 +1068,7 @@ addEventListener("wheel", e => {
   if (Math.abs(wAcc) > 28){ wUsed = true; wStepAt = now; step(Math.sign(wAcc)); wAcc = 0; }
 }, {passive:false});
 let tY = null, touchStartedAtBoardBottom = false;
-addEventListener("touchstart", e => { if (mode === "gal" && !e.target.closest("#tour")) cancelAutoTour(); tY = e.touches[0].clientY; const cv = $("#cv"); touchStartedAtBoardBottom = mode === "cv" && cv.scrollTop + cv.clientHeight >= cv.scrollHeight - 2; }, {passive:true});
+addEventListener("touchstart", e => { if (mode === "gal") cancelAutoTour(); tY = e.touches[0].clientY; const cv = $("#cv"); touchStartedAtBoardBottom = mode === "cv" && cv.scrollTop + cv.clientHeight >= cv.scrollHeight - 2; }, {passive:true});
 addEventListener("touchend", e => { if (tY == null || caseIdx >= 0 || !introDone) return; const dy = tY - e.changedTouches[0].clientY; tY = null;
   if (mode === "gal" && Math.abs(dy) > 45) step(Math.sign(dy));
   if (mode === "cv" && touchStartedAtBoardBottom && dy > 80 && performance.now() > C.blockUntil && !C.transitioning){ C.transitioning = true; toTail(); }
@@ -1312,12 +1292,9 @@ function applyLang(l, initial){
 }
 $$(".lang button").forEach(b => b.addEventListener("click", () => applyLang(b.dataset.lang)));
 // Clicking a gallery link or a navigation control is an explicit choice to stop the preview.
-document.addEventListener("click", e => { if (autoTour && e.target.closest("a, button") && !e.target.closest("#tour")) cancelAutoTour(); }, true);
+document.addEventListener("click", e => { if (autoTour && e.target.closest("a, button")) cancelAutoTour(); }, true);
 document.addEventListener("visibilitychange", () => { if (document.hidden) cancelAutoTour(); });
 $("#skip").addEventListener("click", startAutoTour);
-$("#tourStop").addEventListener("click", e => { e.stopPropagation(); cancelAutoTour(); });
-$("#tourSkip").addEventListener("click", e => { e.stopPropagation(); skipTour(); });
-$("#cvNoteX").addEventListener("click", () => $("#cvNote").classList.remove("show"));
 { let l = "en"; try { l = localStorage.getItem("ks-lang") || (location.hash === "#zh" ? "zh" : "en"); } catch(e){ l = location.hash === "#zh" ? "zh" : "en"; } if (location.hash === "#zh" || location.hash === "#en") l = location.hash.slice(1); applyLang(l, true); }
 glowInit("glowG", [[-.16,.08],[.18,-.1],[0,0]]); glowInit("glowC", [[-.2,.1],[.22,-.12],[0,0]]);
 roomSize(); galBuild(); cvBuild(); tailBuild();
