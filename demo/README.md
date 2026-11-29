@@ -218,3 +218,6 @@
 - **表述对齐简历**：要点和数据按简历（AI 产品体验设计版）调整，例如 CircleU 为“20 份问卷＋3 场深度访谈”“339 项自动化测试”，TripView 为“6 条洞察、7 位通勤者覆盖 3 类场景”，FoodSense 的委托方写作 PantryPal，HCI 研究的角色写作“研究者”。
 - **快速穿行改为由慢到快**：开头几乎静止，和退回入口一样有一小段停顿感，然后持续加速，不再在末尾减速；项目列表在镜头仍在加速冲刺时淡入。中途打断时，镜头会顺势滑到下一件作品并平稳刹停。
 - **简历按钮**：“关于我”里的“简历 ↗”现在打开 `assets/Katherine-Lin-Resume.pdf`，在新标签页中显示。
+
+## v29
+v28 + the resume button follows the language: English visitors open `assets/Katherine-Lin-Resume-EN.pdf`, Chinese visitors `assets/Katherine-Lin-Resume.pdf`.
