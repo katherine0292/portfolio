@@ -204,3 +204,7 @@
 ## v26 · FoodSense 委托团队（[预览](v26/index.html)）
 
 补充 FoodSense 项目的委托团队 pantrypal。
+
+## v27 · 展厅快速穿行（[预览](v27/index.html)）
+
+点击“查看全部项目”后先快速穿过展厅，再进入项目列表；手动浏览保持可用。
