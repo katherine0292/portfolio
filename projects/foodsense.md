@@ -8,7 +8,7 @@
 
 | | |
 | --- | --- |
-| Context | Independent client commission; client not named in the public materials |
+| Context | Independent commission for the pantrypal team |
 | My role | UI/UX designer: synthesis, interaction and visual design, prototyping |
 | Audience | Budget-conscious international residents sharing limited fridge space in Sydney |
 | Delivery | 10 paper screens, 25 iOS design states in 4 flows, and 3 clickable prototypes |
@@ -50,6 +50,6 @@ Two interview records guide design hypotheses rather than prevalence claims. Mod
 
 Clone the source repository and open `index.html` for the portfolio or `prototypes/ios/index.html` for the final prototype.
 
-**中文摘要：** 独立客户委托，围绕共享冰箱中的库存核对、优先使用和做饭决策设计 iOS 体验。识别结果必须由使用者确认。当前为可交互原型，识别硬件与模型尚未实现，减少浪费和费用的效果仍待验证。
+**中文摘要：** 独立委托项目，委托团队为 pantrypal，围绕共享冰箱中的库存核对、优先使用和做饭决策设计 iOS 体验。识别结果必须由使用者确认。当前为可交互原型，识别硬件与模型尚未实现，减少浪费和费用的效果仍待验证。
 
 [Source snapshot and preview provenance](../docs/SOURCES.md#foodsense)

@@ -200,3 +200,7 @@
 ## v25 · Wildling 封面更新（[预览](v25/index.html)）
 
 更新 Wildling 项目的画廊及项目面板封面。
+
+## v26 · FoodSense 委托团队（[预览](v26/index.html)）
+
+补充 FoodSense 项目的委托团队 pantrypal。

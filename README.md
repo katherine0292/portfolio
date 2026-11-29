@@ -53,7 +53,7 @@ This portfolio brings together **eight projects**, including four independent fr
 <a href="https://katherine0292.github.io/FoodSense/"><img src="assets/previews/poster-foodsense.webp" alt="FoodSense project poster" width="100%"></a>
 <h3>FoodSense</h3>
 <p>An iOS app that turns fridge-camera detections into a confirmed inventory and a meal the household can cook.</p>
-<p><strong>Context:</strong> Independent client commission; client not named in the public materials<br><strong>My role:</strong> UI/UX designer: interaction, visual design, prototypes<br><strong>Stage:</strong> Interactive prototype · detection data simulated</p>
+<p><strong>Context:</strong> Independent commission for the pantrypal team<br><strong>My role:</strong> UI/UX designer: interaction, visual design, prototypes<br><strong>Stage:</strong> Interactive prototype · detection data simulated</p>
 <p><a href="https://katherine0292.github.io/FoodSense/">Portfolio</a> · <a href="https://github.com/katherine0292/FoodSense">Repository</a></p>
 </td>
 </tr>

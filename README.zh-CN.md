@@ -45,7 +45,7 @@
 <a href="https://katherine0292.github.io/FoodSense/"><img src="assets/previews/poster-foodsense.webp" alt="FoodSense project poster" width="100%"></a>
 <h3>FoodSense</h3>
 <p>把冰箱摄像头的识别结果变成经确认的库存，以及一道家里能做的菜。</p>
-<p><strong>背景:</strong> 独立承接的客户委托；公开材料未具名委托方<br><strong>我的职责:</strong> UI/UX 设计：交互、视觉与原型<br><strong>阶段:</strong> 交互原型 · 识别数据为模拟</p>
+<p><strong>背景:</strong> 独立委托项目；委托团队：pantrypal<br><strong>我的职责:</strong> UI/UX 设计：交互、视觉与原型<br><strong>阶段:</strong> 交互原型 · 识别数据为模拟</p>
 <p><a href="https://katherine0292.github.io/FoodSense/">作品集</a> · <a href="https://github.com/katherine0292/FoodSense">仓库</a></p>
 </td>
 </tr>
