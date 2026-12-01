@@ -248,3 +248,6 @@ v36 with the opening line restored to the original wording ("I turn user researc
 
 ## v38
 v37 with the project titles replaced by the company or client names (Apple, Stamp Gallery, TripView, PantryPal, UTS × Spotify, UTS, Data Annotation, Harbourline Education Consulting). The project name moves to the line under the title. Gallery panel, board cards, case pages and the entrance guide all follow, in both languages.
+
+## v39
+v38 with the "Experience design" category renamed to "UI&UX" in the rail, the board headings, the chips and the gallery chapter title, in both languages.
