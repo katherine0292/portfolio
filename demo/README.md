@@ -254,3 +254,6 @@ v38 with the "Experience design" category renamed to "UI&UX" in the rail, the bo
 
 ## v40
 v39 with new covers for CircleU, Wildling, TripView, FoodSense and MusicTag (assets/previews/cover-*.webp), used in the gallery, the board and the case pages. The other three projects keep their previous covers for now.
+
+## v41
+v40 plus new covers for HCI Research and Data Annotation (cover-*.webp), and the hover glow on the board is capped at its original size so the larger cards no longer flood the section with colour.
