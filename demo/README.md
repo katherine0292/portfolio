@@ -227,3 +227,6 @@ v29 + "View all projects" jumps straight to the board (the camera run is gone); 
 
 ## v31
 v30 + case pages rebuilt for a quick read: header (type, role, context), "What I did" in three lines, key numbers and status, then the project link. The folded details and placeholder slots are gone; English and Chinese both.
+
+## v32
+v31 + project links open inside the portfolio: a full-screen frame with a "Back to portfolio" button (also Esc, and the browser back button). Ctrl / Cmd-click still opens a new tab, and the bar keeps an "Open in new tab" link.
