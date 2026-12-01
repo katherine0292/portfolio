@@ -251,3 +251,6 @@ v37 with the project titles replaced by the company or client names (Apple, Stam
 
 ## v39
 v38 with the "Experience design" category renamed to "UI&UX" in the rail, the board headings, the chips and the gallery chapter title, in both languages.
+
+## v40
+v39 with new covers for CircleU, Wildling, TripView, FoodSense and MusicTag (assets/previews/cover-*.webp), used in the gallery, the board and the case pages. The other three projects keep their previous covers for now.
