@@ -276,3 +276,6 @@ The Data Annotation cover uses the version without text (cover-who-said-what-whe
 
 ## v47
 v46 with the three category titles renamed: AI product & experience (AI 产品与体验), UI&UX, User research & data (用户研究与数据), in the rail, board headings, chips, gallery chapter titles and the board intro line, in both languages.
+
+## v48
+v47 with new covers for TripView and Harbourline (assets/previews/cover5-*.webp).
