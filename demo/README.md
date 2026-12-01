@@ -238,4 +238,4 @@ v32 + case pages for the five main projects (CircleU, Wildling, TripView, FoodSe
 v33 + gallery panel and board cards use the resume's titles (organisation as the type line, position as the role) and drop the "view project" button; board cards open the concise case page; the embedded project frame has no top bar, only a small translucent back button at the bottom left that folds to a circle after a moment.
 
 ## v35
-v34 with the in-page project frame removed: project links go straight to each project's Pages site again (new tab), the fuller one-paragraph descriptions are back in the gallery panel, and the resume titles stay.
+v34 with the in-page project frame removed: project links go straight to each project's Pages site again (same tab), the fuller one-paragraph descriptions are back in the gallery panel, and the resume titles stay.

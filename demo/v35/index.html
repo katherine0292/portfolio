@@ -731,7 +731,7 @@ function plink(p, kind){
   u.searchParams.set("lang", LANG);
   return u.href;
 }
-function linkAttrs(p, kind){ return `href="${plink(p, kind)}" target="_blank" rel="noopener" data-p="${p.id}" data-kind="${kind || "live"}"`; }
+function linkAttrs(p, kind){ return `href="${plink(p, kind)}" data-p="${p.id}" data-kind="${kind || "live"}"`; }
 document.addEventListener("click", e => {
   const a = e.target.closest("a[data-p]"); if (!a) return;
   const k = SITE_LANG_KEY[a.dataset.p];
