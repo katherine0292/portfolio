@@ -233,3 +233,6 @@ v31 + project links open inside the portfolio: a full-screen frame with a "Back 
 
 ## v33
 v32 + case pages for the five main projects (CircleU, Wildling, TripView, FoodSense, MusicTag) rewritten for a quick read from two angles: AI product view (problem, insight or requirements, decisions, result) for CircleU and Wildling, UX design view (hi-fi screens first, then problem, research, design, result) for the other three. Hi-fi screens sit in a swipeable strip with a tap-to-enlarge viewer, so the UI can be seen without leaving the portfolio. The full project page opens inside the portfolio.
+
+## v34
+v33 + gallery panel and board cards use the resume's titles (organisation as the type line, position as the role) and drop the "view project" button; board cards open the concise case page; the embedded project frame has no top bar, only a small translucent back button at the bottom left that folds to a circle after a moment.
