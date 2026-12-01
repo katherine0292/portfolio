@@ -230,3 +230,6 @@ v30 + case pages rebuilt for a quick read: header (type, role, context), "What I
 
 ## v32
 v31 + project links open inside the portfolio: a full-screen frame with a "Back to portfolio" button (also Esc, and the browser back button). Ctrl / Cmd-click still opens a new tab, and the bar keeps an "Open in new tab" link.
+
+## v33
+v32 + case pages for the five main projects (CircleU, Wildling, TripView, FoodSense, MusicTag) rewritten for a quick read from two angles: AI product view (problem, insight or requirements, decisions, result) for CircleU and Wildling, UX design view (hi-fi screens first, then problem, research, design, result) for the other three. Hi-fi screens sit in a swipeable strip with a tap-to-enlarge viewer, so the UI can be seen without leaving the portfolio. The full project page opens inside the portfolio.
