@@ -266,3 +266,6 @@ v42 with new covers for CircleU (Apple Foundation), TripView (train icon) and Ha
 
 ## v44
 v43 with the gallery frames reduced to the photo only (no title, type or key-project label under the picture) and a thinner frame.
+
+## v45
+Board redesigned as an even contact-sheet grid (2 / 3 / 3 columns, tight gaps, rounded corners, a gentle reveal on scroll), About now continues the board in one scroll instead of a separate page-turn, one type system across the site (serif for display, sans for reading, mono only for small labels), and the new Apple Foundation cover.
