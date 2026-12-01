@@ -239,3 +239,6 @@ v33 + gallery panel and board cards use the resume's titles (organisation as the
 
 ## v35
 v34 with the in-page project frame removed: project links go straight to each project's Pages site again (same tab), the fuller one-paragraph descriptions are back in the gallery panel, and the resume titles stay.
+
+## v36
+v35 with the About lists rewritten to mirror the resume: core experience, work experience (Freelance, Sydney), internships, education and other projects, with the resume's organisation names and positions. Each project row still links to its Pages site.
