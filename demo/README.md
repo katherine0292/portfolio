@@ -279,3 +279,6 @@ v46 with the three category titles renamed: AI product & experience (AI 产品�
 
 ## v48
 v47 with new covers for TripView and Harbourline (assets/previews/cover5-*.webp).
+
+## v49
+v48 with the data annotation line rewritten ("AI audio data annotation · corresponding author, paper expected Jan 2027") and Harbourline Education Consulting renamed to Harbour Education Consultancy everywhere on the site, both languages.
