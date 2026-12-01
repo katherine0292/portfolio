@@ -221,3 +221,6 @@
 
 ## v29
 v28 + the resume button follows the language: English visitors open `assets/Katherine-Lin-Resume-EN.pdf`, Chinese visitors `assets/Katherine-Lin-Resume.pdf`.
+
+## v30
+v29 + "View all projects" jumps straight to the board (the camera run is gone); board cards show only image, title and type, with larger images on desktop and a capped width on phones; project names, roles and About copy match the resume; case pages lead with key numbers and fold the details; music is off until switched on; resume PDFs updated.
