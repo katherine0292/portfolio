@@ -245,3 +245,6 @@ v35 with the About lists rewritten to mirror the resume: core experience, work e
 
 ## v37
 v36 with the opening line restored to the original wording ("I turn user research into working AI product experiences…") and "Sydney" removed from the eyebrow lines above the title and the board.
+
+## v38
+v37 with the project titles replaced by the company or client names (Apple, Stamp Gallery, TripView, PantryPal, UTS × Spotify, UTS, Data Annotation, Harbourline Education Consulting). The project name moves to the line under the title. Gallery panel, board cards, case pages and the entrance guide all follow, in both languages.
