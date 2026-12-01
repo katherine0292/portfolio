@@ -260,3 +260,6 @@ v40 plus new covers for HCI Research and Data Annotation (cover-*.webp), and the
 
 ## v42
 v41 with the newest covers for Stamp Gallery, UTS × Spotify and Data Annotation (assets/previews/cover2-*.webp).
+
+## v43
+v42 with new covers for CircleU (Apple Foundation), TripView (train icon) and Harbourline (assets/previews/cover3-*.webp).
