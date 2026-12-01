@@ -257,3 +257,6 @@ v39 with new covers for CircleU, Wildling, TripView, FoodSense and MusicTag (ass
 
 ## v41
 v40 plus new covers for HCI Research and Data Annotation (cover-*.webp), and the hover glow on the board is capped at its original size so the larger cards no longer flood the section with colour.
+
+## v42
+v41 with the newest covers for Stamp Gallery, UTS × Spotify and Data Annotation (assets/previews/cover2-*.webp).
