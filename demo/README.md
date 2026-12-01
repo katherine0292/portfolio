@@ -273,3 +273,6 @@ Board redesigned as an even contact-sheet grid (2 / 3 / 3 columns, tight gaps, r
 ## v46
 v45 with the gallery info card centred on the picture frame (it was sitting higher than the frame) and made a little more compact.
 The Data Annotation cover uses the version without text (cover-who-said-what-when.webp).
+
+## v47
+v46 with the three category titles renamed: AI product & experience (AI 产品与体验), UI&UX, User research & data (用户研究与数据), in the rail, board headings, chips, gallery chapter titles and the board intro line, in both languages.
