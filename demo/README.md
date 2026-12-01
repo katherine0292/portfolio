@@ -269,3 +269,7 @@ v43 with the gallery frames reduced to the photo only (no title, type or key-pro
 
 ## v45
 Board redesigned as an even contact-sheet grid (2 / 3 / 3 columns, tight gaps, rounded corners, a gentle reveal on scroll), About now continues the board in one scroll instead of a separate page-turn, one type system across the site (serif for display, sans for reading, mono only for small labels), and the new Apple Foundation cover.
+
+## v46
+v45 with the gallery info card centred on the picture frame (it was sitting higher than the frame) and made a little more compact.
+The Data Annotation cover uses the version without text (cover-who-said-what-when.webp).
