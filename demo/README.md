@@ -263,3 +263,6 @@ v41 with the newest covers for Stamp Gallery, UTS × Spotify and Data Annotation
 
 ## v43
 v42 with new covers for CircleU (Apple Foundation), TripView (train icon) and Harbourline (assets/previews/cover3-*.webp).
+
+## v44
+v43 with the gallery frames reduced to the photo only (no title, type or key-project label under the picture) and a thinner frame.
