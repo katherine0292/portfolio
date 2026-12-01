@@ -242,3 +242,6 @@ v34 with the in-page project frame removed: project links go straight to each pr
 
 ## v36
 v35 with the About lists rewritten to mirror the resume: core experience, work experience (Freelance, Sydney), internships, education and other projects, with the resume's organisation names and positions. Each project row still links to its Pages site.
+
+## v37
+v36 with the opening line restored to the original wording ("I turn user research into working AI product experiences…") and "Sydney" removed from the eyebrow lines above the title and the board.
