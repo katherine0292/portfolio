@@ -291,3 +291,14 @@ v48 with the data annotation line rewritten ("AI audio data annotation · corres
 - 项目卡片只保留：背景、项目名、类型、我的角色；点击打开各自的案例页。
 - 依赖放在 `assets/vendor/`（three.js、GSAP、Lenis），需要用本地服务器打开（`python3 -m http.server`）。
 - 页面在 WebGL 或库加载失败时退回为静态版本。
+
+## v51 · Fixed-size one-pager（[`demo/v51/index.html`](v51/index.html)）
+
+v50 的简化版：去掉 3D 与滚动换姿势的介绍，三句“设计师”介绍直接放在首屏，和照片、简历按钮一次看完。
+
+- **首屏即全部介绍**：名字、定位语、三句“XX 的设计师”（悬停位移、点击跳到对应的项目分类）、简历（随语言切换）、照片（光标轻微视差）。
+- **固定尺寸**：所有字号与间距都是固定 px，只有一个 ≤760px 的手机档位，窗口缩放不会改变版式。
+- **三类工作**：UI/UX 与 AI 产品、交互装置与硬件、用户研究与数据；统一尺寸的卡片，只保留背景、项目名、类型与我的角色。
+- **联系带**：页面末尾一条紧凑的深色带，“联系我”直接打开邮件。
+- 字体：英文 Carlito，中文 PingFang SC / Noto Sans SC（常规字重），与简历 PDF 一致。
+- 只依赖 GSAP、ScrollTrigger、Lenis（`assets/vendor/`）；three.js 仅 v50 使用。

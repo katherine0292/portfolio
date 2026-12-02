@@ -1,6 +1,6 @@
 # Vendored libraries
 
-Loaded by `demo/v50/index.html` (and the root page built from it) so the portfolio does not depend on a CDN.
+Loaded by `demo/v50` and `demo/v51` (the root page is built from the highest version; v51 uses GSAP and Lenis only, three.js is used by v50) so the portfolio does not depend on a CDN.
 
 | File | Library | Version | Licence |
 | --- | --- | --- | --- |

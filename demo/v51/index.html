@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Katherine Lin Portfolio</title>
+<meta name="description" content="Katherine Lin: AI product and UX designer. Eight projects across UI/UX and AI products, interactive installations and hardware, and user research and data.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400&family=Noto+Sans+SC:wght@400;500&display=swap">
+<style>
+/*
+  v51 · One-page portfolio, fixed-size layout
+  Every size is a fixed px value with one mobile step (<= 760px). Nothing scales with the window,
+  so the layout looks the same on a laptop, a wide monitor and a phone.
+  Flow: hero (name, positioning, three designer lines and photo on one screen) → work (3 kinds) → path → compact contact band.
+  Type: Carlito for English (as in the resume PDF), one regular-weight sans for Chinese (PingFang SC / Noto Sans SC).
+*/
+:root{
+  --paper:#F3EEE6; --ink:#1A1612; --ink2:#5F564C; --ink3:#A59A8D; --line:rgba(26,22,18,.14);
+  --terra:#D9774B; --sage:#6E9A74; --sky:#5E7FB0;
+  --ux:#F7DFCD; --hw:#DCE8D5; --rd:#D8E3F0; --dark:#17130F;
+  --f:"Carlito","Calibri","PingFang SC","Noto Sans SC","Microsoft YaHei",-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --ease:cubic-bezier(.22,.8,.2,1);
+  --w:1120px; --px:40px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 15px/1.6 var(--f);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+h1,h2,h3,h4,p,figure,ul{margin:0}
+ul{padding:0;list-style:none}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--terra);outline-offset:3px;border-radius:6px}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 var(--px)}
+.mono{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+html.zh .mono{font-weight:400;letter-spacing:.06em}
+html.zh h1.name{font-weight:700}
+.u{display:inline-block;text-wrap:balance}.u.nb{white-space:nowrap}
+p,li,h1,h2,h3,.cap2 .ctx,.cap2 .role{text-wrap:balance}
+section{position:relative}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;inset:0 0 auto;z-index:30;height:56px;display:flex;align-items:center;gap:20px;padding:0 max(var(--px),calc((100% - var(--w)) / 2 + var(--px)));mix-blend-mode:difference;color:#fff}
+.nav .brand{font-size:15px;white-space:nowrap}
+.nav .brand i{font-size:17px;opacity:.7}
+.nav .sp{flex:1}
+.nav .links{display:flex;gap:24px;font-size:14px}
+.nav .links a{opacity:.85}.nav .links a:hover{opacity:1}
+.lang{display:flex;gap:2px;padding:2px;border:1px solid rgba(255,255,255,.55);border-radius:99px}
+.lang button{padding:2px 10px;border-radius:99px;font-size:13px;color:#fff;opacity:.75}
+.lang button[aria-pressed=true]{background:#fff;color:#000;opacity:1}
+.cur{position:fixed;left:0;top:0;z-index:40;pointer-events:none;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--ink);display:grid;place-items:center;opacity:0;transition:width .3s var(--ease),height .3s var(--ease),margin .3s var(--ease),background .3s}
+.cur span{font-size:12px;color:var(--paper);opacity:0;transition:opacity .2s}
+.cur.big{width:64px;height:64px;margin:-32px 0 0 -32px;background:var(--terra)}
+.cur.big span{opacity:1}
+@media(hover:none){.cur{display:none}}
+.curtain{position:fixed;inset:0;z-index:100;background:var(--paper);transition:opacity .7s var(--ease),visibility .7s}
+.curtain.out{opacity:0;visibility:hidden}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 18px;border-radius:99px;background:var(--ink);color:var(--paper);font-size:14.5px;white-space:nowrap;transition:transform .35s var(--ease),background .3s,color .3s}
+.btn:hover{transform:translateY(-2px);background:var(--terra)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.ghost:hover{background:var(--ink);color:var(--paper)}
+
+/* ---------- hero ---------- */
+.hero{padding:96px 0 56px}
+.hero-in{display:flex;align-items:flex-end;justify-content:space-between;gap:32px}
+.hero-copy{flex:0 0 600px;max-width:100%}
+.hero-copy .mono{display:block;color:var(--terra);margin-bottom:18px}
+h1.name{font-size:76px;line-height:1;font-weight:700;letter-spacing:-.035em}
+.ln{display:block;overflow:hidden;padding-bottom:6px}
+.ln i{display:inline-block;font-style:normal}
+.js .ln i{transform:translateY(108%)}
+.lead{margin-top:16px;font-size:17px;line-height:1.55;max-width:30em;color:var(--ink)}
+.cta{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap}
+.photo{position:relative;flex:0 0 380px;height:480px;margin-right:12px}
+.photo::before{content:"";position:absolute;left:50%;top:54%;width:360px;height:360px;margin:-180px 0 0 -180px;border-radius:50%;background:radial-gradient(circle,rgba(217,119,75,.28),rgba(217,119,75,0) 68%)}
+.photo img{position:relative;width:380px;height:480px;object-fit:contain;object-position:bottom;-webkit-mask-image:linear-gradient(#000 72%,transparent 100%);mask-image:linear-gradient(#000 72%,transparent 100%)}
+.js .photo{opacity:0}
+
+/* ---------- the three "designer" lines live inside the hero ---------- */
+.caps{margin-top:30px;max-width:600px}
+.cap{position:relative;display:grid;grid-template-columns:34px 1fr 22px;align-items:start;gap:0 10px;padding:14px 0;cursor:pointer}
+.cap .rule{position:absolute;left:0;right:0;top:0;height:1px;background:var(--line);transform-origin:0 50%}
+.cap:last-child::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--line)}
+.cap .no{font-size:12.5px;color:var(--ink3);font-weight:700;padding-top:3px}
+.cap h3{font-size:18px;line-height:1.3;font-weight:700;letter-spacing:-.01em;transition:transform .4s var(--ease),color .3s}
+html.zh .cap h3{font-weight:500;letter-spacing:0}
+.cap p{margin-top:2px;font-size:13.5px;color:var(--ink2);line-height:1.5}
+.cap .arr{font-size:17px;color:var(--ink3);padding-top:1px;transition:transform .4s var(--ease),color .3s}
+.cap:hover h3{transform:translateX(8px);color:var(--terra)}
+.cap:hover .arr{transform:translate(3px,-3px);color:var(--terra)}
+.js .cap .no,.js .cap h3,.js .cap p,.js .cap .arr{opacity:0}
+
+/* ---------- work ---------- */
+.work{padding:72px 0 0}
+.work h2{font-size:40px;line-height:1.1;font-weight:700;letter-spacing:-.025em}
+html.zh .work h2,html.zh .dhead h2,html.zh .path h2{font-weight:500;letter-spacing:0}
+.work .lab{display:block;color:var(--ink2);margin-bottom:14px}
+.tiles{display:grid;gap:14px;margin-top:32px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.tile{position:relative;display:flex;flex-direction:column;gap:10px;padding:20px;border-radius:20px;background:var(--c);height:180px;overflow:hidden;transition:transform .5s var(--ease)}
+.tile:hover{transform:translateY(-4px)}
+.tile .no{font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--ink2)}
+.tile h3{font-size:21px;line-height:1.2;font-weight:700;letter-spacing:-.015em;max-width:11em}
+html.zh .tile h3{font-weight:500;letter-spacing:0}
+.tile .cnt{position:absolute;right:18px;top:12px;font-size:44px;font-weight:700;line-height:1;color:rgba(26,22,18,.1)}
+.tile .ths{display:flex;margin-top:auto}
+.tile .ths img{width:56px;height:38px;object-fit:cover;border-radius:8px;border:2px solid var(--c);margin-right:-10px;transition:transform .5s var(--ease)}
+.tile:hover .ths img:nth-child(1){transform:translateY(-4px) rotate(-4deg)}
+.tile:hover .ths img:nth-child(3){transform:translateY(-4px) rotate(4deg)}
+
+.domain{padding:64px 0 56px}
+.dhead{margin-bottom:28px}
+.dhead .mono{display:flex;gap:12px;color:var(--ink2)}
+.dhead .mono b{color:var(--ink)}
+.dhead h2{margin-top:8px;font-size:32px;line-height:1.15;font-weight:700;letter-spacing:-.02em}
+.cards{display:grid;gap:36px 20px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.card{display:block}
+.card .shot{position:relative;display:block;border-radius:16px;overflow:hidden;height:210px;background:rgba(26,22,18,.06);box-shadow:0 22px 40px -28px rgba(26,22,18,.5);transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
+.card:hover .shot{transform:translateY(-4px);box-shadow:0 30px 50px -28px rgba(26,22,18,.55)}
+.card .shot img{position:absolute;inset:-5% 0;width:100%;height:110%;object-fit:cover;will-change:transform}
+.card .kp{position:absolute;left:10px;top:10px;padding:3px 9px;border-radius:99px;background:var(--ink);color:var(--paper);font-size:10.5px}
+.cap2{display:grid;gap:3px;padding-top:12px}
+.cap2 .ctx{color:var(--ink2);font-size:11px;min-height:15px}
+.cap2 .ttl{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:2px}
+.cap2 .ttl b{font-size:20px;line-height:1.15;font-weight:700;letter-spacing:-.015em}
+html.zh .cap2 .ttl b{font-weight:500;letter-spacing:0}
+.cap2 .ttl i{font-style:normal;color:var(--terra);font-size:13.5px}
+.cap2 .role{font-size:13.5px;color:var(--ink2)}
+.js .rv{opacity:0;transform:translateY(24px)}
+
+/* ---------- path ---------- */
+.path{padding:56px 0 64px}
+.path h2{font-size:32px;line-height:1.15;font-weight:700;letter-spacing:-.02em;margin-bottom:24px}
+.pgrid{display:grid;gap:32px;grid-template-columns:repeat(3,1fr)}
+.pgrid h4{margin-bottom:10px;color:var(--ink2)}
+.pgrid li{padding:11px 0;border-top:1px solid var(--line);font-size:14.5px;display:grid;gap:1px}
+.pgrid li small{color:var(--ink2);font-size:13px}
+
+/* ---------- contact band ---------- */
+.contact{background:var(--dark);color:#F3EEE6;padding:40px 0 26px}
+.contact-in{display:flex;justify-content:space-between;align-items:center;gap:20px 32px;flex-wrap:wrap}
+.contact h2{font-size:28px;line-height:1.1;font-weight:700;letter-spacing:-.02em}
+html.zh .contact h2{font-weight:500;letter-spacing:0}
+.mail{display:flex;align-items:center;gap:10px;margin-top:8px;color:#BDB2A5;font-size:15px}
+.mail button{height:26px;padding:0 10px;border:1px solid rgba(243,238,230,.25);border-radius:99px;font-size:12px;color:#F3EEE6}
+.mail button:hover{background:#F3EEE6;color:var(--dark)}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.contact .btn{background:#F3EEE6;color:var(--dark)}
+.contact .btn:hover{background:var(--terra);color:#fff}
+.contact .btn.ghost{background:transparent;color:#F3EEE6;border-color:rgba(243,238,230,.3)}
+.contact .btn.ghost:hover{background:#F3EEE6;color:var(--dark)}
+.fine{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:28px;padding-top:14px;border-top:1px solid rgba(243,238,230,.12);color:#8D8377;font-size:12px}
+.fine a:hover{color:#F3EEE6}
+
+@media(prefers-reduced-motion:reduce){.ticker .tr{animation:none}}
+
+/* ---------- mobile: same layout, fixed smaller sizes ---------- */
+/* narrow laptops and tablets: stack the hero, keep every size */
+@media(max-width:1140px){.hero-in{flex-direction:column;align-items:flex-start;gap:12px}.hero-copy{flex:none;width:100%}.photo{margin:8px auto 0}.pgrid{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}}
+@media(max-width:760px){
+  :root{--px:20px}
+  .nav{padding:0 20px;gap:12px}.nav .links{display:none}
+  .hero{padding:84px 0 40px}
+  .hero-in{flex-direction:column;align-items:flex-start;gap:12px}
+  .hero-copy{flex:none;width:100%}
+  h1.name{font-size:52px}
+  .lead{font-size:16px;margin-top:16px}
+  .cta{margin-top:20px}
+  .photo{flex:none;width:260px;height:320px;margin:8px auto 0}
+  .photo::before{width:260px;height:260px;margin:-130px 0 0 -130px}
+  .photo img{width:260px;height:320px}
+  .caps{margin-top:24px}
+  .cap{padding:12px 0}.cap h3{font-size:17px}.cap p{font-size:13px}
+  .work{padding:48px 0 0}.work h2{font-size:28px}
+  .tiles{grid-template-columns:1fr;gap:10px;margin-top:22px}
+  .tile{height:148px;padding:16px}.tile h3{font-size:19px}.tile .cnt{font-size:36px}
+  .domain{padding:44px 0 36px}.dhead{margin-bottom:20px}.dhead h2{font-size:26px}
+  .cards{grid-template-columns:1fr;gap:28px}
+  .card .shot{height:200px}
+  .path{padding:40px 0 48px}.path h2{font-size:26px}.pgrid{grid-template-columns:1fr;gap:24px}
+  .contact{padding:32px 0 22px}.contact h2{font-size:24px}
+  .contact-in{display:block}.actions{margin-top:18px}
+}
+</style>
+</head>
+<body>
+<div class="curtain" id="curtain"></div>
+<header class="nav" id="nav">
+  <a class="brand" href="#hero" data-go="hero">Katherine Lin <i>— portfolio</i></a>
+  <span class="sp"></span>
+  <nav class="links" aria-label="Sections"><a href="#work" data-go="work" data-t="Work|作品"></a><a href="#path" data-go="path" data-t="Background|经历"></a><a href="#contact" data-go="contact" data-t="Contact|联系"></a></nav>
+  <div class="lang" role="group" aria-label="Language"><button id="l-en" aria-pressed="true">EN</button><button id="l-zh" aria-pressed="false">中</button></div>
+</header>
+<div class="cur" id="cur"><span id="curLab">View</span></div>
+
+<main>
+<!-- HERO: name, positioning, the three designer lines and the photo on one screen -->
+<section class="hero" id="hero" data-bg="#F3EEE6">
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <span class="mono" data-t="AI product &amp; UX design · Sydney|AI 产品与 UX 设计 · 悉尼"></span>
+      <h1 class="name" aria-label="Katherine Lin"><span class="ln"><i>Katherine Lin</i></span></h1>
+      <p class="lead" data-t="I turn user research into working AI product experiences, with a focus on uncertainty, error recovery and user control.|我把用户研究变成可运行的 AI 产品体验，关注不确定性、纠错与用户掌控。"></p>
+      <ul class="caps" id="caps">
+        <li class="cap" data-go="ux"><i class="rule"></i><span class="no">01</span><div><h3 data-t="A designer who puts AI into products|把 AI 融进产品的设计师"></h3><p data-t="On-device models · Fallbacks · User control|端侧模型 · 降级路径 · 用户掌控"></p></div><span class="arr">↗</span></li>
+        <li class="cap" data-go="hw"><i class="rule"></i><span class="no">02</span><div><h3 data-t="A designer who understands the technology|懂技术、会动手的设计师"></h3><p data-t="SwiftUI · JavaScript · p5.js · MediaPipe · Python|SwiftUI · JavaScript · p5.js · MediaPipe · Python"></p></div><span class="arr">↗</span></li>
+        <li class="cap" data-go="rd"><i class="rule"></i><span class="no">03</span><div><h3 data-t="A designer who decides with evidence|用证据做判断的设计师"></h3><p data-t="Interviews · Usability testing · Heuristic evaluation · Data analysis|访谈 · 可用性测试 · 启发式评估 · 数据分析"></p></div><span class="arr">↗</span></li>
+      </ul>
+      <div class="cta"><a class="btn" id="resumeBtn" href="#" target="_blank" rel="noopener"><span data-t="Resume|简历"></span> <b aria-hidden="true">↗</b></a><a class="btn ghost" href="#work" data-go="work"><span data-t="Jump to projects|直接看项目"></span></a></div>
+    </div>
+    <div class="photo" id="photo"><img id="photoImg" alt="Katherine Lin" src=""></div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section class="work" id="work" data-bg="#F3EEE6">
+  <div class="wrap">
+    <span class="mono lab" data-t="Selected work · 8 projects|精选作品 · 8 个项目"></span>
+    <h2 data-t="Eight projects, three kinds of work.|八个项目，三类工作。"></h2>
+    <div class="tiles" id="tiles"></div>
+  </div>
+</section>
+<div id="domains"></div>
+
+<!-- PATH -->
+<section class="path" id="path" data-bg="#F3EEE6">
+  <div class="wrap">
+    <h2 data-t="Background.|背景与经历。"></h2>
+    <div class="pgrid" id="pgrid"></div>
+  </div>
+</section>
+</main>
+
+<!-- CONTACT: a compact dark band -->
+<footer class="contact" id="contact" data-bg="#17130F">
+  <div class="wrap">
+    <div class="contact-in">
+      <div>
+        <h2 data-t="Let’s talk.|期待交流。"></h2>
+        <div class="mail"><a id="mailText" href="mailto:katherinelin0292@gmail.com">katherinelin0292@gmail.com</a><button id="copy" data-t="Copy|复制"></button></div>
+      </div>
+      <div class="actions">
+        <a class="btn" id="mailBtn" href="mailto:katherinelin0292@gmail.com"><span data-t="Contact me|联系我"></span> <b aria-hidden="true">↗</b></a>
+        <a class="btn ghost" id="resume2" href="#" target="_blank" rel="noopener"><span data-t="Resume|简历"></span> ↗</a>
+        <a class="btn ghost" href="https://github.com/katherine0292" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+    <div class="fine"><span>© 2026 Shangcheng Lin (Katherine) · 林尚澄</span><a href="#hero" data-go="hero" data-t="Back to top ↑|回到顶部 ↑"></a></div>
+  </div>
+</footer>
+<script>
+const IMG = "../../assets/previews/";
+const P = [{"id": "circleu", "room": 0, "feat": true, "title": "Apple", "img": "cover4-circleu.webp", "live": "https://katherine0292.github.io/CircleU/", "role": "Product lead (PM & UX): research, MVP scope, AI design, release", "tools": "", "stage": "Released on TestFlight · 6 installs, 143 sessions", "limit": "", "type": "CircleU · On-device AI iOS app", "line": "A difficult-conversation practice app for people who find it hard to express themselves in a new team or role: record by voice or text, reflect with AI, then prepare wording with an AI coach.", "context": "Apple developer education project · 5-person team", "roleS": "AI product & UX design", "stageS": "TestFlight 1.0 (first release): 6 installs, 143 sessions", "problem": "A difficult-conversation practice app for people who find it hard to express themselves in a new team or role: record by voice or text, reflect with AI, then prepare wording with an AI coach.", "decisions": [["Research", "20 surveys, 3 in-depth interviews and 10 usability tests; cut community and incentive modules to focus the core flow"], ["AI approach", "Proposed and drove the move from cloud Gemini to Apple's on-device Foundation Models, with a local rule-engine fallback and an input quality gate"], ["AI interaction", "AI suggestions are shown apart from the user's own words; rewrites need confirmation and can be undone, with a text fallback"]], "stats": [["6→9/10", "task completion on retest"], ["20 + 3", "surveys + in-depth interviews"], ["339", "automated tests"]]}, {"id": "wildling", "room": 0, "feat": false, "title": "Stamp Gallery", "img": "cover2-wildling.webp", "live": "https://katherine0292.github.io/wildling/portfolio/", "role": "Sole designer and developer", "tools": "", "stage": "Live and playable · V3.1", "limit": "", "type": "Wildling · Gallery installation", "line": "A browser installation where visitors care for three kittens by hand gesture. The hand is the interface, and each kitten's decisions are explained in real time.", "context": "Stamp Gallery (Sydney) · private gallery installation", "roleS": "AI product design & development", "stageS": "Live · real-venue gesture accuracy not yet measured", "problem": "A browser installation where visitors care for three kittens by hand gesture. The hand is the interface, and each kitten's decisions are explained in real time.", "decisions": [["Three-layer cause model", "Separates tracking loss, unclear gesture and character refusal"], ["MIND panel", "Shares one decision record with the behaviour layer: five needs, candidate behaviours and why an option was blocked"], ["V2 → V3.1", "Dropped the toolbar and growth bar and added a mouse alternative; p5.js and MediaPipe recognise gestures locally; replay acceptance covers tracking failure, refusal and recovery"]], "stats": [["5", "needs shown in the MIND panel"], ["23", "decision records"], ["3", "failure layers separated"]], "play": "https://katherine0292.github.io/wildling/"}, {"id": "transfer-coach", "room": 1, "feat": true, "title": "TripView", "img": "cover5-transfer-coach.webp", "live": "https://katherine0292.github.io/Transfer-Coach/portfolio/", "role": "UX researcher: interviews, usability testing, heuristic evaluation", "tools": "", "stage": "38-screen hi-fi prototype delivered to the client", "limit": "", "type": "Transfer Coach · Transit app redesign", "line": "A decision layer for multi-transfer commutes: will I catch the connection, will I arrive on time, and what do I do when a service runs late?", "context": "TripView (Sydney) · 2026", "roleS": "UI&UX design", "stageS": "38-screen high-fidelity prototype delivered · sample data, no live feed", "problem": "A decision layer for multi-transfer commutes: will I catch the connection, will I arrive on time, and what do I do when a service runs late?", "decisions": [["Research", "Interviews and affinity mapping distilled six insights, separating catching the connection, arriving on time and recovering from disruption"], ["Prototype", "38 high-fidelity screens covering five types of disruption"], ["Evaluation", "Heuristic evaluation, tests with 7 commuters across 3 scenarios and 2 experience journals; 8 of 13 recommendations fully implemented"]], "stats": [["6", "insights from interviews"], ["7", "commuters tested, 3 scenarios"], ["8/13", "recommendations fully implemented"]]}, {"id": "foodsense", "room": 1, "feat": false, "title": "PantryPal", "img": "cover-foodsense.webp", "live": "https://katherine0292.github.io/FoodSense/", "role": "UI/UX designer: core flows, interaction, prototypes", "tools": "", "stage": "25 iOS states · 3 clickable prototypes", "limit": "", "type": "FoodSense · Fridge food-recognition app", "line": "An iOS app that turns fridge-camera detections into a confirmed inventory and a meal the household can cook.", "context": "PantryPal (Sydney startup team)", "roleS": "UI&UX design", "stageS": "Interactive prototype · detection data simulated", "problem": "An iOS app that turns fridge-camera detections into a confirmed inventory and a meal the household can cook.", "decisions": [["Brief", "Designed from two interview records provided by the client"], ["Flow", "Detections arrive as a draft to confirm, correct or add by hand; later scans never overwrite manual corrections"], ["Action", "“Use first” links ingredients directly to feasible recipes"]], "stats": [["10", "paper screens"], ["25", "hi-fi iOS screens"], ["3", "clickable prototypes"]]}, {"id": "musictag", "room": 1, "feat": false, "title": "UTS × Spotify", "img": "cover2-musictag.webp", "live": "https://katherine0292.github.io/MusicTag/", "role": "UX designer: interviews, personas, Ease Mode, usability testing", "tools": "", "stage": "Browser prototype · 24 design states", "limit": "", "type": "MusicTag · Music experience for 65+", "line": "A simplified phone interface paired with a five-key tactile controller, so older listeners can find and play familiar music on their own.", "context": "UTS × Spotify project", "roleS": "UX design", "stageS": "Interactive prototype · voice and Bluetooth simulated · usability study planned", "problem": "A simplified phone interface paired with a five-key tactile controller, so older listeners can find and play familiar music on their own.", "decisions": [["Navigation", "A stable home, library and pinned favourites"], ["Voice", "Voice offers candidates to confirm, with retry and a text fallback"], ["Controller", "Five tactile keys handle playback and volume"]], "stats": [["24", "screens"], ["8", "voice states"], ["5", "controller keys"]]}, {"id": "hci-research", "room": 2, "feat": true, "title": "UTS", "img": "cover-hci-research.webp", "live": "https://katherine0292.github.io/HCI-Research/", "role": "Lead researcher: framing, interviews, analysis, probe design", "tools": "", "stage": "Two study phases complete · evaluation plan proposed", "limit": "", "type": "HCI qualitative research · Remembering in Motion", "line": "A qualitative HCI study of how a time-pressured property manager notices what almost slipped away: 15 interviews and a two-week field probe, leading to four design hypotheses.", "context": "UTS qualitative study · 2026", "roleS": "Researcher", "stageS": "Two study phases complete · evaluation plan proposed", "problem": "A qualitative HCI study of how a time-pressured property manager notices what almost slipped away: 15 interviews and a two-week field probe, leading to four design hypotheses.", "decisions": [["Interviews", "15 interviews, 356 coded entries and 6 themes"], ["Field probe", "A two-week in-context probe with one participant: 10 incidents"], ["Output", "Four design hypotheses and an evaluation plan"]], "stats": [["15", "interviews"], ["10", "field incidents"], ["4", "design hypotheses"]]}, {"id": "who-said-what-when", "room": 2, "feat": false, "title": "Data Annotation", "img": "cover-who-said-what-when.webp", "live": "https://katherine0292.github.io/who-said-what-when-benchmark/", "role": "Task design, annotation workflow, validation and scoring tools", "tools": "", "stage": "25 items · 178 annotated turns", "limit": "", "type": "AI audio data annotation · Corresponding author, paper expected Jan 2027", "line": "An audio evaluation for a research paper that tests whether question-answering systems get the speaker, the meaning and the time evidence right.", "context": "Research paper expected Jan 2027", "roleS": "Corresponding author", "stageS": "Evaluation pilot · independent listening review pending", "problem": "An audio evaluation for a research paper that tests whether question-answering systems get the speaker, the meaning and the time evidence right.", "decisions": [["Metrics", "Speaker, meaning and time-evidence scoring, plus a joint metric"], ["Pilot", "25 pilot items with 178 annotated turns, an annotation spec and Python scoring tools"], ["Also", "Contributed 1,200+ annotations to a separate LLM-evaluation benchmark"]], "stats": [["25", "pilot items"], ["3", "scored dimensions"], ["1,200+", "annotations, separate LLM benchmark"]]}, {"id": "data-visualisation", "room": 2, "feat": false, "title": "Harbour Education Consultancy", "img": "cover5-data-visualisation.webp", "live": "https://katherine0292.github.io/Data-Visualisation/portfolio/", "role": "Data analysis, visualisation and storytelling, end to end", "tools": "", "stage": "6 figures · 19-slide story · short film", "limit": "", "type": "The Price of Arrival · Data visualisation", "line": "A data-driven story that turns international-student enrolment data into decisions a prospective student can act on.", "context": "Harbour Education Consultancy (Sydney)", "roleS": "Data visualisation", "stageS": "6 figures · 19-slide story · short film", "problem": "A data-driven story that turns international-student enrolment data into decisions a prospective student can act on.", "decisions": [["Metrics", "Separated total enrolments from new commencements"], ["Integrity", "Replaced a Sankey diagram the data could not support"], ["Scope", "Removed a budget calculator that CPI data could not back"]], "stats": [["5", "public datasets"], ["6", "figures"], ["19", "story slides"]]}];
+const P_ZH = {"circleu": {"type": "CircleU · 端侧 AI iOS 应用", "line": "面向不善表达、需要在新环境（如新团队、新岗位）中沟通的用户的“困难对话”练习 App：语音／文字记录 → AI 情绪反思 → AI 教练辅助沟通准备。", "context": "Apple 开发者教育项目 · 5 人团队（Apple 技术团队导师指导）", "roleS": "AI 产品 & UX 设计", "stageS": "TestFlight 1.0（首个版本）：6 次安装、143 次会话", "problem": "面向不善表达、需要在新环境（如新团队、新岗位）中沟通的用户的“困难对话”练习 App：语音／文字记录 → AI 情绪反思 → AI 教练辅助沟通准备。", "decisions": [["研究与概念", "20 份问卷＋3 场深度访谈、10 场可用性测试；砍掉社区与激励模块，聚焦核心流程"], ["AI 方案", "提出并推动从云端 Gemini 迁移到 Apple 端侧模型（Foundation Models），设计本地规则引擎降级与输入质量门控"], ["AI 交互", "AI 建议与用户原话分开展示，改写需确认且可撤销，并设计文字兜底"]], "stats": ["复测任务完成率（改版前后）", "份问卷 + 场深度访谈", "项自动化测试"], "limit": "", "title": "Apple"}, "wildling": {"type": "Wildling · 私人画廊展览装置", "line": "浏览器互动装置：用手势照顾三只小猫，“手即界面”，每只小猫的决策都会实时解释。", "context": "Stamp Gallery（悉尼）· 私人画廊展览装置", "roleS": "AI 产品设计开发", "stageS": "已上线 · 真实场地手势准确率待测", "problem": "浏览器互动装置：用手势照顾三只小猫，“手即界面”，每只小猫的决策都会实时解释。", "decisions": [["三层原因模型", "区分追踪丢失、手势不明确与角色拒绝"], ["MIND 面板", "与行为层共用同一份决策记录，展示五项需求、候选行为及屏蔽原因"], ["V2 → V3.1", "取消工具栏与成长条，提供鼠标替代操作；p5.js＋MediaPipe 本地识别；回放验收覆盖追踪失效、拒绝与恢复"]], "stats": ["项需求在 MIND 面板中展示", "条决策记录", "层失败原因被区分"], "limit": "", "title": "Stamp Gallery"}, "foodsense": {"type": "FoodSense · 冰箱食物识别 App", "line": "把冰箱摄像头的识别结果变成经确认的库存，以及一道家里能做的菜。", "context": "PantryPal（悉尼初创团队）", "roleS": "UI&UX 设计", "stageS": "交互原型 · 识别数据为模拟", "problem": "把冰箱摄像头的识别结果变成经确认的库存，以及一道家里能做的菜。", "decisions": [["依据", "基于客户提供的 2 份访谈记录进行设计"], ["流程", "识别结果以草稿呈现，由用户确认、纠错或手动补录；后续扫描不会覆盖手动修改"], ["行动", "“优先使用”直接关联可做的菜谱"]], "stats": ["张纸稿", "屏 iOS 高保真", "个可点击原型"], "limit": "", "title": "PantryPal"}, "transfer-coach": {"type": "Transfer Coach · 换乘体验改造", "line": "面向多次换乘通勤的决策层：赶得上吗？能准时到吗？异常时下一步怎么做？", "context": "TripView（悉尼）· 2026", "roleS": "UI&UX 设计", "stageS": "38 屏高保真原型已交付 · 示例数据，未接入实时数据", "problem": "面向多次换乘通勤的决策层：赶得上吗？能准时到吗？异常时下一步怎么做？", "decisions": [["研究", "访谈及亲和图提炼 6 条洞察，拆分赶车、准时到达与异常恢复"], ["原型", "交付 38 屏高保真原型，覆盖 5 类异常"], ["评估", "启发式评估、7 位通勤者覆盖 3 类场景的测试及 2 份体验日志；13 条改进建议完整落实 8 条"]], "stats": ["条洞察", "位通勤者，覆盖 3 类场景", "条建议完整落实"], "limit": "", "title": "TripView"}, "musictag": {"type": "MusicTag · 65+ 音乐体验", "line": "简化的手机选曲界面搭配五键触觉控制器，帮助老年人自己找到并播放熟悉的音乐。", "context": "UTS × Spotify 校企合作", "roleS": "UX 设计", "stageS": "交互原型 · 语音与蓝牙为模拟 · 可用性测试待开展", "problem": "简化的手机选曲界面搭配五键触觉控制器，帮助老年人自己找到并播放熟悉的音乐。", "decisions": [["导航", "稳定的首页、曲库与置顶收藏"], ["语音", "语音给出候选供确认，支持重试与文字回退"], ["控制器", "五键触觉控制器负责播放与音量"]], "stats": ["屏", "类语音状态", "个控制器按键"], "limit": "", "title": "UTS × Spotify"}, "hci-research": {"type": "HCI 定性研究 · Remembering in Motion", "line": "HCI 定性研究：时间紧迫的物业经理如何察觉“差点被遗漏的事”——15 人访谈与两周现场探针，形成 4 条设计假设。", "context": "UTS 定性研究 · 2026", "roleS": "研究者", "stageS": "两阶段研究完成 · 已提出评估方案", "problem": "HCI 定性研究：时间紧迫的物业经理如何察觉“差点被遗漏的事”——15 人访谈与两周现场探针，形成 4 条设计假设。", "decisions": [["访谈", "15 人访谈，356 条编码、6 个主题"], ["现场探针", "单参与者两周情境探针，记录 10 起事件"], ["产出", "4 条设计假设与评估方案"]], "stats": ["场访谈", "起现场事件", "条设计假设"], "limit": "", "title": "UTS"}, "who-said-what-when": {"type": "AI 音频数据标注 · 论文通讯作者，预计 2027.1 月发表", "line": "论文中的音频评测：检验问答系统能否同时答对说话人、语义和时间证据。", "context": "预计 2027.1 月发表", "roleS": "论文通讯作者", "stageS": "评测试点 · 待独立听审", "problem": "论文中的音频评测：检验问答系统能否同时答对说话人、语义和时间证据。", "decisions": [["指标", "说话人、语义与时间证据三维评分及联合指标"], ["试点", "整理 25 条试点（178 个发言轮次），交付标注规范与 Python 评分工具"], ["另有", "另参与大模型评测 benchmark 标注 1,200+ 条"]], "stats": ["条试点样本", "个评分维度", "条标注，另一大模型 benchmark"], "limit": "", "title": "数据标注"}, "data-visualisation": {"type": "The Price of Arrival · 数据可视化", "line": "把国际学生入学数据转化为准留学生可以据此行动的决策。", "context": "Harbour Education Consultancy（悉尼）", "roleS": "数据可视化", "stageS": "6 张图表 · 19 页叙事 · 短片", "problem": "把国际学生入学数据转化为准留学生可以据此行动的决策。", "decisions": [["口径", "区分在读总人数与新入学人数"], ["严谨", "替换掉数据无法支撑的桑基图"], ["范围", "删除 CPI 数据无法支撑的预算计算器"]], "stats": ["个公开数据集", "张图表", "页叙事幻灯片"], "limit": "", "title": "Harbour Education Consultancy"}};
+const BASE = IMG.replace("previews/", "");
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let L = "en";
+const T = s => { const p = s.split("|"); return L === "en" ? p[0] : (p[1] || p[0]); };
+const gs = k => { try { return localStorage.getItem(k) } catch (e) { return null } }, ss = (k, v) => { try { localStorage.setItem(k, v) } catch (e) {} };
+
+/* ---------- three kinds of work ---------- */
+const DOM = [
+  {id: "ux", tint: "#F7DFCD", no: "I", en: "UI/UX & AI products", zh: "UI/UX 与 AI 产品", ids: ["circleu", "foodsense", "transfer-coach"]},
+  {id: "hw", tint: "#DCE8D5", no: "II", en: "Interactive installations &\u00a0hardware", zh: "交互装置与硬件", ids: ["wildling", "musictag"]},
+  {id: "rd", tint: "#D8E3F0", no: "III", en: "Research & data", zh: "用户研究与数据", ids: ["hci-research", "who-said-what-when", "data-visualisation"]}
+];
+const NAME = {
+  "circleu": ["CircleU", "On-device AI iOS app", "端侧 AI iOS 应用"],
+  "foodsense": ["FoodSense", "Fridge food-recognition app", "冰箱食物识别 App"],
+  "transfer-coach": ["Transfer Coach", "Transit app redesign", "换乘体验改造"],
+  "wildling": ["Wildling", "Gallery installation", "画廊展览装置"],
+  "musictag": ["MusicTag", "Music experience for 65+", "面向 65+ 的音乐体验"],
+  "hci-research": ["Remembering in Motion", "HCI qualitative research", "HCI 定性研究"],
+  "who-said-what-when": ["Data Annotation", "AI audio data annotation", "AI 音频数据标注"],
+  "data-visualisation": ["The Price of Arrival", "Data visualisation", "数据可视化"]
+};
+const byId = id => P.find(p => p.id === id);
+const zhOf = id => (P_ZH[id] || {});
+
+/* ---------- text ---------- */
+function applyText() { $$("[data-t]").forEach(el => { el.innerHTML = T(el.dataset.t); }); }
+function cardHTML(p) {
+  const z = zhOf(p.id), nm = NAME[p.id];
+  const kind = L === "en" ? nm[1] : nm[2];
+  const ctx = L === "en" ? p.context : (z.context || p.context);
+  const role = L === "en" ? p.roleS : (z.roleS || p.roleS);
+  return `<a class="card rv" href="${p.live}" target="_blank" rel="noopener" data-cursor="${T("View|查看")}">
+    <span class="shot"><img src="${IMG}${p.img}" alt="${nm[0]}" loading="lazy">${p.feat ? `<span class="kp mono">${T("Key project|重点项目")}</span>` : ""}</span>
+    <span class="cap2"><span class="ctx mono">${ctx}</span>
+      <span class="ttl"><b>${nm[0]}</b><i>${kind}</i></span>
+      <span class="role">${role}</span></span></a>`;
+}
+function build() {
+  $("#tiles").innerHTML = DOM.map(d => `<a class="tile rv" href="#${d.id}" data-go="${d.id}" style="--c:${d.tint}">
+    <span class="no">${d.no}</span><span class="cnt">0${d.ids.length}</span><h3>${d[L]}</h3>
+    <div class="ths">${d.ids.map(id => `<img src="${IMG}${byId(id).img}" alt="" loading="lazy">`).join("")}</div></a>`).join("");
+  $("#domains").innerHTML = DOM.map(d => `<section class="domain" id="${d.id}" data-bg="${d.tint}"><div class="wrap">
+    <header class="dhead"><p class="mono rv"><b>${d.no}</b><span>0${d.ids.length} ${T("projects|个项目")}</span></p><h2 class="rv">${d[L]}</h2></header>
+    <div class="cards">${d.ids.map(id => cardHTML(byId(id))).join("")}</div></div></section>`).join("");
+  const col = (h, items) => `<div class="rv"><h4 class="mono">${h}</h4><ul>${items.map(x => `<li><span>${x[0]}</span><small>${x[1]}</small></li>`).join("")}</ul></div>`;
+  $("#pgrid").innerHTML =
+    col(T("Education|教育"), [[T("University of Technology Sydney|悉尼科技大学"), T("Master of Interaction Design (HCI) · 2026 – 2027 (expected)|交互设计硕士（HCI）· 2026 – 2027（预计）")], [T("Macao University of Tourism|澳门旅游大学"), T("Bachelor of Convention and Event Management · 2021 – 2025|会展管理本科 · 2021 – 2025")]]) +
+    col(T("Client & freelance work|客户与委托项目"), [["TripView", T("UI/UX design · Transfer Coach|UI/UX 设计 · Transfer Coach")], ["PantryPal", T("UI/UX design · FoodSense|UI/UX 设计 · FoodSense")], ["Stamp Gallery", T("Installation design & build · Wildling|装置设计与开发 · Wildling")], ["Harbour Education Consultancy", T("Data visualisation|数据可视化")]]) +
+    col(T("Internships|实习"), [["Cider · Guangzhou", T("Product international operations|产品国际运营")], ["Shopee · Shanghai", T("Market research|市场研究")], ["Publicis Luxe · Shanghai", T("Planning|策划")]]);
+}
+function renderAll() {
+  applyText(); build();
+  const cv = BASE + (L === "en" ? "Katherine-Lin-Resume-EN.pdf" : "Katherine-Lin-Resume.pdf");
+  $("#resumeBtn").href = cv; $("#resume2").href = cv;
+  $("#photoImg").src = IMG + "profile-cutout-hd.png";
+  if (window.__refresh) window.__refresh();
+}
+function setLang(l) {
+  L = l; document.documentElement.lang = l === "en" ? "en" : "zh-CN"; document.documentElement.classList.toggle("zh", l !== "en");
+  $("#l-en").setAttribute("aria-pressed", l === "en"); $("#l-zh").setAttribute("aria-pressed", l !== "en"); ss("kl-lang", l); renderAll();
+}
+$("#l-en").onclick = () => setLang("en"); $("#l-zh").onclick = () => setLang("zh");
+$("#copy").onclick = () => { const m = $("#mailText").textContent; (navigator.clipboard ? navigator.clipboard.writeText(m) : Promise.reject()).catch(() => {}).finally(() => { $("#copy").textContent = T("Copied|已复制"); setTimeout(() => $("#copy").textContent = T("Copy|复制"), 1500); }); };
+
+/* ---------- motion ---------- */
+function boot() {
+  gsap.registerPlugin(ScrollTrigger);
+  document.documentElement.classList.add("js");
+  let lenis = null;
+  if (!RM) { lenis = new Lenis({lerp: 0.1, smoothWheel: true}); lenis.on("scroll", ScrollTrigger.update); gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0); }
+  const go = id => { const el = document.getElementById(id); if (!el) return; const y = el.getBoundingClientRect().top + scrollY - (id === "hero" ? 0 : 56); lenis ? lenis.scrollTo(y, {duration: 1.3}) : scrollTo({top: y, behavior: "smooth"}); };
+  document.addEventListener("click", e => { const a = e.target.closest("[data-go]"); if (a) { e.preventDefault(); go(a.dataset.go); } });
+
+  /* intro: name rises out of a mask, copy and caps follow, photo settles in */
+  function intro() {
+    if (RM) { gsap.set([".ln i", ".cap .no", ".cap h3", ".cap p", ".cap .arr", ".photo", ".lead", ".hero-copy .mono", ".cta"], {clearProps: "all"}); return; }
+    const tl = gsap.timeline({defaults: {ease: "power3.out"}});
+    tl.fromTo(".hero-copy .mono", {opacity: 0, y: 10}, {opacity: 1, y: 0, duration: 0.6}, 0.1)
+      .to(".ln i", {y: 0, yPercent: 0, duration: 1, ease: "power4.out"}, 0.15)
+      .fromTo(".lead", {opacity: 0, y: 14}, {opacity: 1, y: 0, duration: 0.7}, 0.45)
+      .fromTo(".cap .rule", {scaleX: 0}, {scaleX: 1, duration: 0.9, stagger: 0.12, ease: "power3.inOut"}, 0.6)
+      .to([".cap .no", ".cap h3", ".cap p", ".cap .arr"], {opacity: 1, duration: 0.6, stagger: 0.02}, 0.8)
+      .fromTo(".cap h3", {y: 12}, {y: 0, duration: 0.7, stagger: 0.12}, 0.8)
+      .fromTo(".cta", {opacity: 0, y: 12}, {opacity: 1, y: 0, duration: 0.6}, 1.2)
+      .fromTo(".photo", {opacity: 0, y: 30, scale: 0.97}, {opacity: 1, y: 0, scale: 1, duration: 1.1, ease: "power3.out"}, 0.35);
+  }
+  /* photo follows the cursor a little */
+  if (!RM && matchMedia("(hover:hover)").matches) {
+    const qx = gsap.quickTo("#photoImg", "x", {duration: 0.9, ease: "power3"}), qy = gsap.quickTo("#photoImg", "y", {duration: 0.9, ease: "power3"});
+    addEventListener("pointermove", e => { qx((e.clientX / innerWidth - 0.5) * 14); qy((e.clientY / innerHeight - 0.5) * 8); }, {passive: true});
+  }
+
+  let dyn = [];
+  window.__refresh = () => {
+    dyn.forEach(t => t.kill()); dyn = [];
+    $$(".rv").forEach(el => { if (el.dataset.r) return; el.dataset.r = 1; dyn.push(ScrollTrigger.create({trigger: el, start: "top 92%", once: true, onEnter: () => gsap.to(el, {opacity: 1, y: 0, duration: 0.9, ease: "power3.out"})})); });
+    if (!RM) $$(".card .shot").forEach(sh => dyn.push(gsap.fromTo($("img", sh), {yPercent: -3}, {yPercent: 3, ease: "none", scrollTrigger: {trigger: sh, start: "top bottom", end: "bottom top", scrub: true}}).scrollTrigger));
+    $$("[data-bg]").forEach(s => { const c = s.dataset.bg, on = () => gsap.to(document.body, {backgroundColor: c, duration: 0.7, overwrite: true}); dyn.push(ScrollTrigger.create({trigger: s, start: "top 60%", end: "bottom 60%", onEnter: on, onEnterBack: on})); });
+    ScrollTrigger.refresh();
+  };
+  window.__refresh();
+  intro();
+  const cur = $("#cur");
+  if (matchMedia("(hover:hover)").matches) { let cx = 0, cy = 0, tx = 0, ty = 0; addEventListener("pointermove", e => { tx = e.clientX; ty = e.clientY; cur.style.opacity = 1; }, {passive: true}); gsap.ticker.add(() => { cx += (tx - cx) * 0.2; cy += (ty - cy) * 0.2; cur.style.transform = `translate(${cx}px,${cy}px)`; });
+    document.addEventListener("pointerover", e => { const el = e.target.closest("[data-cursor]"); cur.classList.toggle("big", !!el); if (el) $("#curLab").textContent = el.dataset.cursor; }); }
+  $("#curtain").classList.add("out");
+}
+
+/* ---------- start ---------- */
+(function start() {
+  setLang(gs("kl-lang") === "zh" ? "zh" : "en");
+  const files = ["gsap-3.12.5.min.js", "ScrollTrigger-3.12.5.min.js", "lenis-1.1.13.min.js"];
+  const load = f => new Promise((res, rej) => { const s = document.createElement("script"); s.src = BASE + "vendor/" + f; s.onload = res; s.onerror = () => rej(f); document.head.appendChild(s); });
+  (async () => { try { for (const f of files) await load(f); boot(); } catch (e) { console.warn("motion libs failed", e); $("#curtain").classList.add("out"); } })();
+})();
+</script>
+</body></html>
