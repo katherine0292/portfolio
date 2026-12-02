@@ -77,9 +77,17 @@ h1.name{font-size:76px;line-height:1;font-weight:700;letter-spacing:-.035em}
 .photo{position:relative;flex:0 0 380px;height:480px;margin-right:12px}
 .photo::before{content:"";position:absolute;left:50%;top:54%;width:360px;height:360px;margin:-180px 0 0 -180px;border-radius:50%;background:radial-gradient(circle,rgba(217,119,75,.28),rgba(217,119,75,0) 68%)}
 .photo img{position:relative;width:380px;height:480px;object-fit:contain;object-position:bottom;-webkit-mask-image:linear-gradient(#000 72%,transparent 100%);mask-image:linear-gradient(#000 72%,transparent 100%)}
-.photo canvas{position:absolute;inset:0;width:100%;height:100%;display:none}
-.gl-on .photo canvas{display:block}
-.gl-on .photo img{visibility:hidden}
+.snd{display:inline-flex;align-items:center;gap:8px;height:28px;padding:0 12px 0 10px;border:1px solid rgba(255,255,255,.55);border-radius:99px;font-size:13px;color:#fff}
+.snd .eq{position:relative;display:inline-flex;align-items:flex-end;gap:2px;height:12px}
+.snd .eq i{width:2px;height:3px;border-radius:1px;background:currentColor;transition:height .3s}
+.snd[aria-pressed="false"] .eq i{height:6px}
+.snd[aria-pressed="false"] .eq::after{content:"";position:absolute;left:-2px;right:-2px;top:50%;height:1.5px;background:currentColor;transform:rotate(-35deg)}
+.snd[aria-pressed="true"] .eq i{animation:eq 1.1s ease-in-out infinite}
+.snd[aria-pressed="true"] .eq i:nth-child(2){animation-delay:.2s}.snd[aria-pressed="true"] .eq i:nth-child(3){animation-delay:.45s}.snd[aria-pressed="true"] .eq i:nth-child(4){animation-delay:.1s}
+@keyframes eq{0%,100%{height:3px}50%{height:12px}}
+.snd.wait .snd-l{animation:blinkL 1.6s ease-in-out infinite}
+@keyframes blinkL{50%{opacity:.4}}
+@media(max-width:760px){.snd-l{display:none}.snd{padding:0 10px}}
 .js .photo{opacity:0}
 
 /* ---------- the three "designer" lines live inside the hero ---------- */
@@ -216,9 +224,10 @@ html.zh .lead{max-width:none}
 <body>
 <div class="curtain" id="curtain"></div>
 <header class="nav" id="nav">
-  <a class="brand" href="#hero" data-go="hero">Katherine Lin <i>— portfolio</i></a>
+  <a class="brand" href="#hero" data-go="hero">Katherine Lin</a>
   <span class="sp"></span>
   <nav class="links" aria-label="Sections"><a href="#work" data-go="work" data-t="Work|作品"></a><a href="#path" data-go="path" data-t="Background|经历"></a><a href="#contact" data-go="contact" data-t="Contact|联系"></a></nav>
+  <button type="button" class="snd" id="snd" aria-pressed="false" aria-label="Music"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="snd-l" id="sndL">Sound off</span></button>
   <div class="lang" role="group" aria-label="Language"><button id="l-en" aria-pressed="true">EN</button><button id="l-zh" aria-pressed="false">中</button></div>
 </header>
 <div class="cur" id="cur"><span id="curLab">View</span></div>
@@ -239,7 +248,7 @@ html.zh .lead{max-width:none}
       </ul>
       <div class="cta"><a class="btn" id="resumeBtn" href="#" target="_blank" rel="noopener"><span data-t="Resume|简历"></span> <b aria-hidden="true">↗</b></a><a class="btn ghost" href="#work" data-go="work"><span data-t="Jump to projects|直接看项目"></span></a></div>
     </div>
-    <div class="photo" id="photo"><img id="photoImg" alt="Katherine Lin" src=""><canvas id="glc" aria-hidden="true"></canvas></div>
+    <div class="photo" id="photo"><img id="photoImg" alt="Katherine Lin" src=""></div>
   </div>
 </section>
 
@@ -276,7 +285,7 @@ html.zh .lead{max-width:none}
         <a class="btn ghost" href="https://github.com/katherine0292" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="fine"><span>© 2026 Shangcheng Lin (Katherine) · 林尚澄</span><span class="tech" data-t="Hand-coded · WebGL shader · GSAP|纯手写 · WebGL 着色器 · GSAP"></span><a href="#hero" data-go="hero" data-t="Back to top ↑|回到顶部 ↑"></a></div>
+    <div class="fine"><span>© 2026 Shangcheng Lin (Katherine) · 林尚澄</span><span class="tech" data-t="Hand-coded · generative music · GSAP|纯手写 · 实时生成的音乐 · GSAP"></span><a href="#hero" data-go="hero" data-t="Back to top ↑|回到顶部 ↑"></a></div>
   </div>
 </footer>
 <script>
@@ -353,7 +362,7 @@ function renderAll() {
   const cv = BASE + (L === "en" ? "Katherine-Lin-Resume-EN.pdf" : "Katherine-Lin-Resume.pdf");
   $("#resumeBtn").href = cv; $("#resume2").href = cv;
   if (!$("#photoImg").getAttribute("src")) $("#photoImg").src = IMG + "profile-cutout-hd.png";
-  latin();
+  latin(); musicUI();
   if (window.__refresh) window.__refresh();
 }
 function setLang(l) {
@@ -365,83 +374,6 @@ $("#copy").onclick = () => { const m = $("#mailText").textContent; (navigator.cl
 
 /* ---------- effects ---------- */
 const HOVER = matchMedia("(hover:hover)").matches;
-
-/* WebGL portrait. The photo develops out of a halftone screen; the cursor (or, when idle, a slow scan)
-   leaves a short trail where the picture turns back into dots with a little chromatic split. */
-function makePhotoGL() {
-  const cv = $("#glc"), img = $("#photoImg");
-  const gl = cv.getContext("webgl", {alpha: true, premultipliedAlpha: true, antialias: false});
-  if (!gl) return null;
-  const VS = "attribute vec2 p;varying vec2 vUv;void main(){vUv=p*.5+.5;gl_Position=vec4(p,0.,1.);}";
-  const FS = `#ifdef GL_FRAGMENT_PRECISION_HIGH
-precision highp float;
-#else
-precision mediump float;
-#endif
-uniform sampler2D uTex;uniform vec2 uRes;uniform float uTime,uIntro;uniform vec3 uP[12];varying vec2 vUv;
-float infl(vec2 uv){float s=0.;for(int i=0;i<12;i++){vec2 d=uv-uP[i].xy;d.x*=uRes.x/uRes.y;s+=uP[i].z*exp(-dot(d,d)*34.);}return clamp(s,0.,1.);}
-vec2 rot(vec2 v,float a){float c=cos(a),s=sin(a);return vec2(c*v.x-s*v.y,s*v.x+c*v.y);}
-void main(){
-  float inf=infl(vUv);
-  vec2 uv=vUv+vec2(sin(vUv.y*26.+uTime*2.2),cos(vUv.x*22.+uTime*1.9))*.0035*inf;
-  float sp=.006*inf;
-  vec4 c=texture2D(uTex,uv);
-  vec3 col=vec3(texture2D(uTex,uv+vec2(sp,0.)).r,c.g,texture2D(uTex,uv-vec2(sp,0.)).b);
-  vec2 px=vUv*uRes;float pitch=5.2,ang=.42;
-  vec2 g=rot(px,ang)/pitch;vec2 id=floor(g);vec2 f=fract(g)-.5;
-  vec2 cpx=rot((id+.5)*pitch,-ang);vec4 sc=texture2D(uTex,cpx/uRes);
-  float lum=dot(sc.rgb/max(sc.a,.001),vec3(.299,.587,.114));
-  float r=clamp((1.-lum)*.62+.06,0.,.7);
-  float dm=smoothstep(r+.09,r-.09,length(f))*sc.a;
-  vec3 ink=mix(vec3(.10,.085,.07),vec3(.85,.47,.29),.2);
-  float rv=smoothstep(0.,.3,uIntro*1.3-(1.-vUv.y));
-  float h=max(inf*.96,1.-rv);
-  vec4 photo=vec4(col,c.a);vec4 ht=vec4(ink*dm,dm);
-  gl_FragColor=mix(photo,ht,h)*smoothstep(0.,.26,vUv.y);
-}`;
-  const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; };
-  const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr);
-  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(pr));
-  gl.useProgram(pr);
-  const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
-  const loc = gl.getAttribLocation(pr, "p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-  const U = n => gl.getUniformLocation(pr, n);
-  const tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
-  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
-  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img); // throws if the image is not same-origin
-  [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]].forEach(a => gl.texParameteri(gl.TEXTURE_2D, a[0], a[1]));
-  gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-
-  const st = {intro: RM ? 1 : 0}, pts = Array.from({length: 12}, () => ({x: -9, y: -9, s: 0})), arr = new Float32Array(36);
-  let pi = 0, last = {x: -9, y: -9}, lastMove = -1e9, lastDrift = 0, tLast = performance.now(), time = 0, vis = true;
-  const add = (x, y, s) => { const p = pts[pi++ % 12]; p.x = x; p.y = y; p.s = s; };
-  const size = () => { const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d); gl.viewport(0, 0, cv.width, cv.height); gl.uniform2f(U("uRes"), r.width, r.height); };
-  size(); addEventListener("resize", () => { size(); if (RM) draw(); });
-  new IntersectionObserver(es => { vis = es[0].isIntersecting; }).observe($("#photo"));
-  addEventListener("pointermove", e => {
-    if (RM) return; const r = cv.getBoundingClientRect(), u = (e.clientX - r.left) / r.width, v = 1 - (e.clientY - r.top) / r.height;
-    if (u < -0.4 || u > 1.4 || v < -0.4 || v > 1.4) return; lastMove = performance.now();
-    if (Math.hypot(u - last.x, v - last.y) > 0.018) { add(u, v, 0.9); last = {x: u, y: v}; }
-  }, {passive: true});
-  function draw() {
-    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
-    pts.forEach((p, i) => { arr[i * 3] = p.x; arr[i * 3 + 1] = p.y; arr[i * 3 + 2] = p.s; });
-    gl.uniform3fv(U("uP"), arr); gl.uniform1f(U("uTime"), time); gl.uniform1f(U("uIntro"), st.intro); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-  }
-  function frame() {
-    const now = performance.now(), dt = Math.min(0.05, (now - tLast) / 1000); tLast = now; if (!vis || RM) return; time += dt;
-    pts.forEach(p => { p.s *= Math.pow(0.12, dt); });
-    if ((now - lastMove > 2600 || !HOVER) && now - lastDrift > 80) { lastDrift = now; add(0.5 + 0.27 * Math.sin(time * 0.7), 0.56 + 0.28 * Math.sin(time * 0.5 + 1.3), 0.42); }
-    draw();
-  }
-  if (!RM) gsap.to(st, {intro: 1, duration: 2.8, delay: 0.4, ease: "power2.inOut"}); else draw();
-  return {frame};
-}
-function initGL() {
-  const img = $("#photoImg");
-  const go = () => { document.body.classList.add("gl-on"); try { const pg = makePhotoGL(); if (pg) gsap.ticker.add(pg.frame); else document.body.classList.remove("gl-on"); } catch (e) { document.body.classList.remove("gl-on"); console.warn("portrait shader off", e); } };
-  img.complete && img.naturalWidth ? go() : img.addEventListener("load", go, {once: true});
-}
 
 /* text that decodes into place (English only) */
 function scramble(el, text, dur) {
@@ -484,6 +416,119 @@ function bindBtns() {
   });
 }
 
+const MUSIC_THEMES = {
+  entrance:{pad:[48,55,59,62,64], arp:[72,74,76,79,83,84], bpm:72, dens:.34, cut:950, bass:36},
+  ai:      {pad:[50,57,61,64,66], arp:[74,76,78,81,85,86], bpm:84, dens:.5,  cut:1500, bass:38},
+  ux:      {pad:[53,60,64,67,69], arp:[72,76,77,79,81,84], bpm:90, dens:.55, cut:1250, bass:41},
+  research:{pad:[45,52,55,59,60], arp:[69,71,72,76,79,81], bpm:66, dens:.3,  cut:820,  bass:33},
+  board:   {pad:[43,50,54,57,62], arp:[67,71,74,78,79,83], bpm:96, dens:.6,  cut:1700, bass:31},
+  about:   {pad:[51,58,62,65,67], arp:[70,74,75,77,79,82], bpm:70, dens:.4,  cut:1050, bass:39}
+};
+const M = {ctx:null, on:false, want:true, theme:"", padGroup:null, next:0, step:0, timer:null};
+const mtof = n => 440 * Math.pow(2, (n - 69) / 12);
+try { M.want = localStorage.getItem("kl-music") === "on"; } catch(_){}
+function musicInit(){
+  if (M.ctx) return;
+  const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+  const c = M.ctx = new AC();
+  M.master = c.createGain(); M.master.gain.value = 0;
+  const comp = c.createDynamicsCompressor(); comp.threshold.value = -20; comp.ratio.value = 3;
+  M.master.connect(comp).connect(c.destination);
+  // reverb from a decaying noise impulse
+  const len = c.sampleRate * 3.6, ir = c.createBuffer(2, len, c.sampleRate);
+  for (let ch = 0; ch < 2; ch++){ const d = ir.getChannelData(ch); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.6); }
+  M.verb = c.createConvolver(); M.verb.buffer = ir;
+  M.wet = c.createGain(); M.wet.gain.value = .55; M.verb.connect(M.wet).connect(M.master);
+  M.dry = c.createGain(); M.dry.gain.value = .8; M.dry.connect(M.master);
+}
+function musicPad(name){
+  const c = M.ctx, t = c.currentTime, th = MUSIC_THEMES[name];
+  const g = c.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.05, t + 3.5);
+  const f = c.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = th.cut; f.Q.value = .6;
+  const lfo = c.createOscillator(), lg = c.createGain(); lfo.frequency.value = .07; lg.gain.value = th.cut * .35; lfo.connect(lg).connect(f.frequency); lfo.start();
+  f.connect(g); g.connect(M.dry); g.connect(M.verb);
+  const oscs = [lfo];
+  th.pad.forEach(n => [-7, 7].forEach(dt => { const o = c.createOscillator(); o.type = "sawtooth"; o.frequency.value = mtof(n); o.detune.value = dt; const og = c.createGain(); og.gain.value = .14; o.connect(og).connect(f); o.start(); oscs.push(o); }));
+  return {g, oscs};
+}
+function musicBell(time, note, vel){
+  const c = M.ctx, o = c.createOscillator(), o2 = c.createOscillator(), g = c.createGain();
+  o.type = "sine"; o.frequency.value = mtof(note); o2.type = "triangle"; o2.frequency.value = mtof(note) * 2.001;
+  const g2 = c.createGain(); g2.gain.value = .18;
+  g.gain.setValueAtTime(0, time); g.gain.linearRampToValueAtTime(.06 * vel, time + .012); g.gain.exponentialRampToValueAtTime(.0001, time + 2.2);
+  o.connect(g); o2.connect(g2).connect(g); g.connect(M.dry); g.connect(M.verb);
+  o.start(time); o2.start(time); o.stop(time + 2.3); o2.stop(time + 2.3);
+}
+function musicBass(time, note, dur){
+  const c = M.ctx, o = c.createOscillator(), g = c.createGain();
+  o.type = "sine"; o.frequency.value = mtof(note);
+  g.gain.setValueAtTime(0, time); g.gain.linearRampToValueAtTime(.07, time + .25); g.gain.setTargetAtTime(0, time + dur * .7, .4);
+  o.connect(g).connect(M.dry); o.start(time); o.stop(time + dur + 2);
+}
+function musicTick(){
+  const c = M.ctx; if (!c || !M.on) return;
+  const th = MUSIC_THEMES[M.theme] || MUSIC_THEMES.entrance, stepDur = 60 / th.bpm / 2;
+  while (M.next < c.currentTime + .25){
+    const k = M.step % 16;
+    if (k === 0) musicBass(M.next, th.bass, stepDur * 16);
+    if (k === 8 && Math.random() < .5) musicBass(M.next, th.bass + 7, stepDur * 8);
+    const accent = k % 4 === 0;
+    if (Math.random() < th.dens * (accent ? 1.4 : .8)){
+      const n = th.arp[(M.step * 3 + Math.floor(Math.random() * 3)) % th.arp.length];
+      musicBell(M.next, n, accent ? 1 : .6);
+    }
+    M.next += stepDur; M.step++;
+  }
+}
+function musicSetTheme(name){
+  if (name === M.theme) return; M.theme = name;
+  if (!M.ctx || !M.on) return;
+  const t = M.ctx.currentTime, old = M.padGroup;
+  if (old){ old.g.gain.cancelScheduledValues(t); old.g.gain.setValueAtTime(old.g.gain.value, t); old.g.gain.linearRampToValueAtTime(0, t + 3); old.oscs.forEach(o => o.stop(t + 3.2)); }
+  M.padGroup = musicPad(name);
+}
+function musicStart(){
+  musicInit(); if (!M.ctx) return;
+  const c = M.ctx;
+  return c.resume().then(() => {
+    if (c.state !== "running" || M.on) return;
+    M.on = true; const t = c.currentTime;
+    M.master.gain.cancelScheduledValues(t); M.master.gain.setValueAtTime(M.master.gain.value, t); M.master.gain.linearRampToValueAtTime(.9, t + 2.5);
+    const name = M.theme || "entrance"; M.theme = ""; musicSetTheme(name);
+    M.next = c.currentTime + .1; M.step = 0; clearInterval(M.timer); M.timer = setInterval(musicTick, 40);
+    musicUI();
+  }).catch(() => {});
+}
+function musicStop(){
+  if (!M.ctx || !M.on){ M.on = false; musicUI(); return; }
+  const c = M.ctx, t = c.currentTime; M.on = false;
+  M.master.gain.cancelScheduledValues(t); M.master.gain.setValueAtTime(M.master.gain.value, t); M.master.gain.linearRampToValueAtTime(0, t + .6);
+  clearInterval(M.timer);
+  setTimeout(() => { if (!M.on){ if (M.padGroup){ M.padGroup.oscs.forEach(o => { try { o.stop(); } catch(_){} }); M.padGroup = null; } c.suspend(); } }, 700);
+  musicUI();
+}
+function musicUI(){
+  const b = $("#snd"); if (!b) return;
+  b.setAttribute("aria-pressed", M.on);
+  b.classList.toggle("wait", M.want && !M.on);
+  const zh = L !== "en";
+  $("#sndL").textContent = M.on ? (zh ? "音乐 开" : "Sound on") : (M.want ? (zh ? "点击开启音乐" : "Tap for sound") : (zh ? "音乐 关" : "Sound off"));
+  b.setAttribute("aria-label", M.on ? (zh ? "关闭音乐" : "Turn music off") : (zh ? "开启音乐" : "Turn music on"));
+}
+$("#snd").addEventListener("click", e => {
+  e.stopPropagation();
+  if (M.on){ M.want = false; musicStop(); } else { M.want = true; musicStart(); }
+  try { localStorage.setItem("kl-music", M.want ? "on" : "off"); } catch(_){}
+  musicUI();
+});
+// first interaction anywhere starts the music if the browser blocked autoplay
+const kick = () => { if (M.want && !M.on) musicStart(); };
+["pointerdown", "keydown", "touchend"].forEach(ev => addEventListener(ev, kick, {capture:true, passive:true}));
+document.addEventListener("visibilitychange", () => { if (!M.ctx) return; if (document.hidden) M.ctx.suspend(); else if (M.on) M.ctx.resume(); });
+
+
+const MUSIC_AT = {hero: "entrance", work: "board", ux: "ux", hw: "ai", rd: "research", path: "about", contact: "about"};
+
 /* ---------- motion ---------- */
 function boot() {
   gsap.registerPlugin(ScrollTrigger);
@@ -524,12 +569,12 @@ function boot() {
     if (!RM) $$(".card .shot").forEach(sh => dyn.push(gsap.fromTo($("img", sh), {yPercent: -3}, {yPercent: 3, ease: "none", scrollTrigger: {trigger: sh, start: "top bottom", end: "bottom top", scrub: true}}).scrollTrigger));
     const sweep = () => $$(".rv,.mk,.card .shot").forEach(el => { if (el._run && !el._done && inView(el)) el._run(); });
     setTimeout(sweep, 700); setTimeout(sweep, 1800); (document.fonts && document.fonts.ready || Promise.resolve()).then(() => setTimeout(sweep, 200));
-    $$("[data-bg]").forEach(s => { const c = s.dataset.bg, on = () => gsap.to(document.body, {backgroundColor: c, duration: 0.7, overwrite: true}); dyn.push(ScrollTrigger.create({trigger: s, start: "top 60%", end: "bottom 60%", onEnter: on, onEnterBack: on})); });
+    $$("[data-bg]").forEach(s => { const c = s.dataset.bg, on = () => gsap.to(document.body, {backgroundColor: c, duration: 0.7, overwrite: true}); const mt = () => { if (MUSIC_AT[s.id]) musicSetTheme(MUSIC_AT[s.id]); }; dyn.push(ScrollTrigger.create({trigger: s, start: "top 40%", end: "bottom 40%", onEnter: () => { on(); mt(); }, onEnterBack: () => { on(); mt(); }})); });
     bindCards(); bindBtns();
     ScrollTrigger.refresh();
   };
   window.__refresh();
-  intro(); initPeek(); initGL();
+  intro(); initPeek();
   { const eb = $(".hero-copy .mono"); if (eb) scramble(eb, eb.textContent, 1.1); }
   const cur = $("#cur");
   if (matchMedia("(hover:hover)").matches) { let cx = 0, cy = 0, tx = 0, ty = 0; addEventListener("pointermove", e => { tx = e.clientX; ty = e.clientY; cur.style.opacity = 1; }, {passive: true}); gsap.ticker.add(() => { cx += (tx - cx) * 0.2; cy += (ty - cy) * 0.2; cur.style.transform = `translate(${cx}px,${cy}px)`; });
