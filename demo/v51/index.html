@@ -55,7 +55,7 @@ section{position:relative}
 .cur.big span{opacity:1;color:var(--paper)}
 .cur.big span{opacity:1}
 #trail{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:39}
-@media(hover:none){.cur,#trail{display:none}}
+@media(hover:none){.cur{display:none}}
 
 .curtain{position:fixed;inset:0;z-index:100;background:var(--paper);transition:opacity .7s var(--ease),visibility .7s}
 .curtain.out{opacity:0;visibility:hidden}
@@ -80,7 +80,9 @@ h1.name{font-size:76px;line-height:1;font-weight:700;letter-spacing:-.035em}
 .photo{position:relative;flex:0 0 460px;width:460px;height:420px;margin-right:0}
 .photo::before{content:"";position:absolute;left:50%;top:50%;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;background:radial-gradient(circle,rgba(217,119,75,.28),rgba(217,119,75,0) 68%)}
 .photo img,.photo svg{position:absolute;left:0;top:0;width:460px;height:420px}
-.photo{-webkit-mask-image:linear-gradient(#000 84%,transparent 100%);mask-image:linear-gradient(#000 84%,transparent 100%)}
+.photo img{-webkit-mask-image:linear-gradient(#000 84%,transparent 100%);mask-image:linear-gradient(#000 84%,transparent 100%)}
+#orbit{position:absolute;left:50%;top:50%;width:780px;height:560px;margin:-280px 0 0 -390px;pointer-events:none;opacity:0;transition:opacity 1.2s var(--ease)}
+#orbit.on{opacity:1}
 .photo svg .lid{transform-box:fill-box}
 .snd{display:inline-flex;align-items:center;gap:8px;height:28px;padding:0 12px 0 10px;border:1px solid rgba(255,255,255,.55);border-radius:99px;font-size:13px;color:#fff}
 .snd .eq{position:relative;display:inline-flex;align-items:flex-end;gap:2px;height:12px}
@@ -215,6 +217,7 @@ html.zh .lead{max-width:none}
   .photo{flex:none;width:300px;height:274px;margin:8px auto 0}
   .photo::before{width:260px;height:260px;margin:-130px 0 0 -130px}
   .photo img,.photo svg{width:300px;height:274px}
+  #orbit{width:508px;height:365px;margin:-182px 0 0 -254px}
   .caps{margin-top:24px}
   .cap{padding:12px 0}.cap h3{font-size:17px}.cap p{font-size:13px}
   .work{padding:48px 0 0}.work h2{font-size:28px}
@@ -228,11 +231,11 @@ html.zh .lead{max-width:none}
   .contact{padding:32px 0 22px}.contact h2{font-size:24px}
   .contact-in{display:block}.actions{margin-top:18px}
 }
-</style>
-</head>
 
 .mgc{display:inline-block;transform-origin:50% 65%;will-change:transform}
 .mgw{display:inline-block;white-space:nowrap}
+</style>
+</head>
 <body>
 <div class="curtain" id="curtain"></div>
 <header class="nav" id="nav">
@@ -261,7 +264,7 @@ html.zh .lead{max-width:none}
       </ul>
       <div class="cta"><a class="btn" id="resumeBtn" href="#" target="_blank" rel="noopener"><span data-t="Resume|简历"></span> <b aria-hidden="true">↗</b></a><a class="btn ghost" href="#work" data-go="work"><span data-t="Jump to projects|直接看项目"></span></a></div>
     </div>
-    <div class="photo" id="photo"><img id="photoImg" alt="Katherine Lin, illustrated portrait" src=""><svg id="eyes" viewBox="0 0 1312 1199" aria-hidden="true"><g class="eye" data-cx="563" data-cy="424.5" transform="translate(563 424.5)"><defs><clipPath id="ecL"><circle r="48"/></clipPath></defs><circle r="48" fill="#fff"/><g class="pupil"><circle r="38" fill="#432322"/><circle class="hl" cx="15" cy="-16" r="11" fill="#fff"/></g><g clip-path="url(#ecL)"><path class="eyelid" d="M-52 -52H52V-52Q0 -44 -52 -52Z" fill="#F5C5AA"/></g><path class="lash" d="" fill="none" stroke="#432322" stroke-width="7" stroke-linecap="round" opacity="0"/></g><g class="eye" data-cx="750.5" data-cy="424.5" transform="translate(750.5 424.5)"><defs><clipPath id="ecR"><circle r="48"/></clipPath></defs><circle r="48" fill="#fff"/><g class="pupil"><circle r="38" fill="#432322"/><circle class="hl" cx="15" cy="-16" r="11" fill="#fff"/></g><g clip-path="url(#ecR)"><path class="eyelid" d="M-52 -52H52V-52Q0 -44 -52 -52Z" fill="#F5C5AA"/></g><path class="lash" d="" fill="none" stroke="#432322" stroke-width="7" stroke-linecap="round" opacity="0"/></g></svg></div>
+    <div class="photo" id="photo"><img id="photoImg" alt="Katherine Lin, illustrated portrait" src=""><svg id="eyes" viewBox="0 0 1312 1199" aria-hidden="true"><g class="eye" data-cx="563" data-cy="424.5" transform="translate(563 424.5)"><defs><clipPath id="ecL"><circle r="48"/></clipPath></defs><circle r="48" fill="#fff"/><g class="pupil"><circle r="38" fill="#432322"/><circle class="hl" cx="15" cy="-16" r="11" fill="#fff"/></g><g clip-path="url(#ecL)"><path class="eyelid" d="M-52 -52H52V-52Q0 -44 -52 -52Z" fill="#F5C5AA"/></g><path class="lash" d="" fill="none" stroke="#432322" stroke-width="7" stroke-linecap="round" opacity="0"/></g><g class="eye" data-cx="750.5" data-cy="424.5" transform="translate(750.5 424.5)"><defs><clipPath id="ecR"><circle r="48"/></clipPath></defs><circle r="48" fill="#fff"/><g class="pupil"><circle r="38" fill="#432322"/><circle class="hl" cx="15" cy="-16" r="11" fill="#fff"/></g><g clip-path="url(#ecR)"><path class="eyelid" d="M-52 -52H52V-52Q0 -44 -52 -52Z" fill="#F5C5AA"/></g><path class="lash" d="" fill="none" stroke="#432322" stroke-width="7" stroke-linecap="round" opacity="0"/></g></svg><canvas id="orbit" aria-hidden="true"></canvas></div>
   </div>
 </section>
 
@@ -551,6 +554,9 @@ function initEyes() {
   let blink = null, nextBlink = performance.now() + 2200;
   hero.addEventListener("pointermove", e => { mx = e.clientX; my = e.clientY; over = true; }, {passive: true});
   hero.addEventListener("pointerleave", () => { over = false; });
+  const fing = e => { const q = e.touches[0]; if (q) { mx = q.clientX; my = q.clientY; over = true; } };
+  hero.addEventListener("touchstart", fing, {passive: true}); hero.addEventListener("touchmove", fing, {passive: true});
+  hero.addEventListener("touchend", () => { over = false; }, {passive: true}); hero.addEventListener("touchcancel", () => { over = false; }, {passive: true});
   new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(hero);
   // closure c: 0 open .. 1 shut. The upper lid sweeps down fast, rests a beat, then lifts more slowly.
   const closure = t => t < 70 ? Math.pow(t / 70, 1.7) : t < 105 ? 1 : t < 285 ? Math.pow(1 - (t - 105) / 180, 2.2) : 0;
@@ -593,9 +599,94 @@ function initEyes() {
   requestAnimationFrame(frame);
 }
 
+/* ---------- 3D around the portrait: tilted halo rings, a laptop, a phone, orbiting cubes and sparkles ---------- */
+function loadJS(src) { return new Promise((res, rej) => { const s = document.createElement("script"); s.src = src; s.onload = res; s.onerror = () => rej(src); document.head.appendChild(s); }); }
+function initOrbit() {
+  const cv = $("#orbit"), hero = $("#hero"), img = $("#photoImg"); if (!cv || !window.THREE) return;
+  const T3 = THREE; let renderer;
+  try { renderer = new T3.WebGLRenderer({canvas: cv, alpha: true, antialias: true}); } catch (e) { return; }
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); renderer.outputEncoding = T3.sRGBEncoding;
+  const scene = new T3.Scene(), cam = new T3.PerspectiveCamera(30, 780 / 560, 0.1, 60); cam.position.set(0, 0, 10.45);
+  const resize = () => { const r = cv.getBoundingClientRect(); if (r.width) { renderer.setSize(r.width, r.height, false); cam.aspect = r.width / r.height; cam.updateProjectionMatrix(); } }; resize(); addEventListener("resize", resize);
+  const C = h => new T3.Color(h).convertSRGBToLinear();
+  const M = (h, r = 0.6, e) => new T3.MeshStandardMaterial({color: C(h), roughness: r, emissive: e ? C(e) : 0x000000, emissiveIntensity: e ? 0.35 : 0});
+  scene.add(new T3.HemisphereLight(C(0xfff3e4), C(0xd7b79b), 0.9));
+  const key = new T3.DirectionalLight(0xffffff, 0.85); key.position.set(3, 6, 8); scene.add(key);
+
+  // an invisible stand-in for the portrait: it writes depth only, so the back half of every orbit hides behind her
+  const PW = 4.6, PH = PW * 914 / 1000;
+  const occ = new T3.Mesh(new T3.PlaneGeometry(PW, PH), new T3.MeshBasicMaterial({colorWrite: false, alphaTest: 0.5}));
+  occ.renderOrder = -1; scene.add(occ);
+  const bindAlpha = () => {
+    const c = document.createElement("canvas"); c.width = 256; c.height = Math.round(256 * 914 / 1000); const g = c.getContext("2d");
+    try { g.drawImage(img, 0, 0, c.width, c.height); const d = g.getImageData(0, 0, c.width, c.height); for (let i = 0; i < d.data.length; i += 4) { const a = d.data[i + 3]; d.data[i] = d.data[i + 1] = d.data[i + 2] = a; d.data[i + 3] = 255; } g.putImageData(d, 0, 0); } catch (e) { return; }
+    occ.material.alphaMap = new T3.CanvasTexture(c); occ.material.needsUpdate = true;
+  };
+  img.complete && img.naturalWidth ? bindAlpha() : img.addEventListener("load", bindAlpha, {once: true});
+
+  const world = new T3.Group(); world.position.y = 0.2; scene.add(world);
+  const ring = (R, tube, col, rx, ry, rz) => { const g = new T3.Group(); g.rotation.set(rx, ry, rz); g.add(new T3.Mesh(new T3.TorusGeometry(R, tube, 10, 180), M(col, 0.35, col))); world.add(g); return g; };
+  const rA = ring(2.75, 0.016, 0xD9774B, 1.28, 0.0, 0.22), rB = ring(2.3, 0.012, 0x7FA880, 1.02, 0.45, -0.5);
+  const bead = (parent, R, col, size) => { const p = new T3.Group(); const m = new T3.Mesh(new T3.SphereGeometry(size, 20, 16), M(col, 0.3, col)); m.position.x = R; p.add(m); parent.add(p); return p; };
+  const bA = bead(rA, 2.75, 0xF2D58E, 0.075), bB = bead(rB, 2.3, 0xF0B8A8, 0.06), bB2 = bead(rB, 2.3, 0xFFFFFF, 0.04); bB2.rotation.z = Math.PI;
+  // a dotted halo
+  const dot = new T3.Group(); dot.rotation.set(1.42, -0.3, 0.1); world.add(dot);
+  for (let i = 0; i < 44; i++) { const a = i / 44 * Math.PI * 2, m = new T3.Mesh(new T3.SphereGeometry(i % 4 === 0 ? 0.04 : 0.022, 10, 8), M(i % 4 === 0 ? 0xF2D58E : 0xFFFFFF, 0.5)); m.position.set(Math.cos(a) * 3.1, Math.sin(a) * 3.1, 0); dot.add(m); }
+
+  // laptop
+  const roundRect = (g, x, y, w, h, r) => { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); };
+  const tex = c => { const t = new T3.CanvasTexture(c); t.encoding = T3.sRGBEncoding; t.anisotropy = 4; return t; };
+  const laptop = new T3.Group();
+  laptop.add(new T3.Mesh(new T3.BoxGeometry(2.3, 0.08, 1.5), M(0xcfd2d6, 0.4)));
+  const lscr = new T3.Group(); lscr.position.set(0, 0.04, -0.72); lscr.rotation.x = -0.28;
+  const lm = new T3.Mesh(new T3.BoxGeometry(2.3, 1.5, 0.06), M(0x2a2a2e, 0.4)); lm.position.y = 0.75; lscr.add(lm);
+  const lc = document.createElement("canvas"); lc.width = 1024; lc.height = 660; const lg = lc.getContext("2d");
+  lg.fillStyle = "#1c1917"; lg.fillRect(0, 0, 1024, 660); ["#ff6b5e", "#ffbd44", "#27c93f"].forEach((c, i) => { lg.fillStyle = c; lg.beginPath(); lg.arc(36 + i * 28, 32, 8, 0, 7); lg.fill(); });
+  lg.fillStyle = "#F3EEE6"; roundRect(lg, 40, 68, 440, 556, 18); lg.fill(); lg.fillStyle = "#fff"; roundRect(lg, 150, 104, 220, 480, 30); lg.fill(); lg.fillStyle = "#D9774B"; roundRect(lg, 172, 150, 176, 30, 15); lg.fill(); lg.fillStyle = "#EDE6DB"; roundRect(lg, 172, 200, 176, 110, 16); lg.fill(); lg.fillStyle = "#7E9F83"; roundRect(lg, 172, 330, 176, 30, 15); lg.fill();
+  [["#F2D58E", 80], ["#9CDCFE", 150], ["#C586C0", 110], ["#CE9178", 190], ["#9CDCFE", 130], ["#7E9F83", 170], ["#F2D58E", 90], ["#C586C0", 200], ["#9CDCFE", 140], ["#CE9178", 120], ["#7E9F83", 180], ["#F2D58E", 100]].forEach((l, i) => { lg.fillStyle = l[0]; roundRect(lg, 530 + (i % 3 === 1 ? 36 : 0), 80 + i * 44, l[1] * 2, 14, 7); lg.fill(); });
+  const ls = new T3.Mesh(new T3.PlaneGeometry(2.14, 1.38), new T3.MeshBasicMaterial({map: tex(lc)})); ls.position.set(0, 0.75, 0.034); lscr.add(ls); laptop.add(lscr);
+  laptop.scale.setScalar(0.5); laptop.position.set(-2.05, -1.6, 0.9); laptop.rotation.set(0.12, 0.55, 0); world.add(laptop);
+
+  // phone
+  const phone = new T3.Group(); phone.add(new T3.Mesh(new T3.BoxGeometry(1.02, 2.1, 0.1), M(0x1b1614, 0.5)));
+  const pc = document.createElement("canvas"); pc.width = 420; pc.height = 912; const pg = pc.getContext("2d"); pg.fillStyle = "#EEF0E2"; pg.fillRect(0, 0, 420, 912);
+  const screen = new T3.Mesh(new T3.PlaneGeometry(0.92, 2.0), new T3.MeshBasicMaterial({map: tex(pc)})); screen.position.z = 0.056; phone.add(screen);
+  new T3.TextureLoader().load(IMG + "circleu-screen.jpg", t => { t.encoding = T3.sRGBEncoding; t.anisotropy = 4; screen.material.map = t; screen.material.needsUpdate = true; }, undefined, () => {});
+  phone.scale.setScalar(0.6); phone.position.set(2.55, 0.8, 0.8); phone.rotation.set(0, -0.5, 0.12); world.add(phone);
+
+  // cubes and sparkles on a loose orbit
+  const cubes = new T3.Group(), cc = [0xD9774B, 0x7E9F83, 0xF2D58E, 0x6F90BC];
+  for (let i = 0; i < 7; i++) { const q = new T3.Mesh(new T3.BoxGeometry(0.16, 0.16, 0.16), M(cc[i % 4], 0.5)); q.userData = {a: i / 7 * Math.PI * 2, r: 2.9 + (i % 3) * 0.18, y: -0.6 + (i % 4) * 0.55}; cubes.add(q); }
+  world.add(cubes);
+  const star = new T3.Shape(); for (let i = 0; i < 8; i++) { const r = i % 2 ? 0.05 : 0.18, a = i / 8 * Math.PI * 2; i ? star.lineTo(Math.sin(a) * r, Math.cos(a) * r) : star.moveTo(Math.sin(a) * r, Math.cos(a) * r); }
+  const sparks = new T3.Group();
+  for (let i = 0; i < 6; i++) { const s = new T3.Mesh(new T3.ExtrudeGeometry(star, {depth: 0.04, bevelEnabled: false}), new T3.MeshStandardMaterial({color: C(i % 2 ? 0xF2D58E : 0xffffff), emissive: C(i % 2 ? 0xF2D58E : 0xffffff), emissiveIntensity: 0.5, roughness: 0.5})); s.userData = {a: i / 6 * Math.PI * 2 + 0.4, r: 2.4 + (i % 2) * 0.55, y: 0.6 + (i % 3) * 0.7}; sparks.add(s); }
+  world.add(sparks);
+
+  let px = 0, py = 0, tx = 0, ty = 0, vis = true, t = 0, last = performance.now();
+  const aim = (x, y) => { const r = hero.getBoundingClientRect(); tx = Math.max(-1, Math.min(1, (x - (r.left + r.width * 0.72)) / (r.width * 0.5))); ty = Math.max(-1, Math.min(1, (y - (r.top + r.height * 0.45)) / (r.height * 0.5))); };
+  hero.addEventListener("pointermove", e => aim(e.clientX, e.clientY), {passive: true});
+  hero.addEventListener("touchmove", e => { const q = e.touches[0]; if (q) aim(q.clientX, q.clientY); }, {passive: true});
+  new IntersectionObserver(es => { vis = es[0].isIntersecting; }).observe(hero);
+  function draw(dt) {
+    t += dt; px += (tx - px) * 0.06; py += (ty - py) * 0.06;
+    world.rotation.y = px * 0.3; world.rotation.x = py * 0.16;
+    bA.rotation.z = t * 0.9; bB.rotation.z = -t * 0.7; bB2.rotation.z = -t * 0.7 + Math.PI; dot.rotation.z = t * 0.22;
+    rA.rotation.z = 0.22 + Math.sin(t * 0.5) * 0.05; rB.rotation.y = 0.45 + Math.cos(t * 0.4) * 0.08;
+    laptop.position.y = -1.6 + Math.sin(t * 1.1) * 0.08; laptop.rotation.y = 0.55 + Math.sin(t * 0.6) * 0.1;
+    phone.position.y = 0.75 + Math.sin(t * 1.3 + 1) * 0.09; phone.rotation.y = -0.5 + Math.sin(t * 0.7) * 0.12;
+    cubes.children.forEach(q => { const a = q.userData.a + t * 0.45; q.position.set(Math.cos(a) * q.userData.r, q.userData.y + Math.sin(t * 1.4 + a) * 0.08, Math.sin(a) * q.userData.r * 0.7); q.rotation.set(t * 0.8, a, 0); });
+    sparks.children.forEach(s => { const a = s.userData.a - t * 0.35; s.position.set(Math.cos(a) * s.userData.r, s.userData.y + Math.sin(t * 1.5 + a) * 0.1, Math.sin(a) * s.userData.r * 0.7); s.rotation.set(0, a, t * 0.6); });
+    renderer.render(scene, cam);
+  }
+  draw(0); cv.classList.add("on");
+  if (RM) return;
+  gsap.ticker.add(() => { const now = performance.now(), dt = Math.min(0.05, (now - last) / 1000); last = now; if (vis) draw(dt); });
+}
+
 /* ---------- pointer: a silk ribbon of warm ink that follows the cursor ---------- */
 function initTrail() {
-  if (!HOVER || RM) return;
+  if (RM) return;
   const cv = $("#trail"), ctx = cv.getContext("2d"); if (!ctx) return;
   let dpr = 1, W = 0, H = 0;
   const size = () => { dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
@@ -604,16 +695,22 @@ function initTrail() {
   let tx = -200, ty = -200, started = false, onCard = 0, onCardT = 0;
   addEventListener("pointermove", e => { tx = e.clientX; ty = e.clientY; if (!started) { started = true; pts.forEach(p => { p.x = tx; p.y = ty; }); } }, {passive: true});
   document.addEventListener("pointerover", e => { onCardT = e.target.closest("[data-cursor]") ? 1 : 0; });
+  let finger = false, release = 0;
+  const touchAt = e => { const q = e.touches[0]; if (!q) return; tx = q.clientX; ty = q.clientY; finger = true; release = 0; if (!started) { started = true; pts.forEach(p => { p.x = tx; p.y = ty; }); } };
+  addEventListener("touchstart", touchAt, {passive: true}); addEventListener("touchmove", touchAt, {passive: true});
+  const lift = () => { finger = false; release = performance.now(); };
+  addEventListener("touchend", lift, {passive: true}); addEventListener("touchcancel", lift, {passive: true});
   document.addEventListener("mouseleave", () => { started = false; ctx.clearRect(0, 0, W, H); });
   const C0 = [217, 119, 75], C1 = [127, 168, 128];
   gsap.ticker.add(() => {
     if (!started) return;
     onCard += (onCardT - onCard) * 0.15;
+    if (!finger && release) { const k = Math.max(0, 1 - (performance.now() - release) / 700); cv.style.opacity = (0.62 * k).toFixed(2); if (k === 0) { started = false; release = 0; ctx.clearRect(0, 0, W, H); return; } }
     pts[0].x += (tx - pts[0].x) * 0.5; pts[0].y += (ty - pts[0].y) * 0.5;
     for (let i = 1; i < N; i++) { pts[i].x += (pts[i - 1].x - pts[i].x) * 0.38; pts[i].y += (pts[i - 1].y - pts[i].y) * 0.38; }
     ctx.clearRect(0, 0, W, H);
     ctx.lineCap = "round"; ctx.lineJoin = "round";
-    const fade = 1 - onCard * 0.85; cv.style.opacity = (0.62 * fade).toFixed(2);
+    const fade = 1 - onCard * 0.85; if (finger || !release) cv.style.opacity = (0.62 * fade).toFixed(2);
     for (let i = N - 1; i > 0; i--) {
       const u = i / N, w = 10 * Math.pow(1 - u, 1.35) + 0.5, a = 1;
       const m = u < 0.5 ? u * 2 : 1, c = C0.map((v, k) => Math.round(v + (C1[k] - v) * m));
@@ -630,7 +727,7 @@ function initTrail() {
 /* ---------- first screen: text swells gently around the pointer, like a spherical magnifier ---------- */
 const MG_SEL = ".hero-copy .lead, .hero-copy .cap h3, .hero-copy .cap p";
 function initMagnify() {
-  if (!HOVER || RM) return;
+  if (RM) return;
   const hc = $(".hero-copy"); if (!hc) return;
   const CJK = /[　-鿿＀-￯]/;
   let chars = [], mx = -999, my = -999, near = false, cachedAt = 0;
@@ -666,7 +763,10 @@ function initMagnify() {
     if (near && performance.now() - cachedAt > 1500) measure();
   }, {passive: true});
   document.addEventListener("mouseleave", () => { near = false; });
-  const R = 120, MAXS = 0.24;
+  const finger = e => { const q = e.touches[0]; if (!q) return; mx = q.clientX; my = q.clientY; const r = hc.getBoundingClientRect(); near = mx > r.left - 60 && mx < r.right + 60 && my > r.top - 60 && my < r.bottom + 60; if (near && performance.now() - cachedAt > 1500) measure(); };
+  addEventListener("touchstart", finger, {passive: true}); addEventListener("touchmove", finger, {passive: true});
+  addEventListener("touchend", () => { near = false; }, {passive: true}); addEventListener("touchcancel", () => { near = false; }, {passive: true});
+  const R = 150, MAXS = 0.3;
   gsap.ticker.add(() => {
     if (!chars.length) return;
     const sy = scrollY;
@@ -679,7 +779,7 @@ function initMagnify() {
       const ns = c.s + (target - c.s) * 0.2;
       if (Math.abs(ns - c.s) > 0.0005 || (target === 1 && c.s !== 1)) {
         c.s = Math.abs(ns - 1) < 0.002 && target === 1 ? 1 : ns;
-        c.el.style.transform = c.s === 1 ? "" : "translateY(" + (-(c.s - 1) * 5).toFixed(2) + "px) scale(" + c.s.toFixed(3) + ")";
+        c.el.style.transform = c.s === 1 ? "" : "translate(" + ((c.x - mx) * (c.s - 1) * 0.55).toFixed(2) + "px," + (-(c.s - 1) * 5).toFixed(2) + "px) scale(" + c.s.toFixed(3) + ")";
       }
     }
   });
@@ -709,6 +809,7 @@ function boot() {
       .fromTo(".photo", {opacity: 0, y: 30, scale: 0.97}, {opacity: 1, y: 0, scale: 1, duration: 1.1, ease: "power3.out"}, 0.35);
   }
   initEyes(); initTrail(); initMagnify();
+  loadJS(BASE + "vendor/three.r128.min.js").then(initOrbit).catch(() => {});
 
   let dyn = [];
   window.__refresh = () => {
