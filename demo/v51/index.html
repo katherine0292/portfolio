@@ -189,6 +189,10 @@ h1.name{--ls:-.035em}.work h2{--ls:-.025em}.dhead h2,.path h2,.contact h2{--ls:-
 .mono,.tile .no,.cap .no,.kp{--fw:700;--ls:.12em}
 html.zh lat{font-weight:var(--fw,400);letter-spacing:var(--ls,normal)}
 html.zh .lead{max-width:none}
+/* returning from a project page: show everything as it was, no intro */
+.js.restored .rv,.js.restored .cap .no,.js.restored .cap h3,.js.restored .cap p,.js.restored .cap .arr,.js.restored .photo{opacity:1!important;transform:none!important}
+.js.restored .mk>i,.js.restored .ln i{transform:none!important}
+.js.restored .card .shot{clip-path:none!important}
 @media(prefers-reduced-motion:reduce){.ticker .tr{animation:none}}
 
 /* ---------- mobile: same layout, fixed smaller sizes ---------- */
@@ -338,7 +342,7 @@ function cardHTML(p) {
   const kind = L === "en" ? nm[1] : nm[2];
   const ctx = L === "en" ? p.context : (z.context || p.context);
   const role = ROLE[p.id] ? ROLE[p.id][L === "en" ? 0 : 1] : (L === "en" ? p.roleS : (z.roleS || p.roleS));
-  return `<a class="card rv" href="${p.live}" target="_blank" rel="noopener" data-cursor="${T("View|查看")}">
+  return `<a class="card rv" href="${p.live}" data-cursor="${T("View|查看")}">
     <span class="shot"><img src="${IMG}${p.img}" alt="${nm[0]}" loading="lazy">${p.feat ? `<span class="kp mono">${T("Key project|重点项目")}</span>` : ""}</span>
     <span class="cap2"><span class="ctx mono">${ctx}</span>
       <span class="ttl"><b>${nm[0]}</b><i>${kind}</i></span>
@@ -574,13 +578,29 @@ function boot() {
     ScrollTrigger.refresh();
   };
   window.__refresh();
-  intro(); initPeek();
-  { const eb = $(".hero-copy .mono"); if (eb) scramble(eb, eb.textContent, 1.1); }
+  if (RESTORE) {
+    const y = +gs_s("kl-y");
+    const go2 = () => { lenis ? lenis.scrollTo(y, {immediate: true, force: true}) : scrollTo(0, y); window.scrollTo(0, y); };
+    go2(); requestAnimationFrame(go2); setTimeout(go2, 250); setTimeout(() => { go2(); ScrollTrigger.refresh(); }, 900);
+    initPeek();
+  } else { intro(); initPeek(); }
+  if (!RESTORE) { const eb = $(".hero-copy .mono"); if (eb) scramble(eb, eb.textContent, 1.1); }
   const cur = $("#cur");
   if (matchMedia("(hover:hover)").matches) { let cx = 0, cy = 0, tx = 0, ty = 0; addEventListener("pointermove", e => { tx = e.clientX; ty = e.clientY; cur.style.opacity = 1; }, {passive: true}); gsap.ticker.add(() => { cx += (tx - cx) * 0.2; cy += (ty - cy) * 0.2; cur.style.transform = `translate(${cx}px,${cy}px)`; });
     document.addEventListener("pointerover", e => { const el = e.target.closest("[data-cursor]"); cur.classList.toggle("big", !!el); if (el) $("#curLab").textContent = el.dataset.cursor; }); }
+  if (RESTORE) $("#curtain").style.transition = "none";
   $("#curtain").classList.add("out");
 }
+
+/* ---------- keep the reading position across project pages ---------- */
+const NAVT = (performance.getEntriesByType && performance.getEntriesByType("navigation")[0] || {}).type;
+const RESTORE = NAVT === "back_forward" && +(gs_s("kl-y") || 0) > 0;
+function gs_s(k) { try { return sessionStorage.getItem(k) } catch (e) { return null } }
+try { history.scrollRestoration = "manual"; } catch (e) {}
+if (RESTORE) document.documentElement.classList.add("restored");
+let _yt = 0;
+addEventListener("scroll", () => { cancelAnimationFrame(_yt); _yt = requestAnimationFrame(() => { try { sessionStorage.setItem("kl-y", String(Math.round(scrollY))); } catch (e) {} }); }, {passive: true});
+addEventListener("pagehide", () => { try { sessionStorage.setItem("kl-y", String(Math.round(scrollY))); } catch (e) {} });
 
 /* ---------- start ---------- */
 (function start() {
