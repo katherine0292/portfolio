@@ -81,7 +81,7 @@ h1.name{font-size:76px;line-height:1;font-weight:700;letter-spacing:-.035em}
 .photo::before{content:"";position:absolute;left:50%;top:50%;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;background:radial-gradient(circle,rgba(217,119,75,.28),rgba(217,119,75,0) 68%)}
 .photo img,.photo svg{position:absolute;left:0;top:0;width:460px;height:420px}
 .photo img{-webkit-mask-image:linear-gradient(#000 84%,transparent 100%);mask-image:linear-gradient(#000 84%,transparent 100%)}
-#orbit{position:absolute;left:290px;top:140px;width:300px;height:280px;margin:0;pointer-events:none;opacity:0;transition:opacity 1.2s var(--ease)}
+#orbit{position:absolute;left:0;top:214px;width:560px;height:206px;margin:0;pointer-events:none;opacity:0;transition:opacity 1.2s var(--ease)}
 #orbit.on{opacity:1}
 .photo svg .lid{transform-box:fill-box}
 .snd{display:inline-flex;align-items:center;gap:8px;height:28px;padding:0 12px 0 10px;border:1px solid rgba(255,255,255,.55);border-radius:99px;font-size:13px;color:#fff}
@@ -217,7 +217,7 @@ html.zh .lead{max-width:none}
   .photo{flex:none;width:300px;height:274px;margin:8px auto 0}
   .photo::before{width:260px;height:260px;margin:-130px 0 0 -130px}
   .photo img,.photo svg{width:300px;height:274px}
-  #orbit{left:190px;top:92px;width:190px;height:180px;margin:0}
+  #orbit{left:-45px;top:140px;width:365px;height:134px;margin:0}
   .caps{margin-top:24px}
   .cap{padding:12px 0}.cap h3{font-size:17px}.cap p{font-size:13px}
   .work{padding:48px 0 0}.work h2{font-size:28px}
@@ -599,35 +599,46 @@ function initEyes() {
   requestAnimationFrame(frame);
 }
 
-/* ---------- 3D beside the portrait: one floating laptop ---------- */
+/* ---------- 3D below her face: a laptop in front, cubes and stars orbiting her torso ---------- */
 function loadJS(src) { return new Promise((res, rej) => { const s = document.createElement("script"); s.src = src; s.onload = res; s.onerror = () => rej(src); document.head.appendChild(s); }); }
 function initOrbit() {
-  const cv = $("#orbit"), hero = $("#hero"), img = $("#photoImg"); if (!cv || !window.THREE) return;
+  const cv = $("#orbit"), hero = $("#hero"), img = $("#photoImg"), photo = $("#photo"); if (!cv || !window.THREE) return;
   const T3 = THREE; let renderer;
   try { renderer = new T3.WebGLRenderer({canvas: cv, alpha: true, antialias: true}); } catch (e) { return; }
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); renderer.outputEncoding = T3.sRGBEncoding;
-  const scene = new T3.Scene(), cam = new T3.PerspectiveCamera(30, 780 / 560, 0.1, 60); cam.position.set(0, 0, 10.45);
-  const resize = () => { const r = cv.getBoundingClientRect(); if (r.width) { renderer.setSize(r.width, r.height, false); cam.aspect = r.width / r.height; cam.updateProjectionMatrix(); } }; resize(); addEventListener("resize", resize);
+  const scene = new T3.Scene(), cam = new T3.PerspectiveCamera(30, 1, 0.1, 60), DIST = 10.45;
   const C = h => new T3.Color(h).convertSRGBToLinear();
-  const M = (h, r = 0.6, e) => new T3.MeshStandardMaterial({color: C(h), roughness: r, emissive: e ? C(e) : 0x000000, emissiveIntensity: e ? 0.35 : 0});
-  scene.add(new T3.HemisphereLight(C(0xfff3e4), C(0xd7b79b), 0.9));
+  const M = (h, r = 0.55, e) => new T3.MeshStandardMaterial({color: C(h), roughness: r, emissive: e ? C(e) : 0x000000, emissiveIntensity: e ? 0.4 : 0});
+  scene.add(new T3.HemisphereLight(C(0xfff3e4), C(0xd7b79b), 0.95));
   const key = new T3.DirectionalLight(0xffffff, 0.85); key.position.set(3, 6, 8); scene.add(key);
+  const world = new T3.Group(); scene.add(world);
 
-  // an invisible stand-in for the portrait: it writes depth only, so the back half of every orbit hides behind her
-  const PW = 4.6, PH = PW * 914 / 1000;
-  const occ = new T3.Mesh(new T3.PlaneGeometry(PW, PH), new T3.MeshBasicMaterial({colorWrite: false, alphaTest: 0.5}));
-  occ.renderOrder = -1; scene.add(occ);
+  // an invisible stand-in for the portrait: depth only, so the far half of every orbit passes behind her
+  const occ = new T3.Mesh(new T3.PlaneGeometry(1, 1), new T3.MeshBasicMaterial({colorWrite: false, alphaTest: 0.5}));
+  occ.renderOrder = -1; world.add(occ);
   const bindAlpha = () => {
-    const c = document.createElement("canvas"); c.width = 256; c.height = Math.round(256 * 914 / 1000); const g = c.getContext("2d");
-    try { g.drawImage(img, 0, 0, c.width, c.height); const d = g.getImageData(0, 0, c.width, c.height); for (let i = 0; i < d.data.length; i += 4) { const a = d.data[i + 3]; d.data[i] = d.data[i + 1] = d.data[i + 2] = a; d.data[i + 3] = 255; } g.putImageData(d, 0, 0); } catch (e) { return; }
+    const c = document.createElement("canvas"); c.width = 256; c.height = Math.round(256 * img.naturalHeight / img.naturalWidth); const g = c.getContext("2d");
+    try { g.drawImage(img, 0, 0, c.width, c.height); const d = g.getImageData(0, 0, c.width, c.height); for (let i = 0; i < d.data.length; i += 4) { const al = d.data[i + 3]; d.data[i] = d.data[i + 1] = d.data[i + 2] = al; d.data[i + 3] = 255; } g.putImageData(d, 0, 0); } catch (e) { return; }
     occ.material.alphaMap = new T3.CanvasTexture(c); occ.material.needsUpdate = true;
   };
   img.complete && img.naturalWidth ? bindAlpha() : img.addEventListener("load", bindAlpha, {once: true});
 
-  const world = new T3.Group(); world.position.y = 0.2; scene.add(world);
-  // laptop
+  // layout comes from the DOM: 1 world unit = PPU css pixels; the origin sits at the portrait's centre
+  let PPU = 100;
+  function layout() {
+    const r = cv.getBoundingClientRect(), p = photo.getBoundingClientRect(); if (!r.width) return;
+    renderer.setSize(r.width, r.height, false);
+    PPU = r.width / 5.6;
+    cam.aspect = r.width / r.height; cam.fov = 2 * Math.atan((r.height / PPU) / 2 / DIST) * 180 / Math.PI; cam.position.set(0, 0, DIST); cam.updateProjectionMatrix();
+    const ox = ((p.left + p.width / 2) - (r.left + r.width / 2)) / PPU, oy = -((p.top + p.height / 2) - (r.top + r.height / 2)) / PPU;
+    world.position.set(ox, oy, 0);
+    occ.scale.set(p.width / PPU, p.height / PPU, 1);
+  }
+  layout(); addEventListener("resize", layout);
+
   const roundRect = (g, x, y, w, h, r) => { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); };
   const tex = c => { const t = new T3.CanvasTexture(c); t.encoding = T3.sRGBEncoding; t.anisotropy = 4; return t; };
+  // laptop, in front of everything
   const laptop = new T3.Group();
   laptop.add(new T3.Mesh(new T3.BoxGeometry(2.3, 0.08, 1.5), M(0xcfd2d6, 0.4)));
   const lscr = new T3.Group(); lscr.position.set(0, 0.04, -0.72); lscr.rotation.x = -0.28;
@@ -637,7 +648,17 @@ function initOrbit() {
   lg.fillStyle = "#F3EEE6"; roundRect(lg, 40, 68, 440, 556, 18); lg.fill(); lg.fillStyle = "#fff"; roundRect(lg, 150, 104, 220, 480, 30); lg.fill(); lg.fillStyle = "#D9774B"; roundRect(lg, 172, 150, 176, 30, 15); lg.fill(); lg.fillStyle = "#EDE6DB"; roundRect(lg, 172, 200, 176, 110, 16); lg.fill(); lg.fillStyle = "#7E9F83"; roundRect(lg, 172, 330, 176, 30, 15); lg.fill();
   [["#F2D58E", 80], ["#9CDCFE", 150], ["#C586C0", 110], ["#CE9178", 190], ["#9CDCFE", 130], ["#7E9F83", 170], ["#F2D58E", 90], ["#C586C0", 200], ["#9CDCFE", 140], ["#CE9178", 120], ["#7E9F83", 180], ["#F2D58E", 100]].forEach((l, i) => { lg.fillStyle = l[0]; roundRect(lg, 530 + (i % 3 === 1 ? 36 : 0), 80 + i * 44, l[1] * 2, 14, 7); lg.fill(); });
   const ls = new T3.Mesh(new T3.PlaneGeometry(2.14, 1.38), new T3.MeshBasicMaterial({map: tex(lc)})); ls.position.set(0, 0.75, 0.034); lscr.add(ls); laptop.add(lscr);
-  laptop.scale.setScalar(0.78); laptop.position.set(-0.15, -0.9, 0.8); laptop.rotation.set(0.1, -0.4, 0); world.add(laptop);
+  laptop.scale.setScalar(0.46); laptop.position.set(1.95, -1.15, 1.3); laptop.rotation.set(0.28, -0.4, 0); world.add(laptop);
+
+  // cubes and stars: a flat loop around her torso, in the lower half only (the face stays clear)
+  const ORB_Y = -0.95;
+  const cubes = new T3.Group(), cc = [0xD9774B, 0x7E9F83, 0xF2D58E, 0x6F90BC];
+  for (let i = 0; i < 6; i++) { const q = new T3.Mesh(new T3.BoxGeometry(0.15, 0.15, 0.15), M(cc[i % 4], 0.5)); q.userData = {a: i / 6 * Math.PI * 2, r: 1.38 + (i % 2) * 0.1, y: ORB_Y + (i % 3 - 1) * 0.26}; cubes.add(q); }
+  world.add(cubes);
+  const star = new T3.Shape(); for (let i = 0; i < 8; i++) { const r = i % 2 ? 0.045 : 0.17, a = i / 8 * Math.PI * 2; i ? star.lineTo(Math.sin(a) * r, Math.cos(a) * r) : star.moveTo(Math.sin(a) * r, Math.cos(a) * r); }
+  const sparks = new T3.Group();
+  for (let i = 0; i < 4; i++) { const s = new T3.Mesh(new T3.ExtrudeGeometry(star, {depth: 0.04, bevelEnabled: false}), new T3.MeshStandardMaterial({color: C(i % 2 ? 0xF2D58E : 0xffffff), emissive: C(i % 2 ? 0xF2D58E : 0xffffff), emissiveIntensity: 0.5, roughness: 0.5})); s.userData = {a: i / 4 * Math.PI * 2 + 0.5, r: 1.3, y: ORB_Y + (i % 2 ? 0.34 : -0.3)}; sparks.add(s); }
+  world.add(sparks);
 
   let px = 0, py = 0, tx = 0, ty = 0, vis = true, t = 0, last = performance.now();
   const aim = (x, y) => { const r = hero.getBoundingClientRect(); tx = Math.max(-1, Math.min(1, (x - (r.left + r.width * 0.72)) / (r.width * 0.5))); ty = Math.max(-1, Math.min(1, (y - (r.top + r.height * 0.45)) / (r.height * 0.5))); };
@@ -646,8 +667,10 @@ function initOrbit() {
   new IntersectionObserver(es => { vis = es[0].isIntersecting; }).observe(hero);
   function draw(dt) {
     t += dt; px += (tx - px) * 0.06; py += (ty - py) * 0.06;
-    world.rotation.y = px * 0.22; world.rotation.x = py * 0.1;
-    laptop.position.y = -0.9 + Math.sin(t * 1.1) * 0.07; laptop.rotation.y = -0.4 + Math.sin(t * 0.6) * 0.07;
+    cubes.children.forEach(q => { const a = q.userData.a + t * 0.5; q.position.set(Math.cos(a) * q.userData.r, q.userData.y + Math.sin(t * 1.4 + a) * 0.05, Math.sin(a) * q.userData.r * 0.62); q.rotation.set(t * 0.8, a, 0); });
+    sparks.children.forEach(s => { const a = s.userData.a - t * 0.38; s.position.set(Math.cos(a) * s.userData.r, s.userData.y + Math.sin(t * 1.5 + a) * 0.05, Math.sin(a) * s.userData.r * 0.62); s.rotation.set(0, 0, t * 0.6); });
+    laptop.position.y = -1.15 + Math.sin(t * 1.1) * 0.05; laptop.rotation.y = -0.4 + Math.sin(t * 0.6) * 0.06 + px * 0.12;
+    cubes.position.x = sparks.position.x = px * 0.06; cubes.position.y = sparks.position.y = py * 0.04;
     renderer.render(scene, cam);
   }
   draw(0); cv.classList.add("on");
