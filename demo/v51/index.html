@@ -49,11 +49,18 @@ section{position:relative}
 .lang{display:flex;gap:2px;padding:2px;border:1px solid rgba(255,255,255,.55);border-radius:99px}
 .lang button{padding:2px 10px;border-radius:99px;font-size:13px;color:#fff;opacity:.75}
 .lang button[aria-pressed=true]{background:#fff;color:#000;opacity:1}
-.cur{position:fixed;left:0;top:0;z-index:40;pointer-events:none;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--ink);display:grid;place-items:center;opacity:0;transition:width .3s var(--ease),height .3s var(--ease),margin .3s var(--ease),background .3s}
-.cur span{font-size:12px;color:var(--paper);opacity:0;transition:opacity .2s}
-.cur.big{width:64px;height:64px;margin:-32px 0 0 -32px;background:var(--terra)}
+.cur{position:fixed;left:0;top:0;z-index:41;pointer-events:none;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:var(--ink);display:grid;place-items:center;opacity:0;transition:width .3s var(--ease),height .3s var(--ease),margin .3s var(--ease),background .3s}
+.cur span{font-size:12px;color:var(--ink);opacity:0;transition:opacity .2s}
+.cur.big{width:80px;height:80px;margin:-40px 0 0 -40px;background:rgba(255,255,255,.3);backdrop-filter:blur(7px) saturate(1.7);-webkit-backdrop-filter:blur(7px) saturate(1.7);border:1px solid rgba(255,255,255,.8);box-shadow:inset 0 0 16px rgba(255,255,255,.6),inset 6px 8px 14px rgba(255,255,255,.5),0 14px 34px rgba(26,22,18,.25)}
+.cur.big span{color:var(--ink);font-weight:700}
 .cur.big span{opacity:1}
-@media(hover:none){.cur{display:none}}
+#trail{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:39}
+@media(hover:none){.cur,#trail{display:none}}
+.lens{position:absolute;left:0;top:0;width:216px;height:216px;margin:-108px 0 0 -108px;border-radius:50%;overflow:hidden;pointer-events:none;z-index:6;opacity:0;background:#EEE9DF;will-change:transform;
+  box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.95),inset 12px 14px 28px rgba(255,255,255,.55),inset -14px -16px 34px rgba(217,119,75,.2),0 26px 54px -12px rgba(26,22,18,.38),0 0 0 1px rgba(26,22,18,.07)}
+.lens::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;background:radial-gradient(120% 80% at 26% 14%,rgba(255,255,255,.6),rgba(255,255,255,0) 44%),radial-gradient(70% 45% at 72% 94%,rgba(217,119,75,.22),transparent 72%)}
+.lens-in{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none;user-select:none}
+@media(hover:none){.lens{display:none}}
 .curtain{position:fixed;inset:0;z-index:100;background:var(--paper);transition:opacity .7s var(--ease),visibility .7s}
 .curtain.out{opacity:0;visibility:hidden}
 
@@ -66,7 +73,7 @@ section{position:relative}
 /* ---------- hero ---------- */
 .hero{padding:96px 0 56px}
 .hero-in{display:flex;align-items:flex-end;justify-content:space-between;gap:32px}
-.hero-copy{flex:0 0 600px;max-width:100%}
+.hero-copy{position:relative;flex:0 0 600px;max-width:100%}
 .hero-copy .mono{display:block;color:var(--terra);margin-bottom:18px}
 h1.name{font-size:76px;line-height:1;font-weight:700;letter-spacing:-.035em}
 .ln{display:block;overflow:hidden;padding-bottom:6px}
@@ -236,6 +243,7 @@ html.zh .lead{max-width:none}
   <button type="button" class="snd" id="snd" aria-pressed="false" aria-label="Music"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="snd-l" id="sndL">Sound off</span></button>
   <div class="lang" role="group" aria-label="Language"><button id="l-en" aria-pressed="true">EN</button><button id="l-zh" aria-pressed="false">中</button></div>
 </header>
+<canvas id="trail" aria-hidden="true"></canvas>
 <div class="cur" id="cur"><span id="curLab">View</span></div>
 <div class="peek" id="peek" aria-hidden="true"><img alt=""><img alt=""><img alt=""></div>
 
@@ -254,7 +262,7 @@ html.zh .lead{max-width:none}
       </ul>
       <div class="cta"><a class="btn" id="resumeBtn" href="#" target="_blank" rel="noopener"><span data-t="Resume|简历"></span> <b aria-hidden="true">↗</b></a><a class="btn ghost" href="#work" data-go="work"><span data-t="Jump to projects|直接看项目"></span></a></div>
     </div>
-    <div class="photo" id="photo"><img id="photoImg" alt="Katherine Lin, illustrated portrait" src=""><svg id="eyes" viewBox="0 0 1312 1199" aria-hidden="true"><g class="eye" data-cx="563" data-cy="424.5" transform="translate(563 424.5)"><g class="lid"><circle r="48" fill="#fff"/><g class="pupil"><circle r="38" fill="#432322"/><circle class="hl" cx="15" cy="-16" r="11" fill="#fff"/></g></g><path class="lash" d="M-40 2 Q0 12 40 2" fill="none" stroke="#432322" stroke-width="8" stroke-linecap="round" opacity="0"/></g><g class="eye" data-cx="750.5" data-cy="424.5" transform="translate(750.5 424.5)"><g class="lid"><circle r="48" fill="#fff"/><g class="pupil"><circle r="38" fill="#432322"/><circle class="hl" cx="15" cy="-16" r="11" fill="#fff"/></g></g><path class="lash" d="M-40 2 Q0 12 40 2" fill="none" stroke="#432322" stroke-width="8" stroke-linecap="round" opacity="0"/></g></svg></div>
+    <div class="photo" id="photo"><img id="photoImg" alt="Katherine Lin, illustrated portrait" src=""><svg id="eyes" viewBox="0 0 1312 1199" aria-hidden="true"><g class="eye" data-cx="563" data-cy="424.5" transform="translate(563 424.5)"><defs><clipPath id="ecL"><circle r="48"/></clipPath></defs><circle r="48" fill="#fff"/><g class="pupil"><circle r="38" fill="#432322"/><circle class="hl" cx="15" cy="-16" r="11" fill="#fff"/></g><g clip-path="url(#ecL)"><path class="eyelid" d="M-52 -52H52V-52Q0 -44 -52 -52Z" fill="#F5C5AA"/></g><path class="lash" d="" fill="none" stroke="#432322" stroke-width="7" stroke-linecap="round" opacity="0"/></g><g class="eye" data-cx="750.5" data-cy="424.5" transform="translate(750.5 424.5)"><defs><clipPath id="ecR"><circle r="48"/></clipPath></defs><circle r="48" fill="#fff"/><g class="pupil"><circle r="38" fill="#432322"/><circle class="hl" cx="15" cy="-16" r="11" fill="#fff"/></g><g clip-path="url(#ecR)"><path class="eyelid" d="M-52 -52H52V-52Q0 -44 -52 -52Z" fill="#F5C5AA"/></g><path class="lash" d="" fill="none" stroke="#432322" stroke-width="7" stroke-linecap="round" opacity="0"/></g></svg></div>
   </div>
 </section>
 
@@ -535,21 +543,34 @@ document.addEventListener("visibilitychange", () => { if (!M.ctx) return; if (do
 
 const MUSIC_AT = {hero: "entrance", work: "board", ux: "ux", hw: "ai", rd: "research", path: "about", contact: "about"};
 
-/* ---------- the portrait's eyes: follow the pointer over the first screen, blink now and then ---------- */
+/* ---------- the portrait's eyes: follow the pointer over the first screen, blink like a person ---------- */
 function initEyes() {
   const svg = $("#eyes"), hero = $("#hero"); if (!svg || !hero) return;
   const MAX = 9;   // pupil travel in image units (white ring leaves 10)
-  const eyes = $$(".eye", svg).map(g => ({g, pup: $(".pupil", g), lid: $(".lid", g), lash: $(".lash", g), cx: +g.dataset.cx, cy: +g.dataset.cy, x: 0, y: 0}));
-  let mx = 0, my = 0, over = false, tx = 0, ty = 0, nextGlance = 0, nextBlink = performance.now() + 1800, blinkT0 = -1, blinks = 1, visible = true;
+  const eyes = $$(".eye", svg).map((g, i) => ({g, pup: $(".pupil", g), lid: $(".eyelid", g), lash: $(".lash", g), cx: +g.dataset.cx, cy: +g.dataset.cy, x: 0, y: 0, lag: i * 7}));
+  let mx = 0, my = 0, over = false, tx = 0, ty = 0, nextGlance = 0, visible = true;
+  let blink = null, nextBlink = performance.now() + 2200;
   hero.addEventListener("pointermove", e => { mx = e.clientX; my = e.clientY; over = true; }, {passive: true});
   hero.addEventListener("pointerleave", () => { over = false; });
   new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(hero);
-  const setLid = (s) => eyes.forEach(e => { e.lid.setAttribute("transform", "scale(1 " + s + ")"); e.lash.setAttribute("opacity", s < 0.35 ? 1 : 0); });
+  // closure c: 0 open .. 1 shut. The upper lid sweeps down fast, rests a beat, then lifts more slowly.
+  const closure = t => t < 70 ? Math.pow(t / 70, 1.7) : t < 105 ? 1 : t < 285 ? Math.pow(1 - (t - 105) / 180, 2.2) : 0;
+  function setLid(e, c) {
+    const h = -52 + c * 108, ly = Math.min(h, 13);
+    e.lid.setAttribute("d", "M-52 -52H52V" + h.toFixed(1) + "Q0 " + (h + 7 * (1 - c * 0.4)).toFixed(1) + " -52 " + h.toFixed(1) + "Z");
+    e.lash.setAttribute("d", "M-45 " + (ly - 1).toFixed(1) + "Q0 " + (ly + 10).toFixed(1) + " 45 " + (ly - 1).toFixed(1));
+    e.lash.setAttribute("opacity", c > 0.08 ? Math.min(1, c * 1.6).toFixed(2) : 0);
+  }
+  const startBlink = (now, double) => { blink = {t0: now, double}; };
   function frame(now) {
     requestAnimationFrame(frame); if (!visible || RM) return;
     const r = svg.getBoundingClientRect(), k = r.width / 1312;
     // idle: small random glances when the pointer is not over the first screen (also on touch screens)
-    if (!over && now > nextGlance) { nextGlance = now + 1500 + Math.random() * 2600; tx = (Math.random() - 0.5) * 12; ty = (Math.random() - 0.5) * 7; }
+    if (!over && now > nextGlance) {
+      nextGlance = now + 1600 + Math.random() * 2800; const nx = (Math.random() - 0.5) * 12, ny = (Math.random() - 0.5) * 7;
+      if (Math.hypot(nx - tx, ny - ty) > 7 && !blink && Math.random() < 0.4) startBlink(now, false);   // people often blink as the gaze jumps
+      tx = nx; ty = ny;
+    }
     eyes.forEach(e => {
       let gx = tx, gy = ty;
       if (over) {
@@ -559,15 +580,79 @@ function initEyes() {
       e.x += (gx - e.x) * 0.16; e.y += (gy - e.y) * 0.16;
       e.pup.setAttribute("transform", "translate(" + e.x.toFixed(2) + " " + e.y.toFixed(2) + ")");
     });
-    // blink
-    if (blinkT0 < 0 && now > nextBlink) { blinkT0 = now; }
-    if (blinkT0 >= 0) {
-      const p = (now - blinkT0) / 170;
-      if (p >= 1) { setLid(1); blinkT0 = -1; if (blinks === 1 && Math.random() < 0.25) { blinks = 2; nextBlink = now + 120; } else { blinks = 1; nextBlink = now + 2200 + Math.random() * 3400; } }
-      else setLid(1 - 0.94 * Math.sin(p * Math.PI));
+    if (!blink && now > nextBlink) startBlink(now, Math.random() < 0.15);
+    if (blink) {
+      const t = now - blink.t0;
+      eyes.forEach(e => setLid(e, closure(Math.max(0, t - e.lag))));
+      if (t > 285 + eyes[eyes.length - 1].lag) {
+        eyes.forEach(e => setLid(e, 0));
+        if (blink.double) { blink = {t0: now + 90, double: false}; }
+        else { blink = null; nextBlink = now + 2800 + Math.random() * 3800; }
+      }
     }
   }
   requestAnimationFrame(frame);
+}
+
+/* ---------- pointer: a silk ribbon of warm ink that follows the cursor ---------- */
+function initTrail() {
+  if (!HOVER || RM) return;
+  const cv = $("#trail"), ctx = cv.getContext("2d"); if (!ctx) return;
+  let dpr = 1, W = 0, H = 0;
+  const size = () => { dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+  size(); addEventListener("resize", size);
+  const N = 30, pts = Array.from({length: N}, () => ({x: -200, y: -200}));
+  let tx = -200, ty = -200, started = false, onCard = 0, onCardT = 0;
+  addEventListener("pointermove", e => { tx = e.clientX; ty = e.clientY; if (!started) { started = true; pts.forEach(p => { p.x = tx; p.y = ty; }); } }, {passive: true});
+  document.addEventListener("pointerover", e => { onCardT = e.target.closest("[data-cursor]") ? 1 : 0; });
+  document.addEventListener("mouseleave", () => { started = false; ctx.clearRect(0, 0, W, H); });
+  const C0 = [217, 119, 75], C1 = [127, 168, 128];
+  gsap.ticker.add(() => {
+    if (!started) return;
+    onCard += (onCardT - onCard) * 0.15;
+    pts[0].x += (tx - pts[0].x) * 0.5; pts[0].y += (ty - pts[0].y) * 0.5;
+    for (let i = 1; i < N; i++) { pts[i].x += (pts[i - 1].x - pts[i].x) * 0.38; pts[i].y += (pts[i - 1].y - pts[i].y) * 0.38; }
+    ctx.clearRect(0, 0, W, H);
+    ctx.lineCap = "round"; ctx.lineJoin = "round";
+    const fade = 1 - onCard * 0.85; cv.style.opacity = (0.62 * fade).toFixed(2);
+    for (let i = N - 1; i > 0; i--) {
+      const u = i / N, w = 10 * Math.pow(1 - u, 1.35) + 0.5, a = 1;
+      const m = u < 0.5 ? u * 2 : 1, c = C0.map((v, k) => Math.round(v + (C1[k] - v) * m));
+      ctx.strokeStyle = "rgba(" + c[0] + "," + c[1] + "," + c[2] + "," + a.toFixed(3) + ")";
+      ctx.lineWidth = w;
+      ctx.beginPath();
+      const p0 = pts[i], p1 = pts[i - 1], p2 = pts[Math.max(0, i - 2)];
+      ctx.moveTo((p0.x + p1.x) / 2, (p0.y + p1.y) / 2); ctx.quadraticCurveTo(p1.x, p1.y, (p1.x + p2.x) / 2, (p1.y + p2.y) / 2);
+      ctx.stroke();
+    }
+  });
+}
+
+/* ---------- first screen: a liquid-glass lens that magnifies the text near the pointer ---------- */
+function initLens() {
+  if (!HOVER || RM) return;
+  const hc = $(".hero-copy"); if (!hc) return;
+  const R = 108, S = 1.6;
+  const lens = document.createElement("div"); lens.className = "lens"; lens.setAttribute("aria-hidden", "true");
+  const inn = document.createElement("div"); inn.className = "lens-in"; lens.appendChild(inn); hc.appendChild(lens);
+  const sync = () => { inn.innerHTML = ""; [...hc.children].forEach(c => { if (c !== lens) { const k = c.cloneNode(true); k.removeAttribute("id"); k.querySelectorAll("[id]").forEach(n => n.removeAttribute("id")); inn.appendChild(k); } }); inn.style.width = hc.offsetWidth + "px"; };
+  let x = 0, y = 0, tx = 0, ty = 0, vis = 0, tv = 0, vx = 0, vy = 0;
+  addEventListener("pointermove", e => {
+    const r = hc.getBoundingClientRect(), near = e.clientX > r.left - 24 && e.clientX < r.right + 24 && e.clientY > r.top - 24 && e.clientY < r.bottom + 24;
+    if (near && tv === 0) { sync(); x = tx = e.clientX - r.left; y = ty = e.clientY - r.top; }
+    tv = near ? 1 : 0; if (near) { tx = e.clientX - r.left; ty = e.clientY - r.top; }
+  }, {passive: true});
+  document.addEventListener("mouseleave", () => { tv = 0; });
+  gsap.ticker.add(() => {
+    vis += (tv - vis) * 0.16; if (vis < 0.003 && tv === 0) { lens.style.opacity = 0; return; }
+    const px = x, py = y; x += (tx - x) * 0.24; y += (ty - y) * 0.24;
+    vx += ((x - px) - vx) * 0.3; vy += ((y - py) - vy) * 0.3;
+    const sp = Math.min(Math.hypot(vx, vy), 26), ang = Math.atan2(vy, vx) * 180 / Math.PI, st = 1 + sp * 0.012;
+    const sc = 0.35 + 0.65 * vis;
+    lens.style.opacity = Math.min(1, vis * 1.4);
+    lens.style.transform = "translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px) rotate(" + ang.toFixed(1) + "deg) scale(" + (sc * st).toFixed(3) + "," + (sc / st).toFixed(3) + ") rotate(" + (-ang).toFixed(1) + "deg)";
+    inn.style.transform = "translate(" + (R - x * S).toFixed(1) + "px," + (R - y * S).toFixed(1) + "px) scale(" + S + ")";
+  });
 }
 
 /* ---------- motion ---------- */
@@ -592,7 +677,7 @@ function boot() {
       .fromTo(".cta", {opacity: 0, y: 12}, {opacity: 1, y: 0, duration: 0.6}, 1.2)
       .fromTo(".photo", {opacity: 0, y: 30, scale: 0.97}, {opacity: 1, y: 0, scale: 1, duration: 1.1, ease: "power3.out"}, 0.35);
   }
-  initEyes();
+  initEyes(); initTrail(); initLens();
 
   let dyn = [];
   window.__refresh = () => {
