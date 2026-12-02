@@ -1,0 +1,657 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Katherine Lin Portfolio</title>
+<meta name="description" content="Katherine Lin: AI product and UX designer. Eight projects across UI/UX and AI products, interactive installations and hardware, and user research and data.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+/*
+  v50 · One-page story
+  Hero (real cut-out on a clay plinth, 3D props) → About in three beats → bridge (she scrolls away with the page)
+  → three domains of work → background → contact (avatar waves again).
+  Committed look: warm paper, ink, clay accents (terracotta, sage, sky). Each domain tints the page; the 3D scene follows.
+*/
+:root{
+  --paper:#F3EEE6; --ink:#1A1612; --ink2:#5F564C; --ink3:#948A7E; --line:rgba(26,22,18,.14);
+  --terra:#D9774B; --sage:#7E9F83; --sky:#6F90BC; --butter:#F2D58E; --blush:#F0B8A8;
+  --ux:#F7DFCD; --hw:#DCE8D5; --rd:#D8E3F0; --dark:#17130F;
+  --f:"Carlito","Calibri","Noto Sans SC",-apple-system,"PingFang SC","Helvetica Neue",Arial,sans-serif;
+  --serif:"Carlito","Calibri","Noto Sans SC","PingFang SC",Arial,sans-serif;
+  --mono:"Carlito","Calibri","Noto Sans SC","PingFang SC",Arial,sans-serif;
+  --ease:cubic-bezier(.22,.8,.2,1);
+  --side:max(20px,env(safe-area-inset-left,0px));
+  --gutter:clamp(20px,7vw,140px);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 var(--f);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+h1,h2,h3,h4,p,figure,ul{margin:0}
+ul{padding:0;list-style:none}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--terra);outline-offset:3px;border-radius:8px}
+.mono{font-family:var(--mono);font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+html.zh .mono{letter-spacing:.06em}
+.u{display:inline-block;text-wrap:balance}.u.nb{white-space:nowrap}
+p,li{text-wrap:balance}
+
+/* ---------- canvas, guide ---------- */
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:5;pointer-events:none}
+.no-gl #gl{display:none}
+.guide{position:fixed;z-index:6;left:var(--gl,24px);bottom:var(--gb,150px);pointer-events:none;opacity:0;transform:translateY(8px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.guide.on{opacity:1;transform:none}
+.guide span{display:block;max-width:176px;padding:8px 14px;border-radius:14px 14px 14px 4px;background:var(--ink);color:var(--paper);font-size:13px;line-height:1.35;box-shadow:0 10px 30px rgba(26,22,18,.25)}
+@media(max-width:820px){.guide{display:none}}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;inset:0 0 auto;z-index:30;display:flex;align-items:center;gap:20px;padding:16px var(--gutter);mix-blend-mode:difference;color:#fff;pointer-events:none}
+.nav>*{pointer-events:auto}
+.nav .brand{text-decoration:none;font-size:15px;white-space:nowrap}
+.nav .brand i{font-family:var(--serif);font-size:18px;opacity:.7}
+.nav .sp{flex:1}
+.nav .links{display:flex;gap:26px;font-size:14px}
+.nav .links a{text-decoration:none;opacity:.85;position:relative}
+.nav .links a:hover{opacity:1}
+.lang{display:flex;gap:2px;padding:3px;border:1px solid rgba(255,255,255,.5);border-radius:99px}
+.lang button{padding:3px 11px;border-radius:99px;font-size:13px;color:#fff;opacity:.75}
+.lang button[aria-pressed=true]{background:#fff;color:#000;opacity:1}
+@media(max-width:700px){.nav .links{display:none}}
+.rail{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:25;display:none;flex-direction:column;gap:6px;mix-blend-mode:difference}
+.rail a{display:flex;justify-content:flex-end;align-items:center;gap:10px;height:18px;text-decoration:none;color:#fff;font-family:var(--mono);font-size:10px;letter-spacing:.12em}
+.rail a span{opacity:0;transform:translateX(6px);transition:.3s var(--ease)}
+.rail a:hover span,.rail a.on span{opacity:.9;transform:none}
+.rail a i{width:6px;height:6px;border-radius:50%;background:#fff;opacity:.5;transition:.3s var(--ease)}
+.rail a.on i{height:20px;border-radius:4px;opacity:1}
+@media(min-width:1100px){.rail{display:flex}}
+
+/* cursor */
+.cur{position:fixed;left:0;top:0;z-index:40;pointer-events:none;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--ink);mix-blend-mode:normal;transition:width .3s var(--ease),height .3s var(--ease),margin .3s var(--ease),background .3s;display:grid;place-items:center;opacity:0}
+.cur span{font-size:12px;color:var(--paper);opacity:0;transition:opacity .2s;white-space:nowrap}
+.cur.big{width:92px;height:92px;margin:-46px 0 0 -46px;background:var(--terra)}
+.cur.big span{opacity:1}
+@media(hover:none){.cur{display:none}}
+
+/* curtain */
+.curtain{position:fixed;inset:0;z-index:100;background:var(--paper);display:grid;place-items:center;transition:opacity .8s var(--ease),visibility .8s;color:var(--ink2)}
+.curtain.out{opacity:0;visibility:hidden}
+
+/* ---------- hero ---------- */
+section{position:relative}
+.hero{min-height:100svh;padding:110px var(--gutter) 40px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.giant{position:absolute;left:var(--gutter);top:11vh;font-family:var(--serif);font-weight:400;font-size:clamp(80px,15vw,250px);line-height:.82;letter-spacing:-.035em;color:var(--ink);z-index:1}
+.giant span{display:block}
+.giant span:nth-child(2){margin-left:.04em}
+.hero-copy{position:relative;z-index:2;max-width:480px;margin-bottom:clamp(60px,10vh,120px)}
+.hero-copy .mono{color:var(--terra);display:block;margin-bottom:14px}
+.hero-copy p.lead{font-size:clamp(17px,1.5vw,21px);font-weight:300;line-height:1.5;color:var(--ink)}
+.hero-cta{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:99px;background:var(--ink);color:var(--paper);text-decoration:none;font-size:15px;transition:transform .35s var(--ease),background .3s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px);background:var(--terra)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.ghost:hover{background:var(--ink);color:var(--paper)}
+.ticker{position:absolute;left:0;right:0;bottom:0;border-top:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:12px 0;z-index:2;background:linear-gradient(transparent,rgba(243,238,230,.7))}
+.ticker .tr{display:inline-flex;gap:40px;animation:tk 40s linear infinite;padding-left:40px}
+.ticker span{color:var(--ink2)}
+.ticker span::after{content:"✦";margin-left:40px;color:var(--terra)}
+@keyframes tk{to{transform:translateX(-50%)}}
+.hero-fallback{display:none;position:absolute;right:6vw;bottom:0;height:70vh;z-index:1}
+.no-gl .hero-fallback{display:block}
+@media(max-width:820px){
+  .giant{top:12vh;font-size:clamp(72px,24vw,140px)}
+  .hero{padding-top:90px}
+  .hero-copy{max-width:100%}
+  .hero-copy p.lead{background:rgba(243,238,230,.78);backdrop-filter:blur(8px);padding:10px 12px;border-radius:14px;margin-left:-12px}
+}
+
+/* ---------- about (pinned) ---------- */
+.about{height:100svh;overflow:hidden}
+.about-in{height:100%;padding:90px var(--gutter) 60px;display:grid;align-content:center;position:relative}
+.beats{position:relative;max-width:540px;min-height:380px;z-index:2}
+.beat{position:absolute;inset:0 auto auto 0;opacity:0;transform:translateY(24px);pointer-events:none}
+.beat .mono{color:var(--ink2);display:flex;gap:14px;align-items:center;margin-bottom:22px}
+.beat .mono i{display:block;height:1px;width:56px;background:var(--ink3)}
+.beat h2{font-family:var(--serif);font-weight:400;font-size:clamp(38px,4.8vw,78px);line-height:1.02;letter-spacing:-.02em}
+html.zh .beat h2{font-weight:500;letter-spacing:0;line-height:1.2;font-size:clamp(32px,4vw,60px)}
+.beat p.mono{font-size:12.5px;max-width:none;margin-top:0;font-weight:400;color:var(--ink2)}
+.beat p{margin-top:20px;font-size:clamp(16px,1.35vw,19px);font-weight:300;color:var(--ink2);max-width:36ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.chip{padding:7px 14px;border-radius:99px;border:1px solid var(--line);font-size:13px;white-space:nowrap;background:rgba(255,255,255,.35)}
+.chip.s{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.about-meta{position:absolute;left:var(--gutter);bottom:34px;display:flex;gap:14px;align-items:center;color:var(--ink2);z-index:2}
+.dotsb{display:flex;gap:6px}.dotsb i{width:22px;height:3px;border-radius:2px;background:var(--line);transition:background .3s,width .3s}.dotsb i.on{background:var(--ink);width:40px}
+@media(max-width:820px){
+  .about-in{align-content:end;padding-bottom:90px}
+  .beats{min-height:330px;max-width:100%}
+  .beat{background:rgba(243,238,230,.82);backdrop-filter:blur(10px);margin:0 -12px;padding:14px 12px;border-radius:20px}
+  .beat h2{font-size:clamp(30px,8.4vw,44px)}
+  .about-meta{left:var(--gutter);bottom:26px}
+}
+
+/* ---------- bridge ---------- */
+.bridge{padding:clamp(90px,14vw,200px) var(--gutter) clamp(60px,8vw,120px)}
+.bridge h2{font-family:var(--serif);font-weight:400;font-size:clamp(44px,8vw,128px);line-height:.98;letter-spacing:-.03em;max-width:12em}
+html.zh .bridge h2{font-weight:500;letter-spacing:0;line-height:1.15;font-size:clamp(36px,6vw,92px)}
+.bridge .lede{margin-top:22px;max-width:46ch;color:var(--ink2);font-size:clamp(16px,1.4vw,20px);font-weight:300}
+.tiles{display:grid;gap:16px;margin-top:clamp(40px,6vw,80px);grid-template-columns:1fr}
+@media(min-width:900px){.tiles{grid-template-columns:repeat(3,1fr)}}
+.tile{position:relative;display:flex;flex-direction:column;gap:14px;padding:26px;border-radius:30px;background:var(--c);text-decoration:none;min-height:300px;overflow:hidden;transition:transform .5s var(--ease)}
+.tile:hover{transform:translateY(-6px)}
+.tile .no{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--ink2)}
+.tile h3{font-family:var(--serif);font-weight:400;font-size:clamp(30px,3vw,44px);line-height:1.05;letter-spacing:-.01em;max-width:11em}
+html.zh .tile h3{font-weight:500;line-height:1.2;letter-spacing:0}
+.tile p{font-size:14.5px;color:var(--ink2);max-width:34ch}
+.tile .ths{display:flex;margin-top:auto;padding-top:10px}
+.tile .ths img{width:84px;height:56px;object-fit:cover;border-radius:12px;border:3px solid var(--c);margin-right:-14px;transition:transform .5s var(--ease)}
+.tile:hover .ths img:nth-child(1){transform:translateY(-6px) rotate(-4deg)}
+.tile:hover .ths img:nth-child(2){transform:translateY(-10px)}
+.tile:hover .ths img:nth-child(3){transform:translateY(-6px) rotate(4deg)}
+.tile .cnt{position:absolute;right:22px;top:18px;font-family:var(--serif);font-size:64px;line-height:1;color:rgba(26,22,18,.12)}
+
+/* ---------- domains ---------- */
+.domain{padding:clamp(70px,10vw,140px) var(--gutter)}
+.dhead{display:grid;gap:14px;margin-bottom:clamp(30px,4.5vw,64px);max-width:1160px}
+.dhead .mono{color:var(--ink2);display:flex;gap:12px;align-items:center}
+.dhead .mono b{font-weight:500;color:var(--ink)}
+.dhead p.mono{font-size:12.5px;max-width:none;font-weight:400}
+.dhead h2{font-family:var(--serif);font-weight:400;font-size:clamp(44px,7vw,112px);line-height:.98;letter-spacing:-.03em;max-width:12em}
+html.zh .dhead h2{font-weight:500;letter-spacing:0;line-height:1.15;font-size:clamp(36px,5.4vw,84px)}
+.dhead p{max-width:50ch;color:var(--ink2);font-size:clamp(16px,1.4vw,20px);font-weight:300}
+.dhead .chips{margin-top:6px}
+.cards{display:grid;gap:clamp(34px,4.5vw,64px) clamp(18px,3vw,44px);grid-template-columns:1fr;max-width:1160px}
+@media(min-width:760px){.cards{grid-template-columns:1fr 1fr}.card.wide{grid-column:1/-1}}
+.card{display:block;text-decoration:none;color:inherit}
+.card .shot{position:relative;display:block;border-radius:24px;overflow:hidden;aspect-ratio:16/10.5;background:rgba(26,22,18,.06);box-shadow:0 36px 70px -40px rgba(26,22,18,.5);transition:transform .7s var(--ease),box-shadow .7s var(--ease)}
+.card.wide .shot{aspect-ratio:21/9}
+.card:hover .shot{transform:translateY(-6px);box-shadow:0 50px 80px -40px rgba(26,22,18,.55)}
+.card .shot img{position:absolute;inset:-6% 0;width:100%;height:112%;object-fit:cover;will-change:transform}
+.card .kp{position:absolute;left:14px;top:14px;padding:6px 12px;border-radius:99px;background:var(--ink);color:var(--paper)}
+.cap{position:relative;display:grid;gap:4px;padding:18px 54px 0 2px}
+.cap .ctx{color:var(--ink2);display:block;text-wrap:balance}
+.cap .ttl{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:6px}
+.cap .ttl b{font-family:var(--serif);font-weight:400;font-size:clamp(34px,3.4vw,50px);line-height:1;letter-spacing:-.02em}
+html.zh .cap .ttl b{font-weight:500;letter-spacing:0}
+.cap .ttl i{font-style:normal;color:var(--terra);font-size:15px}
+.cap .role{color:var(--ink2);font-size:15px;margin-top:4px}
+.cap .go{position:absolute;right:0;top:20px;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:18px;transition:.4s var(--ease)}
+.card:hover .go{background:var(--ink);color:var(--paper);transform:rotate(45deg)}
+
+/* ---------- path ---------- */
+.path{padding:clamp(70px,10vw,140px) var(--gutter)}
+.path h2{font-family:var(--serif);font-weight:400;font-size:clamp(40px,6vw,92px);line-height:1;letter-spacing:-.03em;margin-bottom:clamp(30px,5vw,64px)}
+html.zh .path h2{font-weight:500;letter-spacing:0}
+.pgrid{display:grid;gap:clamp(24px,4vw,56px);grid-template-columns:1fr;max-width:1160px}
+@media(min-width:900px){.pgrid{grid-template-columns:repeat(3,1fr)}}
+.pgrid h4{margin-bottom:14px;color:var(--ink2)}
+.pgrid li{padding:14px 0;border-top:1px solid var(--line);font-size:15px;display:grid;gap:2px}
+.pgrid li small{color:var(--ink2);font-size:13px}
+
+/* ---------- contact ---------- */
+.contact{background:var(--dark);color:#F3EEE6;padding:clamp(100px,14vw,200px) var(--gutter) 60px;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between}
+.contact h2{font-family:var(--serif);font-weight:400;font-size:clamp(72px,16vw,260px);line-height:.88;letter-spacing:-.04em}
+html.zh .contact h2{font-weight:500;letter-spacing:0;font-size:clamp(52px,11vw,170px);line-height:1}
+.contact .cc{display:grid;gap:14px;max-width:460px;margin-top:40px;position:relative;z-index:2}
+.contact .cc p{color:#B9AEA1;font-weight:300}
+.mail{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.mail b{font-weight:400;font-size:clamp(18px,2vw,26px);word-break:break-all}
+.contact .btn{background:#F3EEE6;color:var(--dark)}
+.contact .btn:hover{background:var(--terra);color:#fff}
+.contact .btn.ghost{background:transparent;color:#F3EEE6;border-color:rgba(243,238,230,.3)}
+.contact .btn.ghost:hover{background:#F3EEE6;color:var(--dark)}
+.links2{display:flex;gap:12px;flex-wrap:wrap}
+footer{display:flex;justify-content:flex-start;gap:28px;flex-wrap:wrap;padding-top:60px;color:#8D8377;font-size:13px;position:relative;z-index:2}
+
+@media(max-width:820px){.contact{justify-content:flex-start;gap:26px;min-height:100svh}.contact footer{padding-top:6px}.contact h2{font-size:clamp(64px,22vw,120px)}html.zh .contact h2{font-size:clamp(44px,15vw,90px)}}
+
+/* ---- type: same family as the resume PDFs (Carlito for English, Noto Sans SC for Chinese) ---- */
+.giant,.beat h2,.bridge h2,.dhead h2,.contact h2,.path h2,.tile h3,.cap .ttl b,.nav .brand i{font-family:var(--serif)}
+.giant,.beat h2,.bridge h2,.dhead h2,.contact h2,.path h2,.tile h3,.cap .ttl b,html.zh .beat h2,html.zh .bridge h2,html.zh .dhead h2,html.zh .contact h2,html.zh .path h2,html.zh .tile h3,html.zh .cap .ttl b{font-weight:700}
+.giant{font-size:clamp(64px,11.5vw,190px);line-height:.92;letter-spacing:-.035em;top:12vh}
+.giant span:nth-child(2){margin-left:0}
+.beat h2{font-size:clamp(32px,3.9vw,60px);line-height:1.06;letter-spacing:-.025em}
+.bridge h2{font-size:clamp(38px,6vw,96px);line-height:1.02;letter-spacing:-.03em;max-width:13em}
+.dhead h2{font-size:clamp(36px,5.2vw,80px);line-height:1.04;letter-spacing:-.03em}
+.path h2{font-size:clamp(34px,4.6vw,70px);letter-spacing:-.03em}
+.contact h2{font-size:clamp(64px,12vw,190px);line-height:.95;letter-spacing:-.04em}
+.tile h3{font-size:clamp(24px,2.4vw,34px);line-height:1.1;letter-spacing:-.02em}
+.tile .cnt{font-family:var(--serif);font-weight:700}
+.cap .ttl b{font-size:clamp(26px,2.4vw,34px);letter-spacing:-.02em}
+.cap .ttl i{font-size:16px}.cap .role{font-size:16px}
+.chip{font-size:14px}.btn{font-size:16px}
+html.zh .giant{letter-spacing:-.02em}
+html.zh .beat h2{font-size:clamp(28px,3.4vw,52px);line-height:1.2;letter-spacing:0}
+html.zh .bridge h2{font-size:clamp(32px,5vw,80px);line-height:1.15;letter-spacing:0}
+html.zh .dhead h2{font-size:clamp(30px,4.4vw,68px);line-height:1.15;letter-spacing:0}
+html.zh .path h2{letter-spacing:0}
+html.zh .tile h3{letter-spacing:0;line-height:1.2}
+html.zh .cap .ttl b{letter-spacing:0}
+@media(max-width:820px){.giant{top:12vh;font-size:clamp(52px,17vw,100px)}.beat h2{font-size:clamp(28px,7.6vw,40px)}.contact h2{font-size:clamp(56px,19vw,110px)}html.zh .contact h2{font-size:clamp(44px,15vw,90px)}}
+/* reveal */
+.js .rv{opacity:0;transform:translateY(32px)}
+@media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none}.ticker .tr{animation:none}}
+</style>
+</head>
+<body>
+<div class="curtain" id="curtain"><span class="mono">Katherine Lin</span></div>
+<header class="nav" id="nav">
+  <a class="brand" href="#hero" data-go="hero">Katherine Lin <i>— portfolio</i></a>
+  <span class="sp"></span>
+  <nav class="links" aria-label="Sections"><a href="#about" data-go="about" data-t="About|关于"></a><a href="#work" data-go="bridge" data-t="Work|作品"></a><a href="#contact" data-go="contact" data-t="Contact|联系"></a></nav>
+  <div class="lang" role="group" aria-label="Language"><button id="l-en" aria-pressed="true">EN</button><button id="l-zh" aria-pressed="false">中</button></div>
+</header>
+<nav class="rail" id="rail" aria-label="Chapters"></nav>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="guide" id="guide" aria-hidden="true"><span id="guideTxt"></span></div>
+<div class="cur" id="cur"><span id="curLab">View</span></div>
+
+<main>
+<!-- HERO -->
+<section class="hero" id="hero" data-bg="#F3EEE6" data-rail="Hello|你好">
+  <h1 class="giant" aria-label="Katherine Lin"><span>Katherine</span><span>Lin</span></h1>
+  <img class="hero-fallback" id="heroFb" alt="" src="">
+  <div class="hero-copy">
+    <span class="mono" data-t="AI product &amp; UX design · Sydney|AI 产品与 UX 设计 · 悉尼"></span>
+    <p class="lead" data-t="I turn user research into working AI product experiences, with a focus on uncertainty, error recovery and user control.|我把用户研究变成可运行的 AI 产品体验，关注不确定性、纠错与用户掌控。"></p>
+    <div class="hero-cta"><a class="btn" href="#about" data-go="about"><span data-t="Meet me|认识我"></span> <b aria-hidden="true">↓</b></a><a class="btn ghost" href="#work" data-go="bridge"><span data-t="Jump to projects|直接看项目"></span></a></div>
+  </div>
+  <div class="ticker" aria-hidden="true"><div class="tr" id="ticker"></div></div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about" data-rail="About|关于">
+  <div class="about-in">
+    <div class="beats" id="beats">
+      <article class="beat">
+        <p class="mono"><span>01 / 03</span><i></i><span data-t="Design × AI|设计 × AI"></span></p>
+        <h2 data-t="Designs AI into the product.|把 AI 融进¦产品的设计师。"></h2>
+        <div class="chips"><span class="chip">CircleU</span><span class="chip">FoodSense</span><span class="chip">Wildling</span></div>
+      </article>
+      <article class="beat">
+        <p class="mono"><span>02 / 03</span><i></i><span data-t="Design × Code|设计 × 技术"></span></p>
+        <h2 data-t="Understands the technology.|懂技术、会动手的设计师。"></h2>
+        <div class="chips"><span class="chip">SwiftUI</span><span class="chip">JavaScript · p5.js</span><span class="chip">MediaPipe</span><span class="chip">Python</span></div>
+      </article>
+      <article class="beat">
+        <p class="mono"><span>03 / 03</span><i></i><span data-t="Design × Research|设计 × 研究"></span></p>
+        <h2 data-t="Decides with evidence.|用证据¦做判断的设计师。"></h2>
+        <div class="chips"><span class="chip" data-t="15 interviews|15 场访谈"></span><span class="chip" data-t="10 usability tests|10 场可用性测试"></span><span class="chip" data-t="7 commuters tested|7 位通勤者测试"></span></div>
+      </article>
+    </div>
+    <div class="about-meta"><span class="mono" data-t="UTS · Master of Interaction Design (HCI)|悉尼科技大学 · 交互设计硕士（HCI）"></span><span class="dotsb" id="dotsb"><i></i><i></i><i></i></span></div>
+  </div>
+</section>
+
+<!-- BRIDGE -->
+<section class="bridge" id="bridge" data-bg="#F3EEE6" data-rail="Work|作品">
+  <p class="mono rv" style="color:var(--ink2);margin-bottom:22px" data-t="Selected work · 8 projects|精选作品 · 8 个项目"></p>
+  <h2 class="rv" data-t="Eight projects. Three kinds of work.|八个项目，三类工作。"></h2>
+  <div class="tiles" id="tiles"></div>
+</section>
+
+<div id="work"></div>
+
+<!-- PATH -->
+<section class="path" id="path" data-bg="#F3EEE6" data-rail="Path|经历">
+  <h2 class="rv" data-t="Where it comes from.|背景与经历。"></h2>
+  <div class="pgrid" id="pgrid"></div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact" data-bg="#17130F" data-rail="Contact|联系">
+  <div>
+    <h2 class="rv" data-t="Let’s talk.|期待交流。"></h2>
+    <div class="cc rv">
+      <div class="mail"><b id="mail">katherinelin0292@gmail.com</b><button class="btn ghost" id="copy" data-t="Copy|复制"></button></div>
+      <div class="links2"><a class="btn" id="resume" href="#" target="_blank" rel="noopener"><span data-t="Resume ↗|简历 ↗"></span></a><a class="btn ghost" href="https://github.com/katherine0292" target="_blank" rel="noopener">GitHub ↗</a></div>
+    </div>
+  </div>
+  <footer><span>© 2026 Shangcheng Lin (Katherine) · 林尚澄</span><a href="#hero" data-go="hero" data-t="Back to top ↑|回到顶部 ↑"></a></footer>
+</section>
+</main>
+<script>
+const IMG = "../../assets/previews/";
+const P = [{"id": "circleu", "room": 0, "feat": true, "title": "Apple", "img": "cover4-circleu.webp", "live": "https://katherine0292.github.io/CircleU/", "role": "Product lead (PM & UX): research, MVP scope, AI design, release", "tools": "", "stage": "Released on TestFlight · 6 installs, 143 sessions", "limit": "", "type": "CircleU · On-device AI iOS app", "line": "A difficult-conversation practice app for people who find it hard to express themselves in a new team or role: record by voice or text, reflect with AI, then prepare wording with an AI coach.", "context": "Apple developer education project · 5-person team", "roleS": "AI product & UX design", "stageS": "TestFlight 1.0 (first release): 6 installs, 143 sessions", "problem": "A difficult-conversation practice app for people who find it hard to express themselves in a new team or role: record by voice or text, reflect with AI, then prepare wording with an AI coach.", "decisions": [["Research", "20 surveys, 3 in-depth interviews and 10 usability tests; cut community and incentive modules to focus the core flow"], ["AI approach", "Proposed and drove the move from cloud Gemini to Apple's on-device Foundation Models, with a local rule-engine fallback and an input quality gate"], ["AI interaction", "AI suggestions are shown apart from the user's own words; rewrites need confirmation and can be undone, with a text fallback"]], "stats": [["6→9/10", "task completion on retest"], ["20 + 3", "surveys + in-depth interviews"], ["339", "automated tests"]]}, {"id": "wildling", "room": 0, "feat": false, "title": "Stamp Gallery", "img": "cover2-wildling.webp", "live": "https://katherine0292.github.io/wildling/portfolio/", "role": "Sole designer and developer", "tools": "", "stage": "Live and playable · V3.1", "limit": "", "type": "Wildling · Gallery installation", "line": "A browser installation where visitors care for three kittens by hand gesture. The hand is the interface, and each kitten's decisions are explained in real time.", "context": "Stamp Gallery (Sydney) · private gallery installation", "roleS": "AI product design & development", "stageS": "Live · real-venue gesture accuracy not yet measured", "problem": "A browser installation where visitors care for three kittens by hand gesture. The hand is the interface, and each kitten's decisions are explained in real time.", "decisions": [["Three-layer cause model", "Separates tracking loss, unclear gesture and character refusal"], ["MIND panel", "Shares one decision record with the behaviour layer: five needs, candidate behaviours and why an option was blocked"], ["V2 → V3.1", "Dropped the toolbar and growth bar and added a mouse alternative; p5.js and MediaPipe recognise gestures locally; replay acceptance covers tracking failure, refusal and recovery"]], "stats": [["5", "needs shown in the MIND panel"], ["23", "decision records"], ["3", "failure layers separated"]], "play": "https://katherine0292.github.io/wildling/"}, {"id": "transfer-coach", "room": 1, "feat": true, "title": "TripView", "img": "cover5-transfer-coach.webp", "live": "https://katherine0292.github.io/Transfer-Coach/portfolio/", "role": "UX researcher: interviews, usability testing, heuristic evaluation", "tools": "", "stage": "38-screen hi-fi prototype delivered to the client", "limit": "", "type": "Transfer Coach · Transit app redesign", "line": "A decision layer for multi-transfer commutes: will I catch the connection, will I arrive on time, and what do I do when a service runs late?", "context": "TripView (Sydney) · 2026", "roleS": "UI&UX design", "stageS": "38-screen high-fidelity prototype delivered · sample data, no live feed", "problem": "A decision layer for multi-transfer commutes: will I catch the connection, will I arrive on time, and what do I do when a service runs late?", "decisions": [["Research", "Interviews and affinity mapping distilled six insights, separating catching the connection, arriving on time and recovering from disruption"], ["Prototype", "38 high-fidelity screens covering five types of disruption"], ["Evaluation", "Heuristic evaluation, tests with 7 commuters across 3 scenarios and 2 experience journals; 8 of 13 recommendations fully implemented"]], "stats": [["6", "insights from interviews"], ["7", "commuters tested, 3 scenarios"], ["8/13", "recommendations fully implemented"]]}, {"id": "foodsense", "room": 1, "feat": false, "title": "PantryPal", "img": "cover-foodsense.webp", "live": "https://katherine0292.github.io/FoodSense/", "role": "UI/UX designer: core flows, interaction, prototypes", "tools": "", "stage": "25 iOS states · 3 clickable prototypes", "limit": "", "type": "FoodSense · Fridge food-recognition app", "line": "An iOS app that turns fridge-camera detections into a confirmed inventory and a meal the household can cook.", "context": "PantryPal (Sydney startup team)", "roleS": "UI&UX design", "stageS": "Interactive prototype · detection data simulated", "problem": "An iOS app that turns fridge-camera detections into a confirmed inventory and a meal the household can cook.", "decisions": [["Brief", "Designed from two interview records provided by the client"], ["Flow", "Detections arrive as a draft to confirm, correct or add by hand; later scans never overwrite manual corrections"], ["Action", "“Use first” links ingredients directly to feasible recipes"]], "stats": [["10", "paper screens"], ["25", "hi-fi iOS screens"], ["3", "clickable prototypes"]]}, {"id": "musictag", "room": 1, "feat": false, "title": "UTS × Spotify", "img": "cover2-musictag.webp", "live": "https://katherine0292.github.io/MusicTag/", "role": "UX designer: interviews, personas, Ease Mode, usability testing", "tools": "", "stage": "Browser prototype · 24 design states", "limit": "", "type": "MusicTag · Music experience for 65+", "line": "A simplified phone interface paired with a five-key tactile controller, so older listeners can find and play familiar music on their own.", "context": "UTS × Spotify project", "roleS": "UX design", "stageS": "Interactive prototype · voice and Bluetooth simulated · usability study planned", "problem": "A simplified phone interface paired with a five-key tactile controller, so older listeners can find and play familiar music on their own.", "decisions": [["Navigation", "A stable home, library and pinned favourites"], ["Voice", "Voice offers candidates to confirm, with retry and a text fallback"], ["Controller", "Five tactile keys handle playback and volume"]], "stats": [["24", "screens"], ["8", "voice states"], ["5", "controller keys"]]}, {"id": "hci-research", "room": 2, "feat": true, "title": "UTS", "img": "cover-hci-research.webp", "live": "https://katherine0292.github.io/HCI-Research/", "role": "Lead researcher: framing, interviews, analysis, probe design", "tools": "", "stage": "Two study phases complete · evaluation plan proposed", "limit": "", "type": "HCI qualitative research · Remembering in Motion", "line": "A qualitative HCI study of how a time-pressured property manager notices what almost slipped away: 15 interviews and a two-week field probe, leading to four design hypotheses.", "context": "UTS qualitative study · 2026", "roleS": "Researcher", "stageS": "Two study phases complete · evaluation plan proposed", "problem": "A qualitative HCI study of how a time-pressured property manager notices what almost slipped away: 15 interviews and a two-week field probe, leading to four design hypotheses.", "decisions": [["Interviews", "15 interviews, 356 coded entries and 6 themes"], ["Field probe", "A two-week in-context probe with one participant: 10 incidents"], ["Output", "Four design hypotheses and an evaluation plan"]], "stats": [["15", "interviews"], ["10", "field incidents"], ["4", "design hypotheses"]]}, {"id": "who-said-what-when", "room": 2, "feat": false, "title": "Data Annotation", "img": "cover-who-said-what-when.webp", "live": "https://katherine0292.github.io/who-said-what-when-benchmark/", "role": "Task design, annotation workflow, validation and scoring tools", "tools": "", "stage": "25 items · 178 annotated turns", "limit": "", "type": "AI audio data annotation · Corresponding author, paper expected Jan 2027", "line": "An audio evaluation for a research paper that tests whether question-answering systems get the speaker, the meaning and the time evidence right.", "context": "Research paper expected Jan 2027", "roleS": "Corresponding author", "stageS": "Evaluation pilot · independent listening review pending", "problem": "An audio evaluation for a research paper that tests whether question-answering systems get the speaker, the meaning and the time evidence right.", "decisions": [["Metrics", "Speaker, meaning and time-evidence scoring, plus a joint metric"], ["Pilot", "25 pilot items with 178 annotated turns, an annotation spec and Python scoring tools"], ["Also", "Contributed 1,200+ annotations to a separate LLM-evaluation benchmark"]], "stats": [["25", "pilot items"], ["3", "scored dimensions"], ["1,200+", "annotations, separate LLM benchmark"]]}, {"id": "data-visualisation", "room": 2, "feat": false, "title": "Harbour Education Consultancy", "img": "cover5-data-visualisation.webp", "live": "https://katherine0292.github.io/Data-Visualisation/portfolio/", "role": "Data analysis, visualisation and storytelling, end to end", "tools": "", "stage": "6 figures · 19-slide story · short film", "limit": "", "type": "The Price of Arrival · Data visualisation", "line": "A data-driven story that turns international-student enrolment data into decisions a prospective student can act on.", "context": "Harbour Education Consultancy (Sydney)", "roleS": "Data visualisation", "stageS": "6 figures · 19-slide story · short film", "problem": "A data-driven story that turns international-student enrolment data into decisions a prospective student can act on.", "decisions": [["Metrics", "Separated total enrolments from new commencements"], ["Integrity", "Replaced a Sankey diagram the data could not support"], ["Scope", "Removed a budget calculator that CPI data could not back"]], "stats": [["5", "public datasets"], ["6", "figures"], ["19", "story slides"]]}];
+const P_ZH = {"circleu": {"type": "CircleU · 端侧 AI iOS 应用", "line": "面向不善表达、需要在新环境（如新团队、新岗位）中沟通的用户的“困难对话”练习 App：语音／文字记录 → AI 情绪反思 → AI 教练辅助沟通准备。", "context": "Apple 开发者教育项目 · 5 人团队（Apple 技术团队导师指导）", "roleS": "AI 产品 & UX 设计", "stageS": "TestFlight 1.0（首个版本）：6 次安装、143 次会话", "problem": "面向不善表达、需要在新环境（如新团队、新岗位）中沟通的用户的“困难对话”练习 App：语音／文字记录 → AI 情绪反思 → AI 教练辅助沟通准备。", "decisions": [["研究与概念", "20 份问卷＋3 场深度访谈、10 场可用性测试；砍掉社区与激励模块，聚焦核心流程"], ["AI 方案", "提出并推动从云端 Gemini 迁移到 Apple 端侧模型（Foundation Models），设计本地规则引擎降级与输入质量门控"], ["AI 交互", "AI 建议与用户原话分开展示，改写需确认且可撤销，并设计文字兜底"]], "stats": ["复测任务完成率（改版前后）", "份问卷 + 场深度访谈", "项自动化测试"], "limit": "", "title": "Apple"}, "wildling": {"type": "Wildling · 私人画廊展览装置", "line": "浏览器互动装置：用手势照顾三只小猫，“手即界面”，每只小猫的决策都会实时解释。", "context": "Stamp Gallery（悉尼）· 私人画廊展览装置", "roleS": "AI 产品设计开发", "stageS": "已上线 · 真实场地手势准确率待测", "problem": "浏览器互动装置：用手势照顾三只小猫，“手即界面”，每只小猫的决策都会实时解释。", "decisions": [["三层原因模型", "区分追踪丢失、手势不明确与角色拒绝"], ["MIND 面板", "与行为层共用同一份决策记录，展示五项需求、候选行为及屏蔽原因"], ["V2 → V3.1", "取消工具栏与成长条，提供鼠标替代操作；p5.js＋MediaPipe 本地识别；回放验收覆盖追踪失效、拒绝与恢复"]], "stats": ["项需求在 MIND 面板中展示", "条决策记录", "层失败原因被区分"], "limit": "", "title": "Stamp Gallery"}, "foodsense": {"type": "FoodSense · 冰箱食物识别 App", "line": "把冰箱摄像头的识别结果变成经确认的库存，以及一道家里能做的菜。", "context": "PantryPal（悉尼初创团队）", "roleS": "UI&UX 设计", "stageS": "交互原型 · 识别数据为模拟", "problem": "把冰箱摄像头的识别结果变成经确认的库存，以及一道家里能做的菜。", "decisions": [["依据", "基于客户提供的 2 份访谈记录进行设计"], ["流程", "识别结果以草稿呈现，由用户确认、纠错或手动补录；后续扫描不会覆盖手动修改"], ["行动", "“优先使用”直接关联可做的菜谱"]], "stats": ["张纸稿", "屏 iOS 高保真", "个可点击原型"], "limit": "", "title": "PantryPal"}, "transfer-coach": {"type": "Transfer Coach · 换乘体验改造", "line": "面向多次换乘通勤的决策层：赶得上吗？能准时到吗？异常时下一步怎么做？", "context": "TripView（悉尼）· 2026", "roleS": "UI&UX 设计", "stageS": "38 屏高保真原型已交付 · 示例数据，未接入实时数据", "problem": "面向多次换乘通勤的决策层：赶得上吗？能准时到吗？异常时下一步怎么做？", "decisions": [["研究", "访谈及亲和图提炼 6 条洞察，拆分赶车、准时到达与异常恢复"], ["原型", "交付 38 屏高保真原型，覆盖 5 类异常"], ["评估", "启发式评估、7 位通勤者覆盖 3 类场景的测试及 2 份体验日志；13 条改进建议完整落实 8 条"]], "stats": ["条洞察", "位通勤者，覆盖 3 类场景", "条建议完整落实"], "limit": "", "title": "TripView"}, "musictag": {"type": "MusicTag · 65+ 音乐体验", "line": "简化的手机选曲界面搭配五键触觉控制器，帮助老年人自己找到并播放熟悉的音乐。", "context": "UTS × Spotify 校企合作", "roleS": "UX 设计", "stageS": "交互原型 · 语音与蓝牙为模拟 · 可用性测试待开展", "problem": "简化的手机选曲界面搭配五键触觉控制器，帮助老年人自己找到并播放熟悉的音乐。", "decisions": [["导航", "稳定的首页、曲库与置顶收藏"], ["语音", "语音给出候选供确认，支持重试与文字回退"], ["控制器", "五键触觉控制器负责播放与音量"]], "stats": ["屏", "类语音状态", "个控制器按键"], "limit": "", "title": "UTS × Spotify"}, "hci-research": {"type": "HCI 定性研究 · Remembering in Motion", "line": "HCI 定性研究：时间紧迫的物业经理如何察觉“差点被遗漏的事”——15 人访谈与两周现场探针，形成 4 条设计假设。", "context": "UTS 定性研究 · 2026", "roleS": "研究者", "stageS": "两阶段研究完成 · 已提出评估方案", "problem": "HCI 定性研究：时间紧迫的物业经理如何察觉“差点被遗漏的事”——15 人访谈与两周现场探针，形成 4 条设计假设。", "decisions": [["访谈", "15 人访谈，356 条编码、6 个主题"], ["现场探针", "单参与者两周情境探针，记录 10 起事件"], ["产出", "4 条设计假设与评估方案"]], "stats": ["场访谈", "起现场事件", "条设计假设"], "limit": "", "title": "UTS"}, "who-said-what-when": {"type": "AI 音频数据标注 · 论文通讯作者，预计 2027.1 月发表", "line": "论文中的音频评测：检验问答系统能否同时答对说话人、语义和时间证据。", "context": "预计 2027.1 月发表", "roleS": "论文通讯作者", "stageS": "评测试点 · 待独立听审", "problem": "论文中的音频评测：检验问答系统能否同时答对说话人、语义和时间证据。", "decisions": [["指标", "说话人、语义与时间证据三维评分及联合指标"], ["试点", "整理 25 条试点（178 个发言轮次），交付标注规范与 Python 评分工具"], ["另有", "另参与大模型评测 benchmark 标注 1,200+ 条"]], "stats": ["条试点样本", "个评分维度", "条标注，另一大模型 benchmark"], "limit": "", "title": "数据标注"}, "data-visualisation": {"type": "The Price of Arrival · 数据可视化", "line": "把国际学生入学数据转化为准留学生可以据此行动的决策。", "context": "Harbour Education Consultancy（悉尼）", "roleS": "数据可视化", "stageS": "6 张图表 · 19 页叙事 · 短片", "problem": "把国际学生入学数据转化为准留学生可以据此行动的决策。", "decisions": [["口径", "区分在读总人数与新入学人数"], ["严谨", "替换掉数据无法支撑的桑基图"], ["范围", "删除 CPI 数据无法支撑的预算计算器"]], "stats": ["个公开数据集", "张图表", "页叙事幻灯片"], "limit": "", "title": "Harbour Education Consultancy"}};
+const BASE = IMG.replace("previews/", "");
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let L = "en";
+const T = s => { const p = s.split("|"); return L === "en" ? p[0] : (p[1] || p[0]); };
+const gs = k => { try { return localStorage.getItem(k) } catch (e) { return null } }, ss = (k, v) => { try { localStorage.setItem(k, v) } catch (e) {} };
+
+/* ---------- domains (new naming, HR-first) ---------- */
+const DOM = [
+  {id: "ux", tint: "#F7DFCD", acc: "#D9774B", no: "I",
+   en: "UI/UX & AI products", zh: "UI/UX 与 AI 产品",
+   den: "Mobile products where research becomes flows, states and fallbacks, including AI that has to stay under the user’s control.",
+   dzh: "从研究落到流程、状态与降级的移动端产品，包括必须由用户掌控的 AI。",
+   chips: ["iOS · SwiftUI", "On-device AI", "Usability testing", "Prototyping"], ids: ["circleu", "foodsense", "transfer-coach"]},
+  {id: "hw", tint: "#DCE8D5", acc: "#6E9A74", no: "II",
+   en: "Interactive installations & hardware", zh: "交互装置与硬件",
+   den: "Experiences that leave the screen: a hand-tracked gallery installation and a tactile controller for older listeners.",
+   dzh: "走出屏幕的体验：用手势控制的画廊装置，以及面向长者的触觉控制器。",
+   chips: ["Gesture · MediaPipe", "p5.js · Web Audio", "Tactile controller", "Voice"], ids: ["wildling", "musictag"]},
+  {id: "rd", tint: "#D8E3F0", acc: "#5E7FB0", no: "III",
+   en: "Research & data", zh: "用户研究与数据",
+   den: "Qualitative research, annotation benchmarks and data stories that give design decisions evidence.",
+   dzh: "定性研究、标注评测与数据叙事，让设计决策有据可依。",
+   chips: ["Interviews", "Affinity analysis", "Python", "Tableau"], ids: ["hci-research", "who-said-what-when", "data-visualisation"]}
+];
+const NAME = {
+  "circleu": ["CircleU", "On-device AI iOS app", "端侧 AI iOS 应用"],
+  "foodsense": ["FoodSense", "Fridge food-recognition app", "冰箱食物识别 App"],
+  "transfer-coach": ["Transfer Coach", "Transit app redesign", "换乘体验改造"],
+  "wildling": ["Wildling", "Gallery installation", "画廊展览装置"],
+  "musictag": ["MusicTag", "Music experience for 65+", "面向 65+ 的音乐体验"],
+  "hci-research": ["Remembering in Motion", "HCI qualitative research", "HCI 定性研究"],
+  "who-said-what-when": ["Data Annotation", "AI audio data annotation", "AI 音频数据标注"],
+  "data-visualisation": ["The Price of Arrival", "Data visualisation", "数据可视化"]
+};
+const SKILL = {
+  "circleu": ["SwiftUI", "Foundation Models", "SwiftData"], "foodsense": ["iOS interaction", "Prototyping"], "transfer-coach": ["UX research", "Interaction design"],
+  "wildling": ["JavaScript", "p5.js", "MediaPipe"], "musictag": ["Voice UX", "Prototype", "Accessibility"], "hci-research": ["Interviews", "Affinity analysis", "Field probe"],
+  "who-said-what-when": ["Python", "JSON Schema"], "data-visualisation": ["Tableau", "Storytelling"]
+};
+const REPO = {"circleu": "CircleU", "wildling": "wildling", "musictag": "MusicTag", "transfer-coach": "Transfer-Coach", "who-said-what-when": "who-said-what-when-benchmark", "foodsense": "FoodSense", "hci-research": "HCI-Research", "data-visualisation": "Data-Visualisation"};
+const byId = id => P.find(p => p.id === id);
+const zhOf = id => (P_ZH[id] || {});
+
+/* ---------- text + phrase blocks (no awkward breaks) ---------- */
+const PHR = ".giant,.beat h2,.bridge h2,.dhead h2,.contact h2,.path h2,.tile h3,.meta h3,.hero-copy .lead";
+const SPLIT = /(?<=[，。；：？！、])|(?<=[.?!:;,—→])\s+/;
+const isCJK = s => /[　-鿿]/.test(s);
+function pieces(text) {
+  const out = []; text.split("¦").forEach(seg => {
+    const ps = seg.split(SPLIT).map(x => x.trim()).filter(Boolean); let acc = "";
+    ps.forEach((p, i) => { acc = acc ? acc + (isCJK(acc) ? "" : " ") + p : p;
+      const short = isCJK(acc) ? acc.replace(/[^　-鿿]/g, "").length < 4 : acc.length < 14;
+      if (!short || /[.?!。！？]$/.test(acc) || i === ps.length - 1) { out.push(acc); acc = ""; } });
+    if (acc) out.push(acc); });
+  return out;
+}
+function phrase(root = document) {
+  $$(PHR, root).forEach(el => {
+    if (el.classList.contains("giant")) return;
+    const nodes = [...el.childNodes]; el.textContent = "";
+    nodes.forEach(n => {
+      if (n.nodeType === 3) {
+        const ps = pieces(n.textContent);
+        ps.forEach((p, i) => { const sp = document.createElement("span");
+          const short = isCJK(p) ? p.replace(/[^　-鿿]/g, "").length <= 10 : p.length <= 22;
+          sp.className = "u" + (short ? " nb" : ""); sp.textContent = p; el.appendChild(sp);
+          if (i < ps.length - 1 && !isCJK(p.slice(-1))) el.appendChild(document.createTextNode(" ")); });
+      } else el.appendChild(n);
+    });
+  });
+}
+function applyText() { $$("[data-t]").forEach(el => { el.innerHTML = T(el.dataset.t); }); }
+
+/* ---------- content built from data ---------- */
+function projName(p) { return NAME[p.id][0]; }
+function buildTiles() {
+  $("#tiles").innerHTML = DOM.map(d => `<a class="tile rv" href="#${d.id}" data-go="${d.id}" style="--c:${d.tint}">
+    <span class="no">${d.no}</span><span class="cnt">0${d.ids.length}</span>
+    <h3>${d[L]}</h3>
+    <div class="ths">${d.ids.map(id => `<img src="${IMG}${byId(id).img}" alt="" loading="lazy">`).join("")}</div></a>`).join("");
+}
+function cardHTML(p, wide) {
+  const z = zhOf(p.id), nm = NAME[p.id];
+  const kind = L === "en" ? nm[1] : nm[2];
+  const ctx = L === "en" ? p.context : (z.context || p.context);
+  const role = L === "en" ? p.roleS : (z.roleS || p.roleS);
+  return `<a class="card ${wide ? "wide" : ""} rv" href="${p.live}" target="_blank" rel="noopener" data-id="${p.id}" data-cursor="${T("View|查看")}">
+    <span class="shot"><img src="${IMG}${p.img}" alt="${nm[0]}" loading="lazy">${p.feat ? `<span class="kp mono">${T("Key project|重点项目")}</span>` : ""}</span>
+    <span class="cap"><span class="ctx mono">${ctx}</span>
+      <span class="ttl"><b>${nm[0]}</b><i>${kind}</i></span>
+      <span class="role">${role}</span><span class="go" aria-hidden="true">↗</span></span></a>`;
+}
+function buildDomains() {
+  $("#work").innerHTML = DOM.map(d => `<section class="domain" id="${d.id}" data-bg="${d.tint}" data-rail="${d.no}" style="--acc:${d.acc}">
+    <header class="dhead"><p class="mono rv"><b>${d.no}</b><span>0${d.ids.length} ${T("projects|个项目")}</span></p>
+      <h2 class="rv">${d[L]}</h2></header>
+    <div class="cards">${d.ids.map((id, k) => cardHTML(byId(id), d.ids.length % 2 === 1 && k === 0)).join("")}</div></section>`).join("");
+}
+function buildPath() {
+  const col = (h, items) => `<div class="rv"><h4 class="mono">${h}</h4><ul>${items.map(x => `<li><span>${x[0]}</span><small>${x[1]}</small></li>`).join("")}</ul></div>`;
+  $("#pgrid").innerHTML =
+    col(T("Education|教育"), [[T("University of Technology Sydney|悉尼科技大学"), T("Master of Interaction Design (HCI) · 2026 – 2027 (expected)|交互设计硕士（HCI）· 2026 – 2027（预计）")], [T("Macao University of Tourism|澳门旅游大学"), T("Bachelor of Convention and Event Management · 2021 – 2025|会展管理本科 · 2021 – 2025")]]) +
+    col(T("Client & freelance work|客户与委托项目"), [["TripView", T("UI/UX design · Transfer Coach|UI/UX 设计 · Transfer Coach")], ["PantryPal", T("UI/UX design · FoodSense|UI/UX 设计 · FoodSense")], ["Stamp Gallery", T("Installation design & build · Wildling|装置设计与开发 · Wildling")], ["Harbour Education Consultancy", T("Data visualisation|数据可视化")]]) +
+    col(T("Internships|实习"), [["Cider · Guangzhou", T("Product international operations|产品国际运营")], ["Shopee · Shanghai", T("Market research|市场研究")], ["Publicis Luxe · Shanghai", T("Planning|策划")]]);
+}
+function buildTicker() {
+  const k = ["SwiftUI", "Apple Foundation Models", "JavaScript", "p5.js", "MediaPipe", "Python", "Tableau", T("User interviews|用户访谈"), T("Usability testing|可用性测试"), T("Heuristic evaluation|启发式评估"), T("Interaction design|交互设计"), T("AI product design|AI 产品设计")];
+  const h = k.map(x => `<span class="mono">${x}</span>`).join(""); $("#ticker").innerHTML = h + h;
+}
+function buildRail() {
+  $("#rail").innerHTML = $$("section[data-rail]").map(s => `<a href="#${s.id}" data-go="${s.id}" data-id="${s.id}"><span>${T(s.dataset.rail)}</span><i></i></a>`).join("");
+}
+function renderAll() {
+  applyText(); buildTiles(); buildDomains(); buildPath(); buildTicker(); buildRail(); phrase();
+  $("#resume").href = BASE + (L === "en" ? "Katherine-Lin-Resume-EN.pdf" : "Katherine-Lin-Resume.pdf");
+  $("#heroFb").src = IMG + "profile-cutout.png";
+  if (window.__refresh) window.__refresh();
+}
+function setLang(l) {
+  L = l; document.documentElement.lang = l === "en" ? "en" : "zh-CN"; document.documentElement.classList.toggle("zh", l !== "en");
+  $("#l-en").setAttribute("aria-pressed", l === "en"); $("#l-zh").setAttribute("aria-pressed", l !== "en"); ss("kl-lang", l); renderAll();
+}
+$("#l-en").onclick = () => setLang("en"); $("#l-zh").onclick = () => setLang("zh");
+$("#copy").onclick = () => { const m = $("#mail").textContent; (navigator.clipboard ? navigator.clipboard.writeText(m) : Promise.reject()).catch(() => {}).finally(() => { $("#copy").textContent = T("Copied|已复制"); setTimeout(() => $("#copy").textContent = T("Copy|复制"), 1500); }); };
+</script>
+<script>
+/* ================= 3D scene ================= */
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, t) => a + (b - a) * t;
+const sstep = t => t * t * (3 - 2 * t);
+const S = {p1: 0, b: 0, g: 0, c: 0, mx: 0, my: 0, look: null, domTint: "#E9B49A", dom: -1, nod: 0};
+const isMob = () => innerWidth < 820 || innerWidth / innerHeight < 0.85;
+
+function initScene() {
+  let renderer;
+  try { renderer = new THREE.WebGLRenderer({canvas: $("#gl"), alpha: true, antialias: true}); } catch (e) { return null; }
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  const scene = new THREE.Scene();
+  const cam = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
+  const C = h => new THREE.Color(h).convertSRGBToLinear();
+  const M = (h, r = 0.8) => new THREE.MeshStandardMaterial({color: C(h), roughness: r, metalness: 0});
+
+  scene.add(new THREE.HemisphereLight(C(0xfff3e4), C(0xd7b79b), 0.78));
+  const key = new THREE.DirectionalLight(0xffffff, 0.8); key.position.set(3.5, 7, 6); key.castShadow = true;
+  key.shadow.mapSize.set(1024, 1024); Object.assign(key.shadow.camera, {left: -5, right: 5, top: 7, bottom: -3, near: 1, far: 22}); key.shadow.bias = -0.0008; key.shadow.radius = 4;
+  scene.add(key);
+  const rim = new THREE.DirectionalLight(C(0xbcd7ff), 0.45); rim.position.set(-5, 4, -4); scene.add(rim);
+
+  const world = new THREE.Group(); scene.add(world);
+  const mesh = (g, m, x = 0, y = 0, z = 0) => { const o = new THREE.Mesh(g, m); o.position.set(x, y, z); o.castShadow = true; return o; };
+  const sph = (r, m, sx = 1, sy = 1, sz = 1, x = 0, y = 0, z = 0) => { const o = mesh(new THREE.SphereGeometry(r, 40, 28), m, x, y, z); o.scale.set(sx, sy, sz); return o; };
+  const cyl = (rt, rb, h, m, x = 0, y = 0, z = 0, seg = 24) => mesh(new THREE.CylinderGeometry(rt, rb, h, seg), m, x, y, z);
+
+  /* ----- stage ----- */
+  const stageM = M(0xE9B49A, 0.9), stage = new THREE.Group(); world.add(stage);
+  const disc = cyl(2.6, 2.75, 0.5, stageM, 0, -0.25, 0, 64); disc.castShadow = false; disc.receiveShadow = true; stage.add(disc);
+  const ring = mesh(new THREE.TorusGeometry(2.61, 0.05, 10, 80), M(0xffffff, 0.6), 0, 0.01, 0); ring.rotation.x = Math.PI / 2; ring.castShadow = false; stage.add(ring);
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.ShadowMaterial({opacity: 0.16})); ground.rotation.x = -Math.PI / 2; ground.position.y = -0.5; ground.receiveShadow = true; world.add(ground);
+
+  /* ----- person: real cut-out on a clay plinth ----- */
+  const plinth = cyl(1.6, 1.7, 0.75, stageM, 0, 0.375, 0, 64); plinth.receiveShadow = true; world.add(plinth);
+  const lip = mesh(new THREE.TorusGeometry(1.62, 0.05, 10, 64), M(0xffffff, 0.6), 0, 0.75, 0); lip.rotation.x = Math.PI / 2; lip.castShadow = false; world.add(lip);
+  const PH = 4.3, PW = PH * 355 / 473;
+  const pmat = new THREE.MeshBasicMaterial({transparent: true, alphaTest: 0.04, toneMapped: false, side: THREE.DoubleSide});
+  const person = new THREE.Mesh(new THREE.PlaneGeometry(PW, PH), pmat); person.position.set(0, 0.66 + PH / 2, 0); person.visible = false;
+  const pivot = new THREE.Group(); pivot.add(person); world.add(pivot);
+  new THREE.TextureLoader().load(IMG + "profile-cutout-hd.png", t => { t.encoding = THREE.sRGBEncoding; t.anisotropy = 8; pmat.map = t; pmat.needsUpdate = true; person.visible = true; },
+    undefined, () => { document.body.classList.add("no-gl"); });
+  // soft contact shadow behind her, on the plinth top
+  const sc = document.createElement("canvas"); sc.width = sc.height = 128; const sg = sc.getContext("2d"); const gr = sg.createRadialGradient(64, 64, 4, 64, 64, 62); gr.addColorStop(0, "rgba(40,24,16,.38)"); gr.addColorStop(1, "rgba(40,24,16,0)"); sg.fillStyle = gr; sg.fillRect(0, 0, 128, 128);
+  const blob = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 3.6), new THREE.MeshBasicMaterial({map: new THREE.CanvasTexture(sc), transparent: true, depthWrite: false})); blob.rotation.x = -Math.PI / 2; blob.position.y = 0.77; world.add(blob);
+
+  /* ----- props ----- */
+  const props = {};
+  const addProp = (name, g, x, y, z, k) => { g.userData.k = k || 1; g.position.set(x, y, z); g.userData.base = g.position.clone(); g.scale.setScalar(0.0001); world.add(g); props[name] = g; return g; };
+  const rr = (g, x, y, w, h, r) => { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); };
+  const tex = c => { const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.anisotropy = 4; return t; };
+  // phone
+  const phone = new THREE.Group();
+  phone.add(mesh(new THREE.BoxGeometry(1.02, 2.1, 0.1), M(0x1b1614, 0.5)));
+  const pc = document.createElement("canvas"); pc.width = 420; pc.height = 912; const pg = pc.getContext("2d");
+  pg.fillStyle = "#EEF0E2"; pg.fillRect(0, 0, 420, 912); pg.fillStyle = "#FFFBF5"; rr(pg, 24, 120, 372, 300, 28); pg.fill(); pg.fillStyle = "#6E4330"; rr(pg, 24, 470, 372, 70, 35); pg.fill(); pg.fillStyle = "#5F8460"; rr(pg, 24, 560, 372, 70, 35); pg.fill();
+  const phTex = tex(pc), screen = new THREE.Mesh(new THREE.PlaneGeometry(0.92, 2.0), new THREE.MeshBasicMaterial({map: phTex})); screen.position.z = 0.056; phone.add(screen);
+  new THREE.TextureLoader().load(IMG + "circleu-screen.jpg", t => { t.encoding = THREE.sRGBEncoding; t.anisotropy = 4; screen.material.map = t; screen.material.needsUpdate = true; }, undefined, () => {});
+  addProp("phone", phone, 1.85, 3.0, 0.9, 0.8);
+  // laptop
+  const laptop = new THREE.Group();
+  laptop.add(mesh(new THREE.BoxGeometry(2.3, 0.08, 1.5), M(0xcfd2d6, 0.4), 0, 0, 0));
+  const lscr = new THREE.Group(); lscr.position.set(0, 0.04, -0.72); lscr.rotation.x = -0.28;
+  lscr.add(mesh(new THREE.BoxGeometry(2.3, 1.5, 0.06), M(0x2a2a2e, 0.4), 0, 0.75, 0));
+  const lc = document.createElement("canvas"); lc.width = 1024; lc.height = 660; const lg = lc.getContext("2d");
+  lg.fillStyle = "#1c1917"; lg.fillRect(0, 0, 1024, 660); ["#ff6b5e", "#ffbd44", "#27c93f"].forEach((c, i) => { lg.fillStyle = c; lg.beginPath(); lg.arc(36 + i * 28, 32, 8, 0, 7); lg.fill(); });
+  lg.fillStyle = "#F3EEE6"; rr(lg, 40, 68, 440, 556, 18); lg.fill(); lg.fillStyle = "#fff"; rr(lg, 150, 104, 220, 480, 30); lg.fill(); lg.fillStyle = "#D9774B"; rr(lg, 172, 150, 176, 30, 15); lg.fill(); lg.fillStyle = "#EDE6DB"; rr(lg, 172, 200, 176, 110, 16); lg.fill(); lg.fillStyle = "#7E9F83"; rr(lg, 172, 330, 176, 30, 15); lg.fill();
+  [["#F2D58E", 80], ["#9CDCFE", 150], ["#C586C0", 110], ["#CE9178", 190], ["#9CDCFE", 130], ["#7E9F83", 170], ["#F2D58E", 90], ["#C586C0", 200], ["#9CDCFE", 140], ["#CE9178", 120], ["#7E9F83", 180], ["#F2D58E", 100]].forEach((l, i) => { lg.fillStyle = l[0]; rr(lg, 530 + (i % 3 === 1 ? 36 : 0), 80 + i * 44, l[1] * 2, 14, 7); lg.fill(); });
+  const lscreen = new THREE.Mesh(new THREE.PlaneGeometry(2.14, 1.38), new THREE.MeshBasicMaterial({map: tex(lc)})); lscreen.position.set(0, 0.75, 0.034); lscr.add(lscreen); laptop.add(lscr);
+  laptop.rotation.y = 0.4; addProp("laptop", laptop, -2.35, 2.2, 0.9, 0.7);
+  // pixel cubes
+  const cubes = new THREE.Group(); const cc = [0xD9774B, 0x7E9F83, 0xF2D58E, 0x6F90BC];
+  for (let i = 0; i < 9; i++) { const c = mesh(new THREE.BoxGeometry(0.2, 0.2, 0.2), M(cc[i % 4], 0.6)); c.userData.a = i / 9 * Math.PI * 2; c.userData.r = 2.7 + (i % 3) * 0.3; c.userData.y = 1.6 + (i % 4) * 0.6; cubes.add(c); }
+  addProp("cubes", cubes, 0, 0, 0);
+  // notes + magnifier + bars
+  const notes = new THREE.Group(); const nc = [0xF2D58E, 0xF0B8A8, 0xA9C7E4, 0xC9DDBF];
+  nc.forEach((c, i) => { const n = mesh(new THREE.BoxGeometry(0.78, 0.78, 0.03), M(c, 0.8), -1.6 + i * 1.05, 4.3 + (i % 2) * 0.4, -0.6); n.rotation.z = (i - 1.5) * 0.12; n.rotation.y = -0.2 + i * 0.1; notes.add(n); for (let k = 0; k < 3; k++) { const l = mesh(new THREE.BoxGeometry(0.5 - k * 0.1, 0.04, 0.01), M(0x3a2d24, 0.9), 0, 0.18 - k * 0.14, 0.02); n.add(l); } });
+  addProp("notes", notes, -0.2, -0.4, 0.2);
+  const mag = new THREE.Group(); const lensM = new THREE.MeshStandardMaterial({color: C(0xBFD9F2), roughness: 0.1, transparent: true, opacity: 0.45});
+  mag.add(mesh(new THREE.TorusGeometry(0.5, 0.075, 14, 40), M(0x1d1411, 0.5))); mag.add(mesh(new THREE.CircleGeometry(0.5, 32), lensM)); const hd = cyl(0.07, 0.07, 0.8, M(0x1d1411, 0.5), -0.36, -0.75, 0); hd.rotation.z = -0.5; mag.add(hd);
+  addProp("mag", mag, 1.6, 3.7, 0.9, 0.8);
+  const bars = new THREE.Group(); [0.6, 1.1, 0.8, 1.5, 1.0].forEach((h, i) => { const b = mesh(new THREE.BoxGeometry(0.26, h, 0.26), M([0x7E9F83, 0x6F90BC, 0xD9774B, 0x6F90BC, 0x7E9F83][i], 0.7), i * 0.38 - 0.76, h / 2, 0); bars.add(b); });
+  addProp("bars", bars, -2.0, 0.0, 1.3, 0.62);
+  // sparkles
+  const sparkles = new THREE.Group();
+  const starShape = new THREE.Shape(); for (let i = 0; i < 8; i++) { const r = i % 2 ? 0.1 : 0.34, a = i / 8 * Math.PI * 2; i ? starShape.lineTo(Math.sin(a) * r, Math.cos(a) * r) : starShape.moveTo(Math.sin(a) * r, Math.cos(a) * r); }
+  for (let i = 0; i < 6; i++) { const s = mesh(new THREE.ExtrudeGeometry(starShape, {depth: 0.06, bevelEnabled: false}), new THREE.MeshStandardMaterial({color: C(i % 2 ? 0xF2D58E : 0xffffff), emissive: C(i % 2 ? 0xF2D58E : 0xffffff), emissiveIntensity: 0.35, roughness: 0.5})); s.userData.a = i / 6 * Math.PI * 2; s.userData.r = 2.4 + (i % 2) * 0.5; s.userData.y = 2.4 + (i % 3) * 0.9; s.scale.setScalar(0.5 + (i % 3) * 0.2); sparkles.add(s); }
+  addProp("sparkles", sparkles, 0, 0, 0);
+
+  Object.values(props).forEach(g => g.traverse(o => { if (o.isMesh) o.castShadow = false; }));
+  /* ----- poses ----- */
+  const POSE = () => isMob() ? {
+    hero: {ax: 0, ay: 0.21, s: 0.46, az: -0.08, el: 0.06, dist: 10.5},
+    b: [{ax: 0, ay: 0.4, s: 0.46, az: -0.25, el: 0.07, dist: 10.5}, {ax: 0, ay: 0.4, s: 0.46, az: 0.25, el: 0.06, dist: 10.5}, {ax: 0, ay: 0.42, s: 0.46, az: -0.05, el: 0.1, dist: 10.5}],
+    guide: {ax: 0.84, ay: -1.0, s: 0.2, az: 0, el: 0.05, dist: 10.5}, contact: {ax: 0, ay: -0.56, s: 0.6, az: -0.1, el: 0.08, dist: 10.5}
+  } : {
+    hero: {ax: 0.44, ay: -0.02, s: 0.92, az: -0.08, el: 0.06, dist: 10.4},
+    b: [{ax: 0.42, ay: -0.02, s: 0.98, az: -0.3, el: 0.07, dist: 10.0}, {ax: 0.42, ay: -0.02, s: 0.98, az: 0.28, el: 0.06, dist: 10.0}, {ax: 0.42, ay: 0.0, s: 0.98, az: -0.08, el: 0.1, dist: 9.8}],
+    guide: {ax: -0.86, ay: -0.62, s: 0.21, az: 0.1, el: 0.05, dist: 10.4}, contact: {ax: 0.36, ay: -0.1, s: 1, az: -0.15, el: 0.08, dist: 10.4}
+  };
+  const mixP = (a, b, t) => { const o = {}; for (const k in a) o[k] = lerp(a[k], b[k], t); return o; };
+  function beatWeights(b) { const w = [0, 1, 2].map(i => { const d = Math.abs(b - (i + 0.5)); return clamp(1 - (d - 0.3) / 0.2); }); if (b < 0.5) w[0] = 1; if (b > 2.5) w[2] = 1; return w; }
+  function beatPose(P, b) { const w = beatWeights(b), tw = w[0] + w[1] + w[2] || 1; const o = {}; for (const k in P.b[0]) o[k] = (P.b[0][k] * w[0] + P.b[1][k] * w[1] + P.b[2][k] * w[2]) / tw; return o; }
+  const BEAT_TINT = ["#F0B79C", "#A9C7A5", "#9FB8DA"], HERO_TINT = "#F0C3A8", CONTACT_TINT = "#D9774B";
+  const tintCur = new THREE.Color(0xE9B49A);
+  const IDLE = {Lrx: 0, Lry: 0, Lrz: -0.13, Rrx: 0, Rry: 0, Rrz: 0.13};
+  const arm = {Lrx: 0, Lry: 0, Lrz: -0.13, Rrx: 0, Rry: 0, Rrz: 0.13}, curPose = {ax: 0, ay: 0, s: 1, az: 0, el: 0, dist: 10};
+  let t = 0, blinkT = 2, blink = 0, last = performance.now(), W = 1, H = 1, pop = 0, headY = 0, headX = 0;
+
+  function resize() { W = innerWidth; H = innerHeight; renderer.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix(); }
+  addEventListener("resize", resize); resize();
+  addEventListener("pointermove", e => { S.mx = e.clientX / W * 2 - 1; S.my = e.clientY / H * 2 - 1; }, {passive: true});
+
+  function frame(now) {
+    const dt = Math.min(0.05, (now - last) / 1000); last = now; t += dt; pop = Math.min(1, pop + dt / 1.2);
+    const P = POSE(), p1 = sstep(S.p1), g = sstep(S.g), c = sstep(S.c);
+    let tgt = mixP(P.hero, beatPose(P, S.b), p1); tgt.ay += g * 2.1; tgt.s *= 1 - 0.12 * g;
+    const k = 1 - Math.pow(0.0009, dt); for (const q in tgt) curPose[q] = lerp(curPose[q], tgt[q], k);
+    world.scale.setScalar(curPose.s * (0.55 + 0.45 * sstep(pop)));
+    const sc = world.scale.x, T = new THREE.Vector3(0, 2.45 * sc, 0), D = curPose.dist * 1.12;
+    const ce = Math.cos(curPose.el);
+    cam.position.set(T.x + Math.sin(curPose.az) * ce * D, T.y + Math.sin(curPose.el) * D, T.z + Math.cos(curPose.az) * ce * D);
+    cam.lookAt(T);
+    cam.setViewOffset(W, H, -curPose.ax * W / 2, curPose.ay * H / 2, W, H);
+    stage.visible = !isMob(); ground.visible = !isMob();
+    // tint
+    const bt = beatWeights(S.b); let tc = new THREE.Color(HERO_TINT);
+    const btc = new THREE.Color(0); BEAT_TINT.forEach((h, i) => btc.add(new THREE.Color(h).multiplyScalar(bt[i] / ((bt[0] + bt[1] + bt[2]) || 1))));
+    tc.lerp(btc, p1); tc.lerp(new THREE.Color(S.domTint), g); tc.lerp(new THREE.Color(CONTACT_TINT), c);
+    tintCur.lerp(tc, k); stageM.color.copy(tintCur).convertSRGBToLinear().multiplyScalar(0.86);
+    // stage shrinks a little for guide
+    
+    // calm motion: breathing float, tilt toward the cursor, a nod when the guide changes topic
+    let lx = S.mx, ly = S.my;
+    if (g > 0.6 && c < 0.5 && S.look) { const r = S.look.getBoundingClientRect(), ax = (curPose.ax * 0.5 + 0.5) * W, ay = (0.5 - curPose.ay * 0.5) * H; lx = clamp(((r.left + r.width / 2) - ax) / (W * 0.5) * 1.4, -1, 1); ly = clamp(((r.top + r.height / 2) - ay) / (H * 0.5), -1, 1); }
+    headY = lerp(headY, lx * 0.22, 0.07); headX = lerp(headX, ly * 0.08, 0.07);
+    pivot.rotation.set(headX, curPose.az + headY, Math.sin(t * 0.8) * 0.012);
+    pivot.position.y = Math.sin(t * 1.5) * 0.04 + S.nod * 0.1; S.nod *= 0.9;
+    const bw = beatWeights(S.b), act = p1 * (1 - g);
+    // props
+    const sh = {phone: bw[0], sparkles: Math.max(bw[0], bw[2] * 0.6), laptop: bw[1], cubes: bw[1], notes: bw[2], mag: bw[2], bars: bw[2]};
+    for (const n in props) { const o = props[n], v = clamp(sh[n] * act * 1.0); const s = 0.0001 + sstep(v); o.scale.setScalar(Math.max(0.0001, s) * (o.userData.k || 1)); o.visible = v > 0.01; if (o.userData.base) o.position.y = o.userData.base.y + Math.sin(t * 1.3 + n.length) * 0.08; }
+    props.phone.rotation.y = -0.25 + Math.sin(t * 0.8) * 0.08; props.mag.rotation.z = Math.sin(t * 1.1) * 0.15;
+    props.cubes.children.forEach(q => { const a = q.userData.a + t * 0.6; q.position.set(Math.cos(a) * q.userData.r, q.userData.y + Math.sin(t * 1.4 + a) * 0.1, Math.sin(a) * q.userData.r * 0.6); q.rotation.set(t, a, 0); });
+    props.sparkles.children.forEach(q => { const a = q.userData.a + t * 0.45; q.position.set(Math.cos(a) * q.userData.r, q.userData.y + Math.sin(t * 1.6 + a) * 0.12, -1.5 + Math.sin(a) * q.userData.r * 0.45); q.rotation.y = a; q.rotation.z = t * 0.5; });
+    // guide bubble anchor
+    const visH = 2 * D * Math.tan(15 * Math.PI / 180), ppu = H / visH;
+    S.guidePos = {x: (curPose.ax * 0.5 + 0.5) * W, y: (0.5 - curPose.ay * 0.5) * H - 2.0 * sc * ppu};
+    const gone = g > 0.995; if (gone !== S.gone) { S.gone = gone; $("#gl").style.visibility = gone ? "hidden" : "visible"; }
+    if (!gone) renderer.render(scene, cam);
+  }
+  return {frame, nod: () => { S.nod = 1; }};
+}
+
+/* ================= scroll choreography ================= */
+function boot() {
+  gsap.registerPlugin(ScrollTrigger);
+  document.documentElement.classList.add("js");
+  const scene = initScene();
+  if (!scene) { document.body.classList.add("no-gl"); }
+  let lenis = null;
+  if (!RM) { lenis = new Lenis({lerp: 0.09, smoothWheel: true}); lenis.on("scroll", ScrollTrigger.update); gsap.ticker.add(tm => lenis.raf(tm * 1000)); gsap.ticker.lagSmoothing(0); }
+  if (scene) gsap.ticker.add(() => scene.frame(performance.now()));
+  const go = id => { const el = document.getElementById(id); if (!el) return; let y = el.getBoundingClientRect().top + scrollY; if (id === "about") y = el.offsetTop; lenis ? lenis.scrollTo(y, {duration: 1.6}) : scrollTo({top: y, behavior: "smooth"}); };
+  document.addEventListener("click", e => { const a = e.target.closest("[data-go]"); if (a) { e.preventDefault(); go(a.dataset.go); } });
+
+  /* static drivers */
+  const beats = $$(".beat"), dots = $$("#dotsb i");
+  ScrollTrigger.create({trigger: "#about", start: "top bottom", end: "top top", scrub: true, onUpdate: s => S.p1 = s.progress});
+  ScrollTrigger.create({trigger: "#about", start: "top top", end: "+=320%", pin: true, scrub: true, onUpdate: s => {
+    S.p1 = 1; S.b = s.progress * 3;
+    const w = [0, 1, 2].map(i => { const d = Math.abs(S.b - (i + 0.5)); return clamp(1 - (d - 0.3) / 0.2); }); if (S.b < 0.5) w[0] = 1; if (S.b > 2.5) w[2] = 1;
+    beats.forEach((el, i) => { el.style.opacity = w[i]; el.style.transform = `translateY(${(1 - w[i]) * (S.b > i + 0.5 ? -26 : 26)}px)`; el.style.pointerEvents = w[i] > 0.5 ? "auto" : "none"; });
+    dots.forEach((d, i) => d.classList.toggle("on", w[i] > 0.5));
+    const tint = ["#F7DFCD", "#DCE8D5", "#D8E3F0"]; const i = w.indexOf(Math.max(...w)); if (S.bgIdx !== i) { S.bgIdx = i; gsap.to(document.body, {backgroundColor: tint[i], duration: 0.8, overwrite: true}); }
+  }});
+  ScrollTrigger.create({trigger: "#bridge", start: "top 90%", end: "top 20%", scrub: true, onUpdate: s => S.g = s.progress, onLeaveBack: () => { S.g = 0; }});
+  ScrollTrigger.create({trigger: "#about", start: "top 60%", onEnter: () => {}, onLeaveBack: () => gsap.to(document.body, {backgroundColor: "#F3EEE6", duration: 0.8, overwrite: true})});
+
+  /* dynamic (rebuilt on language change) */
+  let dyn = [];
+  window.__refresh = () => {
+    dyn.forEach(t => t.kill()); dyn = [];
+    $$(".rv").forEach(el => { if (el.dataset.r) return; el.dataset.r = 1; dyn.push(ScrollTrigger.create({trigger: el, start: "top 90%", once: true, onEnter: () => gsap.to(el, {opacity: 1, y: 0, duration: 1, ease: "power3.out"})})); });
+    $$(".card .shot").forEach(sh => { const im = $("img", sh); dyn.push(gsap.fromTo(im, {yPercent: -4}, {yPercent: 4, ease: "none", scrollTrigger: {trigger: sh, start: "top bottom", end: "bottom top", scrub: true}}).scrollTrigger); });
+    $$("section[data-bg]").forEach(s => { const c = s.dataset.bg, on = () => gsap.to(document.body, {backgroundColor: c, duration: 0.8, overwrite: true}); dyn.push(ScrollTrigger.create({trigger: s, start: "top 55%", end: "bottom 55%", onEnter: on, onEnterBack: on})); });
+    $$("section[data-rail]").forEach(s => dyn.push(ScrollTrigger.create({trigger: s, start: "top 50%", end: "bottom 50%", onToggle: self => { if (self.isActive) $$("#rail a").forEach(a => a.classList.toggle("on", a.dataset.id === s.id)); }})));
+    ScrollTrigger.refresh();
+  };
+  window.__refresh();
+  // hello bubble follows her head
+  gsap.ticker.add(() => { if (!S.guidePos) return; const g = $("#guide"); g.style.setProperty("--gl", Math.max(12, S.guidePos.x - 30) + "px"); g.style.setProperty("--gb", (innerHeight - S.guidePos.y + 8) + "px"); });
+  // cursor
+  const cur = $("#cur"); if (matchMedia("(hover:hover)").matches) { let cx = 0, cy = 0, tx = 0, ty = 0; addEventListener("pointermove", e => { tx = e.clientX; ty = e.clientY; cur.style.opacity = 1; }, {passive: true}); gsap.ticker.add(() => { cx = lerp(cx, tx, 0.2); cy = lerp(cy, ty, 0.2); cur.style.transform = `translate(${cx}px,${cy}px)`; });
+    document.addEventListener("pointerover", e => { const el = e.target.closest("[data-cursor]"); cur.classList.toggle("big", !!el); if (el) $("#curLab").textContent = el.dataset.cursor; }); }
+  // hello bubble over her shoulder in the hero, then the guide takes over
+  const hello = () => { $("#guideTxt").textContent = T("Hi, I’m Katherine.|你好，我是 Katherine。"); $("#guide").classList.add("on"); };
+  ScrollTrigger.create({trigger: "#hero", start: "top top", end: "top+=18% top", onEnter: hello, onEnterBack: hello, onLeave: () => $("#guide").classList.remove("on")});
+  setTimeout(hello, 900);
+  // curtain
+  setTimeout(() => $("#curtain").classList.add("out"), 350);
+}
+
+/* ================= start ================= */
+(function start() {
+  setLang(gs("kl-lang") === "zh" ? "zh" : "en");
+  const files = ["three.r128.min.js", "gsap-3.12.5.min.js", "ScrollTrigger-3.12.5.min.js", "lenis-1.1.13.min.js"];
+  const load = f => new Promise((res, rej) => { const s = document.createElement("script"); s.src = BASE + "vendor/" + f; s.onload = res; s.onerror = () => rej(f); document.head.appendChild(s); });
+  (async () => { try { for (const f of files) await load(f); boot(); } catch (e) { console.warn("scene libs failed", e); document.body.classList.add("no-gl"); $("#curtain").classList.add("out"); } })();
+})();
+</script>
+</body></html>

@@ -282,3 +282,12 @@ v47 with new covers for TripView and Harbourline (assets/previews/cover5-*.webp)
 
 ## v49
 v48 with the data annotation line rewritten ("AI audio data annotation · corresponding author, paper expected Jan 2027") and Harbourline Education Consulting renamed to Harbour Education Consultancy everywhere on the site, both languages.
+
+## v50 · One-page story（[`demo/v50/index.html`](v50/index.html)）
+
+只有一条连续的上下滚动，没有翻页或模式切换：首屏（真人抠图站在黏土展台上，会随光标微倾）→ 三幕个人特质（AI 融入产品 / 懂技术 / 用证据判断，背景与道具随滚动变化）→ 她随页面滚走 → 三类工作的分类卡片（UI/UX 与 AI 产品、交互装置与硬件、用户研究与数据）→ 背景经历 → 联系。
+
+- 字体与简历 PDF 一致：英文 Carlito，中文 Noto Sans SC。
+- 项目卡片只保留：背景、项目名、类型、我的角色；点击打开各自的案例页。
+- 依赖放在 `assets/vendor/`（three.js、GSAP、Lenis），需要用本地服务器打开（`python3 -m http.server`）。
+- 页面在 WebGL 或库加载失败时退回为静态版本。
