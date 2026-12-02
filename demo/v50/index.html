@@ -361,7 +361,7 @@ const zhOf = id => (P_ZH[id] || {});
 /* ---------- text + phrase blocks (no awkward breaks) ---------- */
 const PHR = ".giant,.beat h2,.bridge h2,.dhead h2,.contact h2,.path h2,.tile h3,.meta h3,.hero-copy .lead";
 const SPLIT = /(?<=[，。；：？！、])|(?<=[.?!:;,—→])\s+/;
-const isCJK = s => /[　-鿿]/.test(s);
+const isCJK = s => /[　-鿿＀-￯]/.test(s);
 function pieces(text) {
   const out = []; text.split("¦").forEach(seg => {
     const ps = seg.split(SPLIT).map(x => x.trim()).filter(Boolean); let acc = "";
