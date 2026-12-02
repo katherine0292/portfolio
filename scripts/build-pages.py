@@ -36,7 +36,13 @@ def build(output_name: str) -> None:
     if output.exists():
         shutil.rmtree(output)
     output.mkdir()
-    shutil.copytree(root / "assets", output / "assets")
+    used = {f.name for f in (root / "assets" / "previews").iterdir() if f.name in html}
+    used.add("profile-cutout.png")
+    shutil.copytree(
+        root / "assets",
+        output / "assets",
+        ignore=lambda d, names: [n for n in names if Path(d).name == "previews" and n not in used],
+    )
     shutil.copytree(root / "demo", output / "demo")
     (output / "index.html").write_text(html, encoding="utf-8")
     (output / ".nojekyll").touch()
