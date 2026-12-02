@@ -74,9 +74,11 @@ h1.name{font-size:76px;line-height:1;font-weight:700;letter-spacing:-.035em}
 .js .ln i{transform:translateY(108%)}
 .lead{margin-top:16px;font-size:17px;line-height:1.55;max-width:30em;color:var(--ink)}
 .cta{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap}
-.photo{position:relative;flex:0 0 380px;height:480px;margin-right:12px}
-.photo::before{content:"";position:absolute;left:50%;top:54%;width:360px;height:360px;margin:-180px 0 0 -180px;border-radius:50%;background:radial-gradient(circle,rgba(217,119,75,.28),rgba(217,119,75,0) 68%)}
-.photo img{position:relative;width:380px;height:480px;object-fit:contain;object-position:bottom;-webkit-mask-image:linear-gradient(#000 72%,transparent 100%);mask-image:linear-gradient(#000 72%,transparent 100%)}
+.photo{position:relative;flex:0 0 460px;width:460px;height:420px;margin-right:0}
+.photo::before{content:"";position:absolute;left:50%;top:50%;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;background:radial-gradient(circle,rgba(217,119,75,.28),rgba(217,119,75,0) 68%)}
+.photo img,.photo svg{position:absolute;left:0;top:0;width:460px;height:420px}
+.photo{-webkit-mask-image:linear-gradient(#000 84%,transparent 100%);mask-image:linear-gradient(#000 84%,transparent 100%)}
+.photo svg .lid{transform-box:fill-box}
 .snd{display:inline-flex;align-items:center;gap:8px;height:28px;padding:0 12px 0 10px;border:1px solid rgba(255,255,255,.55);border-radius:99px;font-size:13px;color:#fff}
 .snd .eq{position:relative;display:inline-flex;align-items:flex-end;gap:2px;height:12px}
 .snd .eq i{width:2px;height:3px;border-radius:1px;background:currentColor;transition:height .3s}
@@ -207,9 +209,9 @@ html.zh .lead{max-width:none}
   h1.name{font-size:52px}
   .lead{font-size:16px;margin-top:16px}
   .cta{margin-top:20px}
-  .photo{flex:none;width:260px;height:320px;margin:8px auto 0}
+  .photo{flex:none;width:300px;height:274px;margin:8px auto 0}
   .photo::before{width:260px;height:260px;margin:-130px 0 0 -130px}
-  .photo img{width:260px;height:320px}
+  .photo img,.photo svg{width:300px;height:274px}
   .caps{margin-top:24px}
   .cap{padding:12px 0}.cap h3{font-size:17px}.cap p{font-size:13px}
   .work{padding:48px 0 0}.work h2{font-size:28px}
@@ -252,7 +254,7 @@ html.zh .lead{max-width:none}
       </ul>
       <div class="cta"><a class="btn" id="resumeBtn" href="#" target="_blank" rel="noopener"><span data-t="Resume|简历"></span> <b aria-hidden="true">↗</b></a><a class="btn ghost" href="#work" data-go="work"><span data-t="Jump to projects|直接看项目"></span></a></div>
     </div>
-    <div class="photo" id="photo"><img id="photoImg" alt="Katherine Lin" src=""></div>
+    <div class="photo" id="photo"><img id="photoImg" alt="Katherine Lin, illustrated portrait" src=""><svg id="eyes" viewBox="0 0 1312 1199" aria-hidden="true"><g class="eye" data-cx="563" data-cy="424.5" transform="translate(563 424.5)"><g class="lid"><circle r="48" fill="#fff"/><g class="pupil"><circle r="38" fill="#432322"/><circle class="hl" cx="15" cy="-16" r="11" fill="#fff"/></g></g><path class="lash" d="M-40 2 Q0 12 40 2" fill="none" stroke="#432322" stroke-width="8" stroke-linecap="round" opacity="0"/></g><g class="eye" data-cx="750.5" data-cy="424.5" transform="translate(750.5 424.5)"><g class="lid"><circle r="48" fill="#fff"/><g class="pupil"><circle r="38" fill="#432322"/><circle class="hl" cx="15" cy="-16" r="11" fill="#fff"/></g></g><path class="lash" d="M-40 2 Q0 12 40 2" fill="none" stroke="#432322" stroke-width="8" stroke-linecap="round" opacity="0"/></g></svg></div>
   </div>
 </section>
 
@@ -365,7 +367,7 @@ function renderAll() {
   applyText(); build();
   const cv = BASE + (L === "en" ? "Katherine-Lin-Resume-EN.pdf" : "Katherine-Lin-Resume.pdf");
   $("#resumeBtn").href = cv; $("#resume2").href = cv;
-  if (!$("#photoImg").getAttribute("src")) $("#photoImg").src = IMG + "profile-cutout-hd.png";
+  if (!$("#photoImg").getAttribute("src")) $("#photoImg").src = IMG + "avatar-base.webp";
   latin(); musicUI();
   if (window.__refresh) window.__refresh();
 }
@@ -533,6 +535,41 @@ document.addEventListener("visibilitychange", () => { if (!M.ctx) return; if (do
 
 const MUSIC_AT = {hero: "entrance", work: "board", ux: "ux", hw: "ai", rd: "research", path: "about", contact: "about"};
 
+/* ---------- the portrait's eyes: follow the pointer over the first screen, blink now and then ---------- */
+function initEyes() {
+  const svg = $("#eyes"), hero = $("#hero"); if (!svg || !hero) return;
+  const MAX = 9;   // pupil travel in image units (white ring leaves 10)
+  const eyes = $$(".eye", svg).map(g => ({g, pup: $(".pupil", g), lid: $(".lid", g), lash: $(".lash", g), cx: +g.dataset.cx, cy: +g.dataset.cy, x: 0, y: 0}));
+  let mx = 0, my = 0, over = false, tx = 0, ty = 0, nextGlance = 0, nextBlink = performance.now() + 1800, blinkT0 = -1, blinks = 1, visible = true;
+  hero.addEventListener("pointermove", e => { mx = e.clientX; my = e.clientY; over = true; }, {passive: true});
+  hero.addEventListener("pointerleave", () => { over = false; });
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(hero);
+  const setLid = (s) => eyes.forEach(e => { e.lid.setAttribute("transform", "scale(1 " + s + ")"); e.lash.setAttribute("opacity", s < 0.35 ? 1 : 0); });
+  function frame(now) {
+    requestAnimationFrame(frame); if (!visible || RM) return;
+    const r = svg.getBoundingClientRect(), k = r.width / 1312;
+    // idle: small random glances when the pointer is not over the first screen (also on touch screens)
+    if (!over && now > nextGlance) { nextGlance = now + 1500 + Math.random() * 2600; tx = (Math.random() - 0.5) * 12; ty = (Math.random() - 0.5) * 7; }
+    eyes.forEach(e => {
+      let gx = tx, gy = ty;
+      if (over) {
+        const dx = mx - (r.left + e.cx * k), dy = my - (r.top + e.cy * k), d = Math.hypot(dx, dy) || 1, s = Math.min(1, d / 220);
+        gx = dx / d * MAX * s; gy = dy / d * MAX * s;
+      }
+      e.x += (gx - e.x) * 0.16; e.y += (gy - e.y) * 0.16;
+      e.pup.setAttribute("transform", "translate(" + e.x.toFixed(2) + " " + e.y.toFixed(2) + ")");
+    });
+    // blink
+    if (blinkT0 < 0 && now > nextBlink) { blinkT0 = now; }
+    if (blinkT0 >= 0) {
+      const p = (now - blinkT0) / 170;
+      if (p >= 1) { setLid(1); blinkT0 = -1; if (blinks === 1 && Math.random() < 0.25) { blinks = 2; nextBlink = now + 120; } else { blinks = 1; nextBlink = now + 2200 + Math.random() * 3400; } }
+      else setLid(1 - 0.94 * Math.sin(p * Math.PI));
+    }
+  }
+  requestAnimationFrame(frame);
+}
+
 /* ---------- motion ---------- */
 function boot() {
   gsap.registerPlugin(ScrollTrigger);
@@ -555,11 +592,7 @@ function boot() {
       .fromTo(".cta", {opacity: 0, y: 12}, {opacity: 1, y: 0, duration: 0.6}, 1.2)
       .fromTo(".photo", {opacity: 0, y: 30, scale: 0.97}, {opacity: 1, y: 0, scale: 1, duration: 1.1, ease: "power3.out"}, 0.35);
   }
-  /* photo follows the cursor a little */
-  if (!RM && matchMedia("(hover:hover)").matches) {
-    const qx = gsap.quickTo("#photoImg", "x", {duration: 0.9, ease: "power3"}), qy = gsap.quickTo("#photoImg", "y", {duration: 0.9, ease: "power3"});
-    addEventListener("pointermove", e => { qx((e.clientX / innerWidth - 0.5) * 14); qy((e.clientY / innerHeight - 0.5) * 8); }, {passive: true});
-  }
+  initEyes();
 
   let dyn = [];
   window.__refresh = () => {
