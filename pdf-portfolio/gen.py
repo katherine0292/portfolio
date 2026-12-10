@@ -68,6 +68,9 @@ const validity = cause === 'tracking' || cause === 'startle' || cause === 'stres
 }
 
 
+FOOT = '  <div class="foot"><span>林尚澄　·　交互设计作品集 2026　·　{{PN}}</span><span><i></i><i></i><i></i></span></div>\n'
+
+
 def decorate(section):
     """Give content pages a chapter number and running title for the decorative layer in style.css."""
     import re
@@ -91,7 +94,10 @@ def number_pages(src):
             m = re.match(r'<section [^>]*data-p="([a-z]+)"', piece)
             if m:
                 starts[m.group(1)] = n
-            pieces[i] = decorate(piece).replace("{{PN}}", "%02d" % n)
+            piece = decorate(piece)
+            k = piece.rindex("</section>")
+            piece = piece[:k] + FOOT + piece[k:]
+            pieces[i] = piece.replace("{{PN}}", "%02d" % n)
     out = "".join(pieces)
     for key, page in starts.items():
         out = out.replace("{{P:%s}}" % key, "%02d" % page)
