@@ -68,11 +68,30 @@ const validity = cause === 'tracking' || cause === 'startle' || cause === 'stres
 }
 
 
+def number_pages(src):
+    """Fill {{PN}} with each section's page number and {{P:key}} with a project's first page."""
+    import re
+    pieces = re.split(r"(?=<section )", src)
+    starts, n = {}, 0
+    for i, piece in enumerate(pieces):
+        if piece.startswith("<section "):
+            n += 1
+            m = re.match(r'<section [^>]*data-p="([a-z]+)"', piece)
+            if m:
+                starts[m.group(1)] = n
+            pieces[i] = piece.replace("{{PN}}", "%02d" % n)
+    out = "".join(pieces)
+    for key, page in starts.items():
+        out = out.replace("{{P:%s}}" % key, "%02d" % page)
+    return out
+
+
 def render():
     src = (HERE / "index.src.html").read_text(encoding="utf-8")
     for key, (lexer, code) in SNIPPETS.items():
         fmt = HtmlFormatter(style="xcode" if key == "swift" else "default", noclasses=True, nowrap=True)
         src = src.replace("{{CODE:%s}}" % key, highlight(code, lexer, fmt))
+    src = number_pages(src)
     (HERE / "index.html").write_text(src, encoding="utf-8")
 
 
