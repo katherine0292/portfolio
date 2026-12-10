@@ -111,6 +111,12 @@ def render():
         src = src.replace("{{CODE:%s}}" % key, highlight(code, lexer, fmt))
     src = number_pages(src)
     (HERE / "index.html").write_text(src, encoding="utf-8")
+    # Long-scroll web version: same excerpts, no page numbering.
+    long = (HERE / "long.src.html").read_text(encoding="utf-8")
+    for key, (lexer, code) in SNIPPETS.items():
+        fmt = HtmlFormatter(style="xcode" if key == "swift" else "default", noclasses=True, nowrap=True)
+        long = long.replace("{{CODE:%s}}" % key, highlight(code, lexer, fmt))
+    (HERE / "long.html").write_text(long, encoding="utf-8")
 
 
 if __name__ == "__main__":
