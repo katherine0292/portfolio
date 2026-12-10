@@ -68,6 +68,18 @@ const validity = cause === 'tracking' || cause === 'startle' || cause === 'stres
 }
 
 
+def decorate(section):
+    """Give content pages a chapter number and running title for the decorative layer in style.css."""
+    import re
+    eb = re.search(r'class="eyebrow"><span class="dot"></span>([^<]+?) · (\d\d)</div>', section)
+    tt = re.search(r'class="title">(.*?)</div>', section)
+    if not eb or not tt:
+        return section
+    title = re.sub(r"<[^>]+>", "", tt.group(1)).strip()
+    attrs = ' data-n="%s" data-run="%s　%s · %s"' % (eb.group(2), eb.group(1), eb.group(2), title)
+    return section.replace("<section ", "<section" + attrs + " ", 1)
+
+
 def number_pages(src):
     """Fill {{PN}} with each section's page number and {{P:key}} with a project's first page."""
     import re
@@ -79,7 +91,7 @@ def number_pages(src):
             m = re.match(r'<section [^>]*data-p="([a-z]+)"', piece)
             if m:
                 starts[m.group(1)] = n
-            pieces[i] = piece.replace("{{PN}}", "%02d" % n)
+            pieces[i] = decorate(piece).replace("{{PN}}", "%02d" % n)
     out = "".join(pieces)
     for key, page in starts.items():
         out = out.replace("{{P:%s}}" % key, "%02d" % page)

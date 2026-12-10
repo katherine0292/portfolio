@@ -62,3 +62,79 @@ b,strong{font-weight:700;color:var(--ink)}
 .term{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
 .term pre{font-family:"DejaVu Sans Mono",monospace;font-size:12px;line-height:1.7;padding:18px 22px;color:#3A3F45;white-space:pre}
 .term .ok{color:#1F8A4C;font-weight:700}
+
+/* ================= creative layer ================= */
+.page[style*="8A5A3C"]{--tint:#F1E7DA;--hi:#E9A97C;--deep:#5E3A24}
+.page[style*="2F6B3E"]{--tint:#E3ECDC;--hi:#A8D07F;--deep:#1D4A29}
+.page[style*="17736A"]{--tint:#DCEDE9;--hi:#72D3C1;--deep:#0D4D47}
+.page[style*="3B45C4"]{--tint:#E5E7F8;--hi:#A2A8FF;--deep:#232A86}
+.page>*{z-index:1}
+.page{background-image:radial-gradient(rgba(24,24,27,.075) 1.2px,transparent 1.4px);background-size:28px 28px;background-position:14px 14px}
+
+/* content pages: ghost chapter number, running spine, corner disc */
+.page[data-n]::before{content:attr(data-n);position:absolute;left:46px;top:58px;font-size:330px;font-weight:700;line-height:1;letter-spacing:-.06em;color:var(--ac);opacity:.075;z-index:0;pointer-events:none}
+.page[data-n]::after{content:attr(data-run);position:absolute;left:52px;bottom:80px;transform-origin:left bottom;transform:rotate(-90deg);font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--ac);white-space:nowrap;z-index:1}
+.page[data-n]{background-image:radial-gradient(circle at 100% 100%,var(--tint) 0 250px,transparent 251px),radial-gradient(rgba(24,24,27,.075) 1.2px,transparent 1.4px);background-size:auto,28px 28px;background-position:0 0,14px 14px}
+.page[data-n] .meta{border-top:3px solid var(--ac);padding-top:10px;top:22px}
+.page[data-n] .meta>div:first-child b{color:var(--ac);font-weight:700}
+.page[data-n] .eyebrow{display:inline-flex;align-items:center;background:var(--ac);color:#fff;font-size:15px;font-weight:700;padding:5px 16px 5px 13px;border-radius:99px;letter-spacing:.02em}
+.page[data-n] .eyebrow .dot{background:var(--hi);width:9px;height:9px;margin-right:9px;vertical-align:0}
+.page[data-n] .title{margin-top:16px}
+.title .g{color:var(--ac);background:linear-gradient(transparent 62%,color-mix(in srgb,var(--hi) 55%,transparent) 62% 90%,transparent 90%);padding:0 .04em}
+
+/* media */
+.phone{box-shadow:0 30px 60px -28px rgba(0,0,0,.45)}
+.page[data-n] .img{box-shadow:12px 12px 0 var(--tint),12px 12px 0 1px color-mix(in srgb,var(--ac) 25%,transparent)}
+.page[data-n] .img.line{border-color:color-mix(in srgb,var(--ac) 22%,#fff)}
+.code,.term{box-shadow:12px 12px 0 var(--tint)}
+.panel{border-top:4px solid var(--ac);box-shadow:0 14px 30px -22px rgba(0,0,0,.35)}
+.big{color:var(--ac)}
+.ann .n{background:var(--ac);box-shadow:0 0 0 4px color-mix(in srgb,var(--hi) 45%,transparent)}
+.tag.o{border-color:color-mix(in srgb,var(--ac) 35%,#fff);color:var(--ac)}
+.stage{color:var(--ac)}
+.pno{font-weight:700;color:var(--ac,#A1A1A8)}
+
+/* ---------- cover ---------- */
+.cover{background-color:#141416!important;background-image:radial-gradient(rgba(255,255,255,.09) 1.2px,transparent 1.4px)!important;color:#fff}
+.cover .meta{color:#6E6E76}.cover .meta b{color:#C9C9CF}
+.outline{color:transparent;-webkit-text-stroke:2.5px var(--stroke,#fff)}
+.disc{position:absolute;border-radius:50%}
+.chip{display:inline-flex;align-items:center;gap:10px;font-size:15px;color:#E4E4E8;margin:0 26px 12px 0}
+.chip i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.bubble{display:inline-block;background:#fff;color:#141416;font-size:22px;font-weight:700;padding:14px 26px;border-radius:30px 30px 30px 6px}
+
+/* ---------- project openers ---------- */
+.opener{background-color:var(--ac)!important;background-image:radial-gradient(rgba(255,255,255,.14) 1.2px,transparent 1.4px)!important;color:#fff}
+.opener .ghost{position:absolute;left:-30px;bottom:-150px;font-size:620px;font-weight:700;line-height:1;letter-spacing:-.07em;color:transparent;-webkit-text-stroke:3px rgba(255,255,255,.22);z-index:0}
+.opener .kicker{font-size:15px;font-weight:700;letter-spacing:.18em;color:var(--hi)}
+.opener .display{color:#fff}
+.opener .lead{color:rgba(255,255,255,.86)!important}
+.opener .tag{background:transparent;border:1.5px solid rgba(255,255,255,.55);color:#fff}
+.opener .eyebrow{display:inline-block;background:#fff;color:var(--ac);font-size:20px;font-weight:700;padding:8px 22px;border-radius:26px 26px 26px 6px}
+.opener .eyebrow .dot{display:none}
+.opener .pno{color:#fff}
+.opener .phone{border-color:#111;box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
+.opener .frame{border:10px solid #fff;border-radius:30px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.55)}
+.opener .frame img{display:block;width:100%;height:100%;object-fit:cover}
+
+/* ---------- contents ---------- */
+.toc{position:absolute;left:80px;right:80px;top:236px;bottom:80px;display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.toc a{position:relative;overflow:hidden;border-radius:30px;background:var(--ac);color:#fff;padding:34px 40px;text-decoration:none;display:flex;flex-direction:column;justify-content:flex-end}
+.toc a::after{content:"";position:absolute;right:-90px;top:-90px;width:300px;height:300px;border-radius:50%;background:var(--hi);opacity:.35}
+.toc .n{position:absolute;left:30px;top:-38px;font-size:230px;font-weight:700;letter-spacing:-.06em;line-height:1;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.35)}
+.toc .p{position:absolute;right:38px;top:32px;font-size:17px;font-weight:700;z-index:1}
+.toc h3{font-size:36px;line-height:1.22;letter-spacing:-.01em;position:relative}
+.toc .sub{font-size:17px;opacity:.85;margin-top:6px;position:relative}
+.toc .tags{margin-top:18px;position:relative}
+.toc .tags span{display:inline-block;font-size:14.5px;padding:4px 13px;border-radius:99px;border:1.5px solid rgba(255,255,255,.5);margin:0 6px 6px 0}
+
+/* ---------- experience cards ---------- */
+.exp>div{background:#fff;border-radius:20px;padding:18px 24px 18px 26px;position:relative;box-shadow:0 14px 30px -24px rgba(0,0,0,.35)}
+.exp>div::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:5px;border-radius:0 4px 4px 0;background:var(--c,#18181B)}
+.exp h4{font-size:19px}
+.exp .xs{color:var(--c,#A1A1A8);font-weight:700}
+
+/* ---------- closing ---------- */
+.closing{background-color:#141416!important;background-image:radial-gradient(rgba(255,255,255,.09) 1.2px,transparent 1.4px)!important;color:#fff}
+.closing .meta{color:#6E6E76}.closing .meta b{color:#C9C9CF}
+.closing .xs{color:#8A8A92}
